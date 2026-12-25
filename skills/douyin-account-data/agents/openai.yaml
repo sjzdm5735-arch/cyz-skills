@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音创作者中心账号数据采集"
+  short_description: "在用户已登录授权前提下采集自有抖音创作者中心作品与账号分析数据，完成口径校验与本地结构化归档"
+  default_prompt: "Use $douyin-account-data to execute this workflow with clear evidence boundaries."

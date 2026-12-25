@@ -1,0 +1,11 @@
+{
+  "name": "xianyu-keyword-skill",
+  "version": "0.1.0",
+  "license": "MIT",
+  "platform": "xianyu",
+  "entrypoint": "SKILL.md",
+  "repository": "https://github.com/sjzdm5735-arch/cyz-skills/tree/main/skills/xianyu-keyword-skill",
+  "data_policy": "real captures and account screenshots remain private",
+  "validation_date": "2026-11-21",
+  "requires": ["Python >=3.10", "openpyxl >=3.1,<4", "Agent browser tool and logged-in Xianyu browser"]
+}

@@ -1,0 +1,13 @@
+主图,标题,商品ID,类目,价格,销量,标签,活动信息,所属店铺,是否天猫,所在地,商品链接
+https://example.com/img/1001.jpg,样例自动帐篷 3-4人 速开 防雨 户外露营,1001,户外帐篷,199,3000+人付款,速开;防雨;3-4人,满200减20,样例户外旗舰店,是,浙江,https://example.com/item/1001
+https://example.com/img/1002.jpg,样例黑胶帐篷 家庭大空间 防晒 加厚,1002,户外帐篷,269,1200+人付款,黑胶;防晒;家庭,限时优惠,山野样例专营店,否,江苏,https://example.com/item/1002
+https://example.com/img/1003.jpg,样例公园帐篷 便携折叠 2-3人 野餐,1003,户外帐篷,89,800+人付款,便携;折叠;野餐,包邮,轻旅样例店,否,广东,https://example.com/item/1003
+https://example.com/img/1004.jpg,样例露营帐篷 过夜防雨 双层防风,1004,户外帐篷,329,620+人付款,过夜;双层;防风,退货宝,星空样例旗舰店,是,浙江,https://example.com/item/1004
+https://example.com/img/1005.jpg,样例天幕帐篷 一体速开 大号遮阳,1005,户外帐篷,159,520+人付款,天幕;速开;遮阳,第二件优惠,样例旅行装备店,否,山东,https://example.com/item/1005
+https://example.com/img/1006.jpg,样例亲子帐篷 多人大空间 黑胶防晒,1006,户外帐篷,399,410+人付款,亲子;多人;黑胶,满减券,云野样例旗舰店,是,浙江,https://example.com/item/1006
+https://example.com/img/1007.jpg,样例沙滩帐篷 轻量便携 防晒涂银,1007,户外帐篷,69,360+人付款,轻量;沙滩;涂银,包邮,海边样例店,否,福建,https://example.com/item/1007
+https://example.com/img/1008.jpg,样例车尾帐篷 户外露营 大空间防雨,1008,户外帐篷,459,220+人付款,车尾;大空间;防雨,限时直降,车旅样例专营店,否,浙江,https://example.com/item/1008
+https://example.com/img/1009.jpg,样例屋脊帐篷 复古露营 加厚防水,1009,户外帐篷,299,180+人付款,屋脊;加厚;防水,新品优惠,复古样例店,否,江苏,https://example.com/item/1009
+https://example.com/img/1010.jpg,样例免搭建帐篷 全自动 4-6人家庭款,1010,户外帐篷,239,150+人付款,免搭建;全自动;家庭,满300减30,样例户外工厂店,否,河北,https://example.com/item/1010
+https://example.com/img/1011.jpg,样例超轻帐篷 徒步露营 双人便携,1011,户外帐篷,189,90+人付款,超轻;徒步;双人,店铺券,远行样例店,否,广东,https://example.com/item/1011
+https://example.com/img/1001.jpg,样例自动帐篷 3-4人 速开 防雨 户外露营,1001,户外帐篷,199,3000+人付款,速开;防雨;3-4人,满200减20,样例户外旗舰店,是,浙江,https://example.com/item/1001?spm=test

@@ -1,0 +1,21 @@
+{
+  "name": "taobao-keyword-skill",
+  "version": "0.2.0",
+  "license": "MIT",
+  "platform": "taobao",
+  "entrypoint": "SKILL.md",
+  "repository": "https://github.com/sjzdm5735-arch/cyz-skills/tree/main/skills/taobao-keyword-skill",
+  "data_policy": "real captures and account screenshots remain private",
+  "validation_date": "2026-11-22",
+  "requires": [
+    "Python >=3.10",
+    "openpyxl >=3.1,<4",
+    "Agent browser tool and logged-in Taobao browser"
+  ],
+  "modes": [
+    "manual_observation",
+    "single_query",
+    "scoped_stepwise"
+  ],
+  "validation": "flour full two levels; household flour 9/10 second-level branches; one selected continuation empty; final screenshot failure retained"
+}

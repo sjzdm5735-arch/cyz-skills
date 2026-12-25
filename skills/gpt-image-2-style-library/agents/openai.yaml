@@ -1,0 +1,4 @@
+interface:
+  display_name: "GPT-Image 工业级视觉风格模板库"
+  short_description: "基于结构化风格分类、场景标签与避坑约束，选择或改写电商与商业视觉图像生成提示词模板"
+  default_prompt: "Use $gpt-image-2-style-library to execute this workflow with clear evidence boundaries."

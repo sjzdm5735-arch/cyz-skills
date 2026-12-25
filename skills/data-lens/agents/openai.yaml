@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Lens 证据型混合资料深度分析"
+  short_description: "面向智能体的证据型深度分析包，从表格、文本、PDF、图片及混合资料中建立跨来源证据链、统计检验与"
+  default_prompt: "Use $data-lens to execute this workflow with clear evidence boundaries."

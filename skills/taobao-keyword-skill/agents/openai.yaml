@@ -1,0 +1,4 @@
+interface:
+  display_name: "淘宝搜索下拉词采集与研究"
+  short_description: "以低风险最小验证与人工协同方式研究淘宝搜索下拉词，支持截图留证、离线两层扩词及 Excel/HT"
+  default_prompt: "Use $taobao-keyword-skill to execute this workflow with clear evidence boundaries."

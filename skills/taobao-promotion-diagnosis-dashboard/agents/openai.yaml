@@ -1,0 +1,4 @@
+interface:
+  display_name: "淘系推广报表诊断看板"
+  short_description: "基于本地淘宝/天猫推广导出报表生成支持筛选、排序、多维穿透与确定性问题诊断的本地交互式 HTML"
+  default_prompt: "Use $taobao-promotion-diagnosis-dashboard to execute this workflow with clear evidence boundaries."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "CYZ 双仓 Skill 与脚本一键收录器"
+  short_description: "将外部发现的开源 Skill、本地目录或独立脚本经脱敏扫描与标准化后，一键收录并推送至 CYZ "
+  default_prompt: "Use $cyz-skill-collector to execute this workflow with clear evidence boundaries."

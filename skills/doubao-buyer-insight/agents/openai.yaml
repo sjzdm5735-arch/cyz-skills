@@ -1,0 +1,4 @@
+interface:
+  display_name: "买家真实问询快照洞察"
+  short_description: "从本地买家问询快照库匹配商品类目，梳理买家原始问法、顾虑维度分布与商品页属性核对建议并生成 HT"
+  default_prompt: "Use $doubao-buyer-insight to execute this workflow with clear evidence boundaries."

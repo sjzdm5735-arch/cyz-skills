@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自动帐篷露营 搜索结果页竞品洞察报告</title>
+<style>
+:root { --ink:#1f2933; --muted:#64748b; --line:#dbe4ea; --bg:#f4f7f6; --card:#ffffff; --deep:#102a43; --accent:#0f8b8d; --soft:#e6f4f1; --warn:#fff7ed; --danger:#7f1d1d; --chart-1:#0f8b8d; --chart-2:#2563eb; --chart-3:#f59e0b; --chart-4:#64748b; --chart-5:#14b8a6; --chart-6:#7c3aed; --chart-7:#dc2626; --chart-8:#84cc16; --chart-rest:#e5edf0; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif; line-height:1.72; }
+.wrap { max-width:1460px; margin:0 auto; padding:36px 28px 60px; }
+.hero { display:grid; grid-template-columns:minmax(460px,.8fr) minmax(780px,1.2fr); gap:36px; align-items:stretch; min-height:620px; background:linear-gradient(135deg,#102a43,#163954 58%,#0f4f50); color:#fff; border-radius:18px; padding:48px 42px; margin-bottom:16px; box-shadow:0 24px 68px rgba(16,42,67,.2); }
+.hero-story { min-width:0; padding-top:8px; display:flex; flex-direction:column; justify-content:center; }
+.eyebrow { display:inline-flex; width:fit-content; padding:9px 13px; border:1px solid rgba(214,232,245,.18); border-radius:8px; background:rgba(255,255,255,.06); color:#d7ebf7; font-size:15px; font-weight:800; margin-bottom:20px; }
+h1 { font-size:38px; line-height:1.24; margin:0 0 16px; letter-spacing:.2px; }
+.hero p { margin:0; color:#d9ece9; font-size:18px; line-height:1.9; max-width:900px; }
+.hero-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.hero-tags span { padding:9px 13px; border:1px solid rgba(214,232,245,.2); border-radius:8px; background:rgba(255,255,255,.07); color:#d7ebf7; font-size:14px; font-weight:800; }
+.hero-focus { display:grid; gap:14px; margin-top:28px; }
+.focus-card { padding:18px 20px; border:1px solid rgba(214,232,245,.16); border-radius:10px; background:rgba(255,255,255,.07); }
+.focus-card b { display:block; color:#fff; font-size:16px; }
+.focus-card span { display:block; margin-top:7px; color:#d9ece9; font-size:15px; line-height:1.7; }
+.dashboard-board { min-width:0; padding:32px; color:var(--ink); background:rgba(255,255,255,.96); border:1px solid rgba(214,232,245,.4); border-radius:14px; box-shadow:0 20px 48px rgba(10,25,42,.22); }
+.dashboard-title { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:18px; }
+.dashboard-title span { display:block; color:var(--accent); font-size:13px; font-weight:900; }
+.dashboard-title strong { display:block; margin-top:6px; color:var(--deep); font-size:34px; line-height:1.16; }
+.dashboard-title em { flex:0 0 auto; padding:6px 10px; border:1px solid var(--line); border-radius:7px; color:var(--muted); font-style:normal; font-size:12px; font-weight:800; }
+.metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.metric-card { min-height:112px; padding:18px; background:#f4f8fb; border:1px solid var(--line); border-radius:10px; }
+.metric-card span { display:block; color:var(--muted); font-size:13px; font-weight:700; }
+.metric-card strong { display:block; margin-top:6px; color:var(--deep); font-size:31px; line-height:1.1; }
+.metric-card small { display:block; margin-top:7px; color:var(--muted); font-size:12px; line-height:1.35; }
+.dashboard-visuals { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:14px; margin-top:14px; }
+.dash-panel { min-width:0; overflow:hidden; padding:18px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+.panel-head { display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.panel-head b { color:var(--deep); font-size:14px; }
+.panel-head span { color:var(--muted); font-size:12px; }
+.dashboard-board > .note { margin:10px 0 0; color:#6b7f90; }
+.nav { position:sticky; top:0; z-index:5; display:flex; gap:8px; overflow:auto; padding:10px 0; background:var(--bg); }
+.nav a { flex:0 0 auto; color:#135e61; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; text-decoration:none; font-size:13px; }
+.metrics { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin:16px 0 20px; }
+.metric { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 8px 20px rgba(15,35,45,.04); }
+.metric b { display:block; font-size:24px; color:var(--accent); line-height:1.1; margin-bottom:6px; }
+.metric span { color:var(--muted); font-size:12px; }
+.section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 26px; margin:16px 0; }
+h2 { font-size:20px; margin:0 0 14px; color:var(--deep); }
+p { margin:8px 0; }
+.lead { background:var(--soft); border-left:4px solid var(--accent); border-radius:10px; padding:14px 16px; color:#164e52; }
+.note { color:var(--muted); font-size:13px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; table-layout:fixed; }
+th { background:#eef6f4; color:#135e61; font-size:13px; text-align:left; padding:10px; border-bottom:1px solid var(--line); }
+td { padding:10px; border-bottom:1px solid #eef2f5; font-size:13px; vertical-align:top; word-break:break-word; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.point,.action { background:#fbfdfc; border:1px solid #d5e8e2; border-radius:12px; padding:15px; }
+.point strong,.action strong { color:var(--accent); font-size:15px; }
+.point p,.action p { margin:7px 0 0; font-size:14px; }
+.risk strong { color:var(--danger); }
+.competitor { background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:16px; }
+.boundary { background:var(--warn); border-color:#fed7aa; }
+.boundary li { margin:6px 0; }
+.chart-panel { background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0 16px; }
+.chart-title { font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; }
+.chart-bars { display:flex; flex-direction:column; gap:9px; }
+.bar-row { display:grid; grid-template-columns:150px 1fr 72px; gap:10px; align-items:center; }
+.bar-label { font-size:13px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { height:12px; background:#e5edf0; border-radius:999px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px; }
+.bar-value { font-size:12px; color:var(--muted); text-align:right; }
+.stacked-bar { display:flex; overflow:hidden; min-height:38px; border-radius:999px; background:var(--chart-rest); margin:8px 0 12px; box-shadow:inset 0 0 0 1px rgba(16,42,67,.06); }
+.stacked-seg { display:flex; align-items:center; justify-content:center; min-width:38px; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; text-shadow:0 1px 1px rgba(16,42,67,.25); }
+.stacked-legend { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 12px; color:var(--muted); font-size:12px; }
+.stacked-legend span { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+.stacked-legend i { width:10px; height:10px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+.analysis-box { background:var(--soft); border-left:4px solid var(--accent); border-radius:10px; padding:12px 14px; margin:10px 0 14px; color:#164e52; }
+.analysis-box b { display:block; margin-bottom:4px; color:var(--deep); }
+.diagnosis-card { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:12px 0 16px; }
+.diagnosis-card div { background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:14px; }
+.diagnosis-card b { display:block; color:var(--accent); font-size:13px; margin-bottom:6px; }
+.diagnosis-card p { margin:0; font-size:14px; line-height:1.65; }
+.insight-box { margin:16px 0; padding:18px 20px; border-left:5px solid var(--chart-2); border-radius:10px; background:#eaf3ff; color:#102a43; box-shadow:0 10px 24px rgba(37,99,235,.08); }
+.insight-box b { display:block; margin-bottom:8px; color:#0b2e63; font-size:16px; }
+.insight-box p { margin:8px 0 0; }
+.compare-block { margin:16px 0; }
+.term-pills { margin:14px 0 16px; padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.pill-rack { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.term-pill { display:inline-flex; align-items:center; gap:4px; padding:9px 14px; border-radius:999px; background:#eef3f7; border:1px solid #dbe4ea; color:#0b3a67; font-weight:700; box-shadow:0 4px 10px rgba(16,42,67,.05); }
+.term-pill b { color:#174ea6; font-size:16px; }
+.term-pill.hot { background:#eaf2ff; color:#0d3f8f; border-color:#cdddf8; }
+.donut-wrap { display:grid; grid-template-columns:180px 1fr; gap:18px; align-items:center; }
+.donut { width:168px; height:168px; border-radius:50%; display:grid; place-items:center; position:relative; box-shadow:inset 0 0 0 1px rgba(16,42,67,.08); }
+.donut::after { content:""; position:absolute; width:94px; height:94px; border-radius:50%; background:#f8fafc; box-shadow:0 0 0 1px var(--line); }
+.donut div { position:relative; z-index:1; font-weight:800; color:var(--deep); }
+.donut-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; }
+.donut-legend span { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink); }
+.donut-legend i { width:10px; height:10px; border-radius:50%; flex:0 0 auto; }
+.donut-legend b { margin-left:auto; color:var(--muted); font-weight:600; }
+.dashboard-board .donut-wrap { grid-template-columns:156px minmax(0,1fr); gap:14px; }
+.dashboard-board .donut { width:148px; height:148px; }
+.dashboard-board .donut::after { width:84px; height:84px; }
+.dashboard-board .donut-legend { grid-template-columns:1fr; gap:7px; }
+.dashboard-board .donut-legend span { font-size:13px; }
+.dashboard-board .stacked-bar { min-height:42px; }
+.dashboard-board .stacked-seg { font-size:12px; min-width:34px; }
+.dashboard-board .stacked-legend { grid-template-columns:1fr; gap:7px; font-size:13px; }
+.column-chart { display:flex; align-items:end; gap:12px; min-height:220px; padding:8px 4px 0; }
+.col-item { flex:1; min-width:52px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.col-track { height:150px; width:26px; border-radius:999px; background:#e5edf0; display:flex; align-items:end; overflow:hidden; }
+.col-fill { width:100%; border-radius:999px 999px 0 0; min-height:2px; }
+.col-value { font-size:12px; color:var(--muted); height:18px; }
+.col-label { font-size:12px; color:var(--ink); text-align:center; line-height:1.25; max-width:72px; }
+.line-chart { width:100%; height:auto; display:block; }
+.line-chart .axis,.scatter-chart .axis { stroke:#cbd5df; stroke-width:1; }
+.line-path { fill:none; stroke:var(--chart-2); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.line-chart circle { fill:var(--chart-2); stroke:#fff; stroke-width:2; }
+.scatter-chart { width:100%; height:auto; display:block; }
+.scatter-chart circle { fill:var(--chart-1); fill-opacity:.58; stroke:#fff; stroke-width:1.5; }
+.axis-label,.point-value { font-size:12px; fill:var(--muted); }
+.point-value { fill:var(--deep); font-weight:700; }
+.bubble-cloud { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; padding:8px 0; }
+.bubble { border-radius:50%; color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; box-shadow:0 8px 18px rgba(15,35,45,.08); }
+.bubble strong { font-size:14px; line-height:1.1; }
+.bubble span { font-size:12px; opacity:.9; margin-top:4px; }
+.tag-heat { display:flex; flex-wrap:wrap; gap:10px; }
+.tag-heat span { display:inline-flex; gap:8px; align-items:center; border:1px solid; border-radius:999px; padding:9px 13px; background:rgba(245,158,11,calc(.08 + var(--heat) * .22)); color:var(--deep); font-size:13px; }
+.tag-heat b { font-size:14px; }
+@media(max-width:1180px) { .hero { grid-template-columns:1fr; } .dashboard-visuals { grid-template-columns:1fr 1fr; } }
+@media(max-width:1000px) { .dashboard-visuals { grid-template-columns:1fr; } .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:900px) { .metrics { grid-template-columns:repeat(2,1fr); } .grid2,.diagnosis-card { grid-template-columns:1fr; } .hero { padding:24px 22px; } table { table-layout:auto; } }
+@media(max-width:680px) { .bar-row { grid-template-columns:96px 1fr 56px; } .bar-label { font-size:12px; } .donut-wrap { grid-template-columns:1fr; } .donut { margin:0 auto; } .donut-legend { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-story">
+      <div class="eyebrow">搜索结果页竞品洞察 Skill</div>
+      <h1>自动帐篷露营 搜索结果页竞品洞察报告</h1>
+      <p>把店透视导出的商品列表先拆成市场结构、销量分层、价格带、词根打法和活动信息，再判断第一轮经营动作。</p>
+      <div class="hero-tags">
+        <span>搜索页市场诊断</span><span>价格-销量关系</span><span>词根与卖点打法</span>
+      </div>
+      <div class="hero-focus">
+        <div class="focus-card"><b>当前样本格局</b><span>分散竞争，白牌/多店混战明显</span></div>
+        <div class="focus-card"><b>先看哪里</b><span>不要只盯销量最高的商品，先判断搜索页里的主流供给、销量答案和同质化表达。</span></div>
+        <div class="focus-card"><b>第一轮动作</b><span>从标题词根、主图第一屏、价格带角色和 TOP 商品拆解开始。</span></div>
+      </div>
+    </div>
+    <div class="dashboard-board">
+      <div class="dashboard-title">
+        <div><span>搜索样本 Dashboard</span><strong>133 个去重商品</strong></div>
+        <em>当前样本</em>
+      </div>
+      <div class="metric-grid"><div class="metric-card"><span>原始行数</span><strong>188</strong><small>当前导出样本</small></div><div class="metric-card"><span>去重商品</span><strong>133</strong><small>当前导出样本</small></div><div class="metric-card"><span>重复行</span><strong>55</strong><small>当前导出样本</small></div><div class="metric-card"><span>店铺数</span><strong>81</strong><small>当前导出样本</small></div></div>
+      <div class="dashboard-visuals">
+        <div class="dash-panel"><div class="panel-head"><b>产品类型占比</b><span>搭建方式</span></div><div class="donut-wrap"><div class="donut" style="background:conic-gradient(var(--chart-1) 0.00% 64.70%, var(--chart-2) 64.70% 99.30%, var(--chart-3) 99.30% 100.00%);"><div>3类</div></div><div class="donut-legend"><span><i style="background:var(--chart-1);"></i>搭建方式<b>64.7%</b></span><span><i style="background:var(--chart-2);"></i>使用场景<b>34.6%</b></span><span><i style="background:var(--chart-3);"></i>天气能力<b>0.8%</b></span></div></div></div>
+        <div class="dash-panel"><div class="panel-head"><b>头腰尾销量分层</b><span>14 个商品贡献 75.6% 销量</span></div><div class="stacked-bar"><div class="stacked-seg" style="width:75.6%;background:var(--chart-1);" title="头部 · 14个商品 · 32.1万销量 · 75.6%">头部 75.6%</div><div class="stacked-seg" style="width:20.0%;background:var(--chart-2);" title="腰部 · 40个商品 · 8.5万销量 · 20.0%">腰部 20.0%</div><div class="stacked-seg" style="width:4.4%;background:var(--chart-3);" title="尾部 · 79个商品 · 1.9万销量 · 4.4%"></div></div><div class="stacked-legend"><span><i style="background:var(--chart-1);"></i>头部 · 14个商品 · 32.1万销量 · 75.6%</span><span><i style="background:var(--chart-2);"></i>腰部 · 40个商品 · 8.5万销量 · 20.0%</span><span><i style="background:var(--chart-3);"></i>尾部 · 79个商品 · 1.9万销量 · 4.4%</span></div></div>
+      </div>
+      <p class="note">高频词第一位：户外。结论只代表当前导出样本，不代表平台全量市场。</p>
+    </div>
+  </section>
+  <nav class="nav"><a href="#c2">样本</a><a href="#c3">结构</a><a href="#c4">分层</a><a href="#c5">价格</a><a href="#c7">词根</a><a href="#c8">活动</a><a href="#c9">TOP10</a><a href="#c11">机会</a><a href="#c12">动作</a></nav>
+  <section class="section" id="c1">
+    <h2>01 关键数据速览</h2>
+    <div class="lead">这类搜索页不能只看谁销量高，更要看产品类型、标题词根、价格带、主图承诺和活动信息有没有形成同质化。如果同质化已经很高，新链接第一轮不要先追最低价，而要先确定自己在搜索页回答哪个问题。</div>
+    <p class="note">样本格局：分散竞争，白牌/多店混战明显</p>
+  </section>
+  <section class="section" id="c2">
+    <h2>02 样本覆盖与数据质量</h2>
+    <table><thead><tr><th>文件</th><th>行数</th></tr></thead><tbody><tr><td>商品列表-店透视2026-08-02_12_45_30.xlsx</td><td>47</td></tr><tr><td>商品列表-店透视2026-08-02_12_47_14.xlsx</td><td>47</td></tr><tr><td>商品列表-店透视2026-08-02_12_47_26.xlsx</td><td>47</td></tr><tr><td>商品列表-店透视2026-08-02_12_48_14.xlsx</td><td>47</td></tr></tbody></table>
+    <p class="note">原始 188 行，去重后 133 个商品，重复 55 行。</p>
+  </section>
+  <section class="section" id="c3">
+    <h2>03 市场结构扫描</h2>
+    <p>先把搜索页里的商品分成几类，判断这个关键词下到底在卖什么，而不是只看泛泛的类目词。</p>
+    <div class="chart-panel"><div class="chart-title">产品类型占比 · 环形图</div><div class="donut-wrap"><div class="donut" style="background:conic-gradient(var(--chart-1) 0.00% 64.70%, var(--chart-2) 64.70% 99.30%, var(--chart-3) 99.30% 100.00%);"><div>3类</div></div><div class="donut-legend"><span><i style="background:var(--chart-1);"></i>搭建方式<b>64.7%</b></span><span><i style="background:var(--chart-2);"></i>使用场景<b>34.6%</b></span><span><i style="background:var(--chart-3);"></i>天气能力<b>0.8%</b></span></div></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>占比最高的是 搭建方式，样本销量贡献更靠前的是 搭建方式。</p></div><div><b>经营解释</b><p>供给主流和销量主流不一定是同一个答案，不能只按商品数量最多的类型去做主图。</p></div><div><b>可执行动作</b><p>先决定你要切主流供给、销量答案，还是做差异化侧翼，再定标题词根和主图第一屏。</p></div></div>
+    <table><thead><tr><th>产品类型</th><th>商品数</th><th>占比</th><th>样本销量合计</th><th>中位价</th><th>样例标题</th></tr></thead><tbody><tr><td>搭建方式</td><td>86</td><td>64.7%</td><td>36.3万</td><td>178</td><td>探险者帐篷户外便携式折叠野营过夜防雨加厚野外露营装备全套自动</td></tr><tr><td>使用场景</td><td>46</td><td>34.6%</td><td>6.0万</td><td>279</td><td>帐篷户外折叠便携式公园露营装备野营过夜防雨加厚全自动沙滩室内</td></tr><tr><td>天气能力</td><td>1</td><td>0.8%</td><td>800</td><td>149</td><td>户外自动天幕帐篷露营客厅帐防雨庭院蚊帐沙滩防晒凉棚黑胶遮阳棚</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c4">
+    <h2>04 头腰尾销量分层</h2>
+    <p class="note">销量来自导出表里的付款/销量文本，只用于样本内相对比较。</p>
+    <div class="chart-panel"><div class="chart-title">头腰尾销量占比</div><div class="stacked-bar"><div class="stacked-seg" style="width:75.6%;background:var(--chart-1);" title="头部 · 14个商品 · 32.1万销量 · 75.6%">头部 75.6%</div><div class="stacked-seg" style="width:20.0%;background:var(--chart-2);" title="腰部 · 40个商品 · 8.5万销量 · 20.0%">腰部 20.0%</div><div class="stacked-seg" style="width:4.4%;background:var(--chart-3);" title="尾部 · 79个商品 · 1.9万销量 · 4.4%"></div></div><div class="stacked-legend"><span><i style="background:var(--chart-1);"></i>头部 · 14个商品 · 32.1万销量 · 75.6%</span><span><i style="background:var(--chart-2);"></i>腰部 · 40个商品 · 8.5万销量 · 20.0%</span><span><i style="background:var(--chart-3);"></i>尾部 · 79个商品 · 1.9万销量 · 4.4%</span></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>头部 14 个商品贡献 75.6% 的样本销量。</p></div><div><b>经营解释</b><p>头部虹吸明显，腰尾部照抄头部表达很容易变成弱化版。</p></div><div><b>可执行动作</b><p>拆头部商品的搜索页答案，再从腰部找可迁移但竞争没那么重的表达。</p></div></div>
+    <div class="insight-box"><b>💡 看这张图能看出什么</b><p>头部 14 个商品贡献 75.6% 的样本销量；腰部价格中位数 198，尾部价格中位数 242。</p><p>头部并不是靠高价取胜，而是靠性价比、搜索页第一眼表达和销量积累形成正循环。</p><p><strong>动作建议：</strong>新链接如果低价切入，要直面头部已有的流量壁垒；如果不拼低价，就必须用内容/品牌/场景把差异讲透。</p></div>
+    <table><thead><tr><th>层级</th><th>商品数</th><th>样本销量占比</th><th>销量中位数</th><th>价格中位数</th><th>该层级怎么用</th></tr></thead><tbody><tr><td>头部</td><td>14</td><td>75.6%</td><td>1.5万</td><td>100</td><td>样本里最值得拆主图、标题和SKU的商品</td></tr><tr><td>腰部</td><td>40</td><td>20.0%</td><td>1500</td><td>198</td><td>判断常规商家还能靠什么出单</td></tr><tr><td>尾部</td><td>79</td><td>4.4%</td><td>100</td><td>242</td><td>识别低效表达和不要照搬的打法</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c5">
+    <h2>05 价格-销量分布</h2>
+    <div class="chart-panel"><div class="chart-title">价格-销量散点图 · 找甜区和异常值</div>
+    <svg class="scatter-chart" viewBox="0 0 720 280" role="img" aria-label="价格销量散点图">
+      <line class="axis" x1="58" y1="232" x2="696" y2="232" />
+      <line class="axis" x1="58" y1="24" x2="58" y2="232" />
+      <text class="axis-label" x="58" y="264" text-anchor="start">低价 47.14元</text>
+      <text class="axis-label" x="696" y="264" text-anchor="end">高价 2106元</text>
+      <text class="axis-label" x="62" y="34" text-anchor="start">高销量 9.0万</text>
+      <circle cx="81.4" cy="24.0" r="12.5"><title>123元 / 9.0万 / 探险者帐篷户外便携式折叠野营过夜防雨加厚野外露营装备全套自动</title></circle><circle cx="71.6" cy="139.6" r="9.5"><title>90.97元 / 4.0万 / 探险者帐篷户外便捷式折叠露营野营过夜自动黑胶一键开合加厚防雨</title></circle><circle cx="71.3" cy="162.7" r="8.7"><title>90.16元 / 3.0万 / 荒野拾光帐篷户外便携式折叠露营野餐过夜防雨水自动一键开合儿童</title></circle><circle cx="110.0" cy="162.7" r="8.7"><title>215元 / 3.0万 / 探险者帐篷野营过夜便携式折叠天幕二合一露营装备防暴雨自动野外</title></circle><circle cx="76.9" cy="162.7" r="8.7"><title>108元 / 3.0万 / 原始人帐篷户外便携式折叠自动野外露营装备全套野营过夜加厚防雨</title></circle><circle cx="67.0" cy="185.8" r="7.7"><title>76.12元 / 2.0万 / 帐篷户外野营过夜折叠便携式加厚防雨露营装备全套全自动室内公园</title></circle><circle cx="72.1" cy="185.8" r="7.7"><title>92.8元 / 2.0万 / 原始人帐篷户外便携式折叠露营装备全套野营过夜自动速开一键开合</title></circle><circle cx="61.8" cy="208.9" r="6.5"><title>59.48元 / 1.0万 / 帐篷户外折叠便携式公园露营装备野营过夜防雨加厚全自动沙滩室内</title></circle><circle cx="98.8" cy="208.9" r="6.5"><title>179元 / 1.0万 / 探险者帐篷户外便携式折叠野营过夜防暴雨露营野外加厚天幕二合一</title></circle><circle cx="118.5" cy="208.9" r="6.5"><title>242元 / 1.0万 / 牧高笛零动155公园全自动速开帐篷户外露营装备黑胶防晒便携折叠</title></circle><circle cx="123.3" cy="211.2" r="6.3"><title>258元 / 9000 / 骆驼经典帐篷户外野营过夜便携式折叠全自动加厚黑胶露营装备全套</title></circle><circle cx="65.7" cy="213.5" r="6.2"><title>72元 / 8000 / 帐篷户外折叠便携式全自动速开加厚防雨防晒公园野营野餐露营装备</title></circle><circle cx="101.6" cy="215.8" r="6.0"><title>188元 / 7000 / SOYON速营户外帐篷天幕二合一便携式折叠露营野营过夜装备全套</title></circle><circle cx="66.1" cy="215.8" r="6.0"><title>73.2元 / 7000 / 帐篷户外便捷式折叠野营防雨加厚野外露营装备大全自动速开防晒</title></circle><circle cx="171.9" cy="218.1" r="5.8"><title>415元 / 6000 / 全自动充气帐篷户外便携式折叠野营过夜沙滩露营一键开合防雨新款</title></circle><circle cx="73.4" cy="218.1" r="5.8"><title>96.72元 / 6000 / 帐篷户外折叠便携式露营装备全套自动野营天幕过夜沙滩野外防雨</title></circle><circle cx="62.5" cy="218.1" r="5.8"><title>61.68元 / 6000 / 帐篷户外野营加厚防雨3-4人全自动野外防晒2人露营野餐超轻便装备</title></circle><circle cx="62.6" cy="220.4" r="5.6"><title>62.1元 / 5000 / 帐篷户外便携式折叠野营过夜防风防晒单人全自动野外露营装备全套</title></circle><circle cx="120.8" cy="220.4" r="5.6"><title>250元 / 5000 / 迪卡侬帐篷户外便携式折叠露营野营防雨加厚自动速开沙滩防晒ODCT</title></circle><circle cx="92.3" cy="222.8" r="5.4"><title>158元 / 4000 / 荒野拾光帐篷户外便携式折叠野营过夜防雨露营黑胶全自动一键开合</title></circle><circle cx="111.6" cy="222.8" r="5.4"><title>220元 / 4000 / 原始人帐篷户外野营过夜折叠便携式天幕二合一全自动露营全套装备</title></circle><circle cx="119.4" cy="225.1" r="5.1"><title>245元 / 3000 / 荒野拾光露营帐篷户外便携式折叠野营过夜六角防雨帐篷装备全套</title></circle><circle cx="132.6" cy="225.1" r="5.1"><title>288元 / 3000 / 北极狼帐篷户外露营专业用品公园野餐野营过夜便携式折叠大号防晒</title></circle><circle cx="94.5" cy="225.1" r="5.1"><title>165元 / 3000 / 荒野拾光帐篷户外便携式折叠全自动野营过夜露营一键开合儿童新款</title></circle><circle cx="120.6" cy="225.1" r="5.1"><title>249元 / 3000 / 骆驼户外帐篷便携式可折叠自动速开银胶防晒防雨公园野餐露营装备</title></circle><circle cx="90.8" cy="227.4" r="4.8"><title>153元 / 2000 / 帐篷户外折叠便携式自动沙滩加厚双人野营防雨野外露营装备</title></circle><circle cx="323.5" cy="227.4" r="4.8"><title>904元 / 2000 / 探险者云筑6.0自动充气帐篷户外野营过夜露营装备全套防暴雨天幕</title></circle><circle cx="121.7" cy="227.4" r="4.8"><title>253元 / 2000 / 荒野拾光帐篷户外便携式折叠野营过夜露营加厚防雨装备自动二合一</title></circle><circle cx="58.0" cy="227.4" r="4.8"><title>47.14元 / 2000 / 森探熊帐篷户外便捷式折叠露营野营过夜自动黑胶一键开合加厚防雨</title></circle><circle cx="58.3" cy="227.4" r="4.8"><title>48.14元 / 2000 / 森探熊帐篷户外便捷式折叠露营野营过夜自动黑胶沙滩室内加厚防雨</title></circle><circle cx="88.3" cy="227.4" r="4.8"><title>145元 / 2000 / 帐篷户外露营便携式折叠野外装备野餐野营全自动加厚防雨防晒套装</title></circle><circle cx="118.6" cy="227.4" r="4.8"><title>243元 / 2000 / Urbanwave帐篷户外野营野外过夜自动天幕二合一加厚露营装备全套</title></circle><circle cx="75.7" cy="227.4" r="4.8"><title>104元 / 2000 / 扉侣帐篷户外便携式速折叠野营过夜加厚防水露营装备全套自动公园</title></circle><circle cx="98.6" cy="227.4" r="4.8"><title>178元 / 2000 / 阳光部落露营帐篷户外野营过夜便携式折叠全自动速开防雨加厚野外</title></circle><circle cx="288.2" cy="229.7" r="4.4"><title>790元 / 1000 / 原始人充气帐篷户外野营过夜露营加厚防暴雨小屋房子自动装备全套</title></circle><circle cx="83.1" cy="229.7" r="4.4"><title>128元 / 1000 / Jeep帐篷户外全自动速开便携式折叠露营装备全套野营过夜防雨室内</title></circle><circle cx="114.4" cy="229.7" r="4.4"><title>229元 / 1000 / 骆驼户外帐篷便携式可折叠自动速开银胶防晒防雨公园野餐露营装备</title></circle><circle cx="208.3" cy="229.7" r="4.4"><title>532元 / 1000 / 原始人帐篷户外野营过夜防雨自动二室一厅露营天幕二合一便携式</title></circle><circle cx="104.4" cy="229.7" r="4.4"><title>197元 / 1000 / 探险者帐篷户外折叠便携式野营过夜全自动天幕二合一露营装备全套</title></circle><circle cx="72.2" cy="229.7" r="4.4"><title>93元 / 1000 / 自动帐篷户外黑胶防晒加厚遮光防蚊虫免搭建露营钓鱼沙滩野营海滩</title></circle><circle cx="314.8" cy="229.7" r="4.4"><title>876元 / 1000 / 山约自动充气帐篷户外露营便携式折叠小屋防雨加厚野营过夜装备</title></circle><circle cx="150.0" cy="229.7" r="4.4"><title>344元 / 1000 / 荒野拾光帐篷户外露营装备全套便携式自动加厚黑胶野营过夜防风雨</title></circle><circle cx="62.4" cy="229.7" r="4.4"><title>61.44元 / 1000 / 户外露营全自动野外速开室内船型帐篷防风防晒涂层加厚野营手抛帐</title></circle><circle cx="129.8" cy="229.7" r="4.4"><title>279元 / 1000 / 骆驼帐篷户外便携式折叠防晒全自动快速打开公园野餐露营装备全套</title></circle><circle cx="71.3" cy="229.7" r="4.4"><title>90元 / 1000 / 帐篷户外折叠便携式露营全套装备用品野营过夜野餐遮阳棚一键开合</title></circle><circle cx="135.1" cy="229.7" r="4.4"><title>296元 / 1000 / hewolf公狼帐篷户外露营黑胶防晒防暴雨自动速开折叠便携过夜防水</title></circle><circle cx="83.0" cy="229.7" r="4.4"><title>128元 / 1000 / 帐篷户外便携式折叠露营野营过夜防风雨加厚自动速开沙滩室内新款</title></circle><circle cx="83.4" cy="229.7" r="4.4"><title>129元 / 1000 / Jeep帐篷户外便携式折叠野营过夜自动款速开一键开合装备全套防雨</title></circle><circle cx="105.1" cy="229.7" r="4.4"><title>199元 / 1000 / KOMMOT牧彻一抛速开全自动帐篷户外便携式折叠露营免搭建防雨防晒</title></circle><circle cx="127.0" cy="230.2" r="4.3"><title>270元 / 800 / 公狼黑胶自动帐篷户外便携速开34人防雨防晒公园露营过夜全套装备</title></circle><circle cx="69.5" cy="230.2" r="4.3"><title>84.16元 / 800 / 帐篷户外露营过夜便携式折叠全自动野外加厚防雨防晒野营野餐装备</title></circle><circle cx="108.4" cy="230.2" r="4.3"><title>210元 / 800 / 探险者户外天幕帐篷一体二合一户外野营过夜自动便携露营装备全套</title></circle><circle cx="164.4" cy="230.2" r="4.3"><title>391元 / 800 / 原始人自动充气帐篷户外便携式露营装备全套野营过夜防雨2025新款</title></circle><circle cx="89.6" cy="230.2" r="4.3"><title>149元 / 800 / 户外自动天幕帐篷露营客厅帐防雨庭院蚊帐沙滩防晒凉棚黑胶遮阳棚</title></circle><circle cx="151.5" cy="230.2" r="4.3"><title>349元 / 800 / keumer大型夏季网纱帐篷户外露营8-10人通风防蚊自动速开庭院凉棚</title></circle><circle cx="62.6" cy="230.2" r="4.3"><title>62.12元 / 800 / 帐篷户外折叠便携式露营全套装备用品野营过夜野餐遮阳棚迷彩超轻</title></circle><circle cx="118.5" cy="230.4" r="4.3"><title>242元 / 700 / 牧高笛户外黑胶帐篷速开露营便携式自动弹开旅行遮阳野外公园防晒</title></circle><circle cx="102.0" cy="230.4" r="4.3"><title>189元 / 700 / 扉侣六角露营帐篷户外便携式折叠野营过夜全自动天幕二合一大型</title></circle><circle cx="140.7" cy="230.4" r="4.3"><title>314元 / 700 / 三丽鸥美乐蒂户外露营帐篷便携式折叠全自动速开儿童过夜野餐春游</title></circle><circle cx="193.3" cy="230.6" r="4.2"><title>484元 / 600 / 荒野拾光黑胶自动充气帐篷户外露营便携折叠野营过夜防暴雨免搭建</title></circle><circle cx="69.6" cy="230.6" r="4.2"><title>84.73元 / 600 / 全自动帐篷船型露营户外免搭建防晒沙滩野营天幕防雨</title></circle><circle cx="96.0" cy="230.6" r="4.2"><title>170元 / 600 / 探险者公园帐篷户外折叠便携式自动防雨装备野营过夜露营装备全套</title></circle><circle cx="106.1" cy="230.8" r="4.2"><title>202元 / 500 / 探险者帐篷户外野营过夜便携式折叠露营装备一键开合全套自动防雨</title></circle><circle cx="277.0" cy="230.8" r="4.2"><title>754元 / 500 / 全自动充气式黑胶帐篷户外露野营装备全套过夜便携大空间防风防晒</title></circle><circle cx="133.6" cy="230.8" r="4.2"><title>291元 / 500 / 鹿营佳帐篷户外野营过夜防暴雨露营铝合金帐篷自动帐篷天幕二合一</title></circle><circle cx="67.4" cy="230.8" r="4.2"><title>77.44元 / 500 / 帐篷户外野营单双人加厚防雨全自动速开公园沙滩郊游露营防晒装备</title></circle><circle cx="129.8" cy="230.8" r="4.2"><title>279元 / 500 / 牧彻KOMMOT一抛速开全自动免搭建帐篷黑胶防晒防雨防风露营海滩帐</title></circle><circle cx="77.5" cy="230.8" r="4.2"><title>110元 / 500 / 儿童沙滩帐篷全自动速开无底防晒遮阳棚海边露营小帐篷户外便携式</title></circle><circle cx="146.0" cy="230.8" r="4.2"><title>331元 / 500 / 德国全自动露营帐篷户外折叠便携式防雨防晒加厚专业野营过夜装备</title></circle><circle cx="97.8" cy="230.8" r="4.2"><title>176元 / 500 / 帐篷室内折叠便携式家用儿童大人可睡觉加厚户外露营通用自动速开</title></circle><circle cx="136.0" cy="231.1" r="4.1"><title>299元 / 400 / 骆驼户外帐篷加厚防晒防雨全自动折叠便携式钓鱼野营过夜全套装备</title></circle><circle cx="95.8" cy="231.1" r="4.1"><title>169元 / 400 / 帐篷户外折叠便携式野营过夜户外露营帐篷装备全套防晒防雨全自动</title></circle><circle cx="139.1" cy="231.1" r="4.1"><title>309元 / 400 / 骆驼全自动六角帐篷户外便携式折叠野外露营装备全套过夜公园野餐</title></circle><circle cx="92.7" cy="231.1" r="4.1"><title>159元 / 400 / 荒野拾光露营帐篷户外野营过夜折叠便携式防雨加厚双层野外全自动</title></circle><circle cx="110.6" cy="231.1" r="4.1"><title>217元 / 400 / 荒野拾光帐篷户外野营过夜便携式可折叠双层露营装备全自动室内</title></circle><circle cx="142.2" cy="231.1" r="4.1"><title>319元 / 400 / 公狼帐篷户外野营过夜防暴雨加厚防晒便携式折叠露营装备全套速开</title></circle><circle cx="382.1" cy="231.3" r="4.0"><title>1093元 / 300 / 山约星空16平自动充气帐篷户外新款露营野营过夜防暴雨两室一厅</title></circle><circle cx="64.4" cy="231.3" r="4.0"><title>67.92元 / 300 / 森探熊帐篷户外便携式折叠自动野外露营装备全套野营过夜加厚防雨</title></circle><circle cx="104.7" cy="231.3" r="4.0"><title>198元 / 300 / 途营帐篷户外折叠便携式全自动弹开加厚防雨防晒沙滩室内露营装备</title></circle><circle cx="299.4" cy="231.3" r="4.0"><title>826元 / 300 / 荒野拾光全自动充气帐篷天幕二合一户外便携式折叠露营过夜防雨</title></circle><circle cx="89.3" cy="231.3" r="4.0"><title>148元 / 300 / 全自动户外室内野外露营手抛速开帐篷加厚野营防风防雨防晒帐篷</title></circle><circle cx="68.4" cy="231.3" r="4.0"><title>80.75元 / 300 / 帐篷户外便携式折叠防晒全自动防雨加厚双人野餐野外野营露营装备</title></circle><circle cx="121.1" cy="231.3" r="4.0"><title>251元 / 300 / 探险者黑胶六角帐篷户外便携式折叠自动露营野餐加厚防雨野营装备</title></circle><circle cx="104.7" cy="231.3" r="4.0"><title>198元 / 300 / 公狼帐篷户外全自动黑胶折叠野营过夜高级遮阳棚3-4人防风防暴雨</title></circle><circle cx="94.8" cy="231.3" r="4.0"><title>166元 / 300 / 户外黑胶六角帐篷全自动防晒露营折叠免搭速开便携式露营野餐装备</title></circle><circle cx="126.8" cy="231.5" r="3.9"><title>269元 / 200 / 公狼帐篷户外野营过夜防雨风加厚一键开合天幕便携式折叠防晒装备</title></circle><circle cx="67.7" cy="231.5" r="3.9"><title>78.6元 / 200 / 帐篷户外便携式折叠露营装备野餐用品全自动弹开野外室内防雨防晒</title></circle><circle cx="271.8" cy="231.5" r="3.9"><title>737元 / 200 / 屋脊13自动帐篷二室一厅天幕二合一户外露营野营过夜全自动免搭建</title></circle><circle cx="425.5" cy="231.5" r="3.9"><title>1233元 / 200 / 北极狼全自动充气车尾帐篷天幕二合一露营野营充气全套装备免搭建</title></circle><circle cx="64.5" cy="231.5" r="3.9"><title>68元 / 200 / 帐篷户外天幕一体便携式折叠防雨加厚野营露营全自动二合一遮阳棚</title></circle><circle cx="110.0" cy="231.5" r="3.9"><title>215元 / 200 / 探险者帐篷户外自动折叠便捷式野营过夜防雨防晒天幕露营全套装备</title></circle><circle cx="129.2" cy="231.5" r="3.9"><title>277元 / 200 / 德国帐篷户外折叠便携式露营装备用品野营过夜野餐遮阳棚一键开合</title></circle><circle cx="98.9" cy="231.8" r="3.8"><title>179元 / 100 / 艾可漫户外帐篷野营过夜折叠便携式全自动露营装备野外防晒遮阳</title></circle><circle cx="430.7" cy="231.8" r="3.8"><title>1250元 / 100 / 美国户外自动速开露营帐篷黑胶加厚折叠旅行野营可过夜防晒防暴雨</title></circle><circle cx="414.9" cy="231.8" r="3.8"><title>1199元 / 100 / 轻行者霄户外自动充气露营帐篷过夜装备公园大天幕可链接车尾帐篷</title></circle><circle cx="86.2" cy="231.8" r="3.8"><title>138元 / 100 / 户外帐篷便携式折叠速开露营装备野营过夜天幕二合一防晒遮阳防雨</title></circle><circle cx="157.4" cy="231.8" r="3.8"><title>368元 / 100 / 户外全自动过夜大帐篷铝合金六角3-4人5晒防暴露野营双层</title></circle><circle cx="411.8" cy="231.8" r="3.8"><title>1189元 / 100 / 北极狼帐篷户外全自动便携式折叠两室一厅野营过夜露营防大雨帐篷</title></circle><circle cx="151.5" cy="231.8" r="3.8"><title>349元 / 100 / 广杰帐篷户外露营过夜专业雨双层加厚隔热防晒自动速开便携式折叠</title></circle><circle cx="129.5" cy="231.8" r="3.8"><title>278元 / 100 / 探险者帐篷户外露营野营过夜便携式折叠自动全套装备加厚2025新款</title></circle><circle cx="194.0" cy="231.8" r="3.8"><title>486元 / 100 / 鹿营佳铝合金露营帐篷户外野营过夜免搭建速开自动帐篷天幕二合一</title></circle><circle cx="91.1" cy="231.8" r="3.8"><title>154元 / 100 / 帐篷户外便携式折叠野营过夜防雨加厚露营黑胶遮阳全自动速开新型</title></circle><circle cx="71.3" cy="231.8" r="3.8"><title>90.08元 / 100 / 自动帐篷户外便携式折叠便携全自动速开防雨防晒加厚野外露营野餐</title></circle><circle cx="105.1" cy="231.8" r="3.8"><title>199元 / 100 / 春游帐篷一键开合免安装防雨防晒速开便携式折叠户外遮阳露营装备</title></circle><circle cx="81.8" cy="231.8" r="3.8"><title>124元 / 100 / 帐篷户外野营过夜便携式折叠天幕二合一露营装备防暴雨自动帐野外</title></circle><circle cx="70.9" cy="231.8" r="3.8"><title>88.8元 / 100 / 帐篷户外折叠便携式公园露营装备野营过夜防雨加厚全自动沙滩室内</title></circle><circle cx="133.4" cy="231.8" r="3.8"><title>291元 / 97 / 鹿营佳铝合金帐篷户外露营野营过夜免搭建速开自动帐篷天幕二合一</title></circle><circle cx="78.1" cy="231.8" r="3.8"><title>112元 / 90 / 自动帐篷速开户外露营帐篷野营公园防晒遮阳便携折叠带门厅帐篷</title></circle><circle cx="92.4" cy="231.8" r="3.8"><title>158元 / 87 / 旗速帐篷户外野营过夜折叠便携式全自动防暴雨加厚速开露营装备</title></circle><circle cx="194.0" cy="231.8" r="3.8"><title>486元 / 86 / 全自动户外帐篷铝杆黑胶加厚防雨防晒便携式折叠野外野营露营装备</title></circle><circle cx="139.0" cy="231.8" r="3.8"><title>308元 / 85 / 荒野拾光帐篷天幕二合一户外便携式折叠露营公园帐篷野营过夜装备</title></circle><circle cx="212.8" cy="231.8" r="3.8"><title>547元 / 83 / 探险者全自动充气帐篷家庭野外过夜便携户外露营装备全套防雨防晒</title></circle><circle cx="95.1" cy="231.8" r="3.8"><title>167元 / 83 / 探险者户外帐篷便捷式折叠露营野营过夜自动黑胶沙滩室内加厚防雨</title></circle><circle cx="83.3" cy="231.8" r="3.8"><title>129元 / 79 / 荒野拾光帐篷户外折叠便携式露营野营过夜加厚黑胶防雨水自动速开</title></circle><circle cx="71.0" cy="231.8" r="3.8"><title>89.1元 / 70 / 户外露营帐篷防晒防风家庭野餐双层帐篷涂银全自动速开四角大帐篷</title></circle><circle cx="145.3" cy="231.9" r="3.7"><title>329元 / 62 / 2026帐篷户外野营过夜防暴雨防风加厚折叠便携速开全自动双人野外</title></circle><circle cx="98.9" cy="231.9" r="3.7"><title>179元 / 54 / 露营野餐帐篷三角自动速开帐篷户外便携式露营公园沙滩遮阳装备</title></circle><circle cx="77.2" cy="231.9" r="3.7"><title>109元 / 45 / 户外帐篷防晒黑胶沙滩野餐公园全自动速开便携式装备加厚防雨防虫</title></circle><circle cx="203.8" cy="231.9" r="3.7"><title>518元 / 30 / 探险者云川全自动充气帐篷户外便携式折叠野营过夜露营天幕二合一</title></circle><circle cx="77.2" cy="231.9" r="3.7"><title>109元 / 30 / 帐篷户外遮阳防晒防雨加厚全自动便携式折叠速开沙滩露营装备野餐</title></circle><circle cx="133.6" cy="232.0" r="3.6"><title>291元 / 23 / Meai帐篷户外便携式折叠野营过夜防雨加厚野外露营装备全套自动</title></circle><circle cx="696.0" cy="232.0" r="3.6"><title>2106元 / 21 / 酒店帆船帐篷网红野外民宿露营豪华餐饮旅行旅游酒店防水双层帐篷</title></circle><circle cx="83.1" cy="232.0" r="3.6"><title>128元 / 21 / 科乐熊自动速开户外帐篷便携式沙滩海边防晒野餐儿童折叠露营帐篷</title></circle><circle cx="154.8" cy="232.0" r="3.6"><title>359元 / 16 / 公狼全自动六角帐篷野外露营过夜折叠加厚防雨户外速开专业遮阳棚</title></circle><circle cx="210.9" cy="232.0" r="3.6"><title>540元 / 14 / 黑胶全铝杆家庭大帐篷户外全自动折叠野营加厚防暴雨野外露营帐篷</title></circle><circle cx="277.0" cy="232.0" r="3.6"><title>754元 / 14 / 自动充气帐篷户外露营野营过夜便携式小屋房子防雨加厚装备全套</title></circle><circle cx="73.7" cy="232.0" r="3.6"><title>97.89元 / 12 / 帐篷户外便携式折叠免搭建露营装备全套野营过夜自动速开防雨室内</title></circle><circle cx="90.5" cy="232.0" r="3.6"><title>152元 / 10 / 探险者帐篷户外折叠便携式野营过夜露营免搭建速开全自动2026新款</title></circle><circle cx="145.8" cy="232.0" r="3.6"><title>330元 / 9 / 探险者八角帐篷户外野营过夜折叠便携式露营速开防雨天幕二合一</title></circle><circle cx="297.2" cy="232.0" r="3.6"><title>819元 / 6 / 黑胶全自动充气帐篷户外露营遮阳防晒野餐凉棚野营过夜防暴雨装备</title></circle><circle cx="196.7" cy="232.0" r="3.6"><title>495元 / 6 / 公狼铝合金自动帐篷户外露营防晒双层加厚便携折叠过夜防暴雨装备</title></circle><circle cx="96.1" cy="232.0" r="3.6"><title>170元 / 4 / 帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</title></circle><circle cx="277.0" cy="232.0" r="3.5"><title>754元 / 2 / 自动充气式帐篷户外野营过夜防风防雨加厚折叠便携式露营装备全套</title></circle>
+    </svg></div>
+    <div class="chart-panel"><div class="chart-title">各价格带平均销量 · 折线图</div>
+    <svg class="line-chart" viewBox="0 0 680 220" role="img" aria-label="价格带效率折线图">
+      <line class="axis" x1="50" y1="174" x2="656" y2="174" />
+      <line class="axis" x1="50" y1="18" x2="50" y2="174" />
+      <path class="line-path" d="M50.0,18.0 L252.0,151.3 L454.0,128.2 L656.0,164.4" />
+      <circle cx="50.0" cy="18.0" r="5" /><text class="point-value" x="50.0" y="8.0" text-anchor="middle">8401</text><circle cx="252.0" cy="151.3" r="5" /><text class="point-value" x="252.0" y="141.3" text-anchor="middle">1222</text><circle cx="454.0" cy="128.2" r="5" /><text class="point-value" x="454.0" y="118.2" text-anchor="middle">2467</text><circle cx="656.0" cy="164.4" r="5" /><text class="point-value" x="656.0" y="154.4" text-anchor="middle">520</text>
+      <text class="axis-label" x="50.0" y="202" text-anchor="middle">低价带</text><text class="axis-label" x="252.0" y="202" text-anchor="middle">中低价带</text><text class="axis-label" x="454.0" y="202" text-anchor="middle">中高价带</text><text class="axis-label" x="656.0" y="202" text-anchor="middle">高价带</text>
+    </svg></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>样本内平均销量最高的是 低价带，价格区间 47.14-123 元。</p></div><div><b>经营解释</b><p>这只能说明搜索页当前销量集中，不代表利润或投放效率。</p></div><div><b>可执行动作</b><p>用散点图找价格甜区和异常值，再拆引流款、主推款、形象款。</p></div></div>
+    <table><thead><tr><th>价格带</th><th>范围</th><th>商品数</th><th>占比</th><th>样本销量合计</th><th>平均销量</th></tr></thead><tbody><tr><td>低价带</td><td>47.14-123</td><td>34</td><td>25.6%</td><td>28.6万</td><td>8401</td></tr><tr><td>中低价带</td><td>123-199</td><td>33</td><td>24.8%</td><td>4.0万</td><td>1222</td></tr><tr><td>中高价带</td><td>199-319</td><td>33</td><td>24.8%</td><td>8.1万</td><td>2467</td></tr><tr><td>高价带</td><td>319-2106</td><td>33</td><td>24.8%</td><td>1.7万</td><td>520</td></tr></tbody></table>
+    <p class="lead">价格带不是让你直接跟价，而是判断每个 SKU 应该承担什么任务。低价款负责被看见，主推款负责讲清价值，形象款负责抬高认知。</p>
+  </section>
+  <section class="section" id="c6">
+    <h2>06 店铺集中度与所在地</h2>
+    <p>当前样本店铺 HHI 约为 271，只用于判断样本里的店铺集中度。</p>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>店铺 HHI 约 271，样本内店铺数 81 个。</p></div><div><b>经营解释</b><p>市场偏分散，但分散也意味着卖点表达容易同质化。</p></div><div><b>可执行动作</b><p>不要只看第一名，重点对比 TOP 店铺和腰部店铺的标题、主图和活动信息差异。</p></div></div>
+    <div class="grid2">
+      <div class="chart-panel"><div class="chart-title">TOP 店铺商品数 · 横向排行</div><div class="bar-list"><div class="bar-row"><span>荒野拾光旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#0f8b8d;"></div></div><b>13 个</b></div><div class="bar-row"><span>探险者旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:69.2%;background:#0f8b8d;"></div></div><b>9 个</b></div><div class="bar-row"><span>原始人旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:46.2%;background:#0f8b8d;"></div></div><b>6 个</b></div><div class="bar-row"><span>探险者品牌直销店</span><div class="bar-track"><div class="bar-fill" style="width:38.5%;background:#0f8b8d;"></div></div><b>5 个</b></div><div class="bar-row"><span>佰樂户外休闲店</span><div class="bar-track"><div class="bar-fill" style="width:30.8%;background:#0f8b8d;"></div></div><b>4 个</b></div><div class="bar-row"><span>公狼户外露营装备精品批发</span><div class="bar-track"><div class="bar-fill" style="width:30.8%;background:#0f8b8d;"></div></div><b>4 个</b></div><div class="bar-row"><span>捷路普旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:23.1%;background:#0f8b8d;"></div></div><b>3 个</b></div><div class="bar-row"><span>骆驼户外用品专卖店</span><div class="bar-track"><div class="bar-fill" style="width:23.1%;background:#0f8b8d;"></div></div><b>3 个</b></div></div></div>
+      <div class="chart-panel"><div class="chart-title">所在地商品数 · 柱状图</div><div class="column-chart"><div class="col-item"><div class="col-value">44 个</div><div class="col-track"><div class="col-fill" style="height:100.0%;background:var(--chart-1);"></div></div><div class="col-label">浙江 金华</div></div><div class="col-item"><div class="col-value">17 个</div><div class="col-track"><div class="col-fill" style="height:38.6%;background:var(--chart-2);"></div></div><div class="col-label">浙江 宁波</div></div><div class="col-item"><div class="col-value">15 个</div><div class="col-track"><div class="col-fill" style="height:34.1%;background:var(--chart-3);"></div></div><div class="col-label">湖南 长沙</div></div><div class="col-item"><div class="col-value">12 个</div><div class="col-track"><div class="col-fill" style="height:27.3%;background:var(--chart-4);"></div></div><div class="col-label">广东 广州</div></div><div class="col-item"><div class="col-value">5 个</div><div class="col-track"><div class="col-fill" style="height:11.4%;background:var(--chart-5);"></div></div><div class="col-label">浙江 绍兴</div></div><div class="col-item"><div class="col-value">4 个</div><div class="col-track"><div class="col-fill" style="height:9.1%;background:var(--chart-6);"></div></div><div class="col-label">福建 厦门</div></div><div class="col-item"><div class="col-value">3 个</div><div class="col-track"><div class="col-fill" style="height:6.8%;background:var(--chart-7);"></div></div><div class="col-label">安徽 阜阳</div></div><div class="col-item"><div class="col-value">3 个</div><div class="col-track"><div class="col-fill" style="height:6.8%;background:var(--chart-8);"></div></div><div class="col-label">浙江 衢州</div></div></div></div>
+    </div>
+    <div class="compare-block"><div class="chart-title">主产区 vs 其他地区对比</div><table><thead><tr><th>对比维度</th><th>浙江区域</th><th>其他地区</th></tr></thead><tbody><tr><td>商品数量</td><td>72</td><td>61</td></tr><tr><td>均价</td><td>273</td><td>329</td></tr><tr><td>天猫占比</td><td>51.4%</td><td>59.0%</td></tr><tr><td>单品均销量</td><td>4118</td><td>2099</td></tr></tbody></table><div class="insight-box"><b>💡 对比小结</b><p>浙江区域 商品数约为其他地区的 1.2 倍；均价更低；单品均销量更高。</p><p>浙江区域 有局部供给优势，但当前样本不是绝对产业带碾压格局，竞争仍然比较分散。</p><p><strong>动作建议：</strong>新链接不要只盯一个产地，要同时拆头部店铺、价格带和高频词，找出更容易迁移的搜索页答案。</p></div></div>
+    <table><thead><tr><th>店铺</th><th>商品数</th><th>占比</th><th>样本销量合计</th></tr></thead><tbody><tr><td>荒野拾光旗舰店</td><td>13</td><td>9.8%</td><td>5.1万</td></tr><tr><td>探险者旗舰店</td><td>9</td><td>6.8%</td><td>17.3万</td></tr><tr><td>原始人旗舰店</td><td>6</td><td>4.5%</td><td>5.7万</td></tr><tr><td>探险者品牌直销店</td><td>5</td><td>3.8%</td><td>1909</td></tr><tr><td>佰樂户外休闲店</td><td>4</td><td>3.0%</td><td>1.7万</td></tr><tr><td>公狼户外露营装备精品批发</td><td>4</td><td>3.0%</td><td>1122</td></tr><tr><td>捷路普旗舰店</td><td>3</td><td>2.3%</td><td>2.6万</td></tr><tr><td>骆驼户外用品专卖店</td><td>3</td><td>2.3%</td><td>2400</td></tr></tbody></table>
+    <table><thead><tr><th>所在地</th><th>商品数</th><th>占比</th><th>样本销量合计</th></tr></thead><tbody><tr><td>浙江 金华</td><td>44</td><td>33.1%</td><td>9.5万</td></tr><tr><td>浙江 宁波</td><td>17</td><td>12.8%</td><td>18.6万</td></tr><tr><td>湖南 长沙</td><td>15</td><td>11.3%</td><td>5.2万</td></tr><tr><td>广东 广州</td><td>12</td><td>9.0%</td><td>1.8万</td></tr><tr><td>浙江 绍兴</td><td>5</td><td>3.8%</td><td>3275</td></tr><tr><td>福建 厦门</td><td>4</td><td>3.0%</td><td>4100</td></tr><tr><td>安徽 阜阳</td><td>3</td><td>2.3%</td><td>2.6万</td></tr><tr><td>浙江 衢州</td><td>3</td><td>2.3%</td><td>1.1万</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c7">
+    <h2>07 标题高频词与卖点打法</h2>
+    <div class="chart-panel"><div class="chart-title">标题/标签高频词覆盖率 · 气泡图</div><div class="bubble-cloud"><div class="bubble" style="width:144px;height:144px;background:var(--chart-1);"><strong>户外</strong><span>97.0%</span></div><div class="bubble" style="width:144px;height:144px;background:var(--chart-2);"><strong>自动</strong><span>95.5%</span></div><div class="bubble" style="width:143px;height:143px;background:var(--chart-3);"><strong>露营</strong><span>94.0%</span></div><div class="bubble" style="width:136px;height:136px;background:var(--chart-4);"><strong>免搭建</strong><span>86.5%</span></div><div class="bubble" style="width:134px;height:134px;background:var(--chart-5);"><strong>速开</strong><span>85.0%</span></div><div class="bubble" style="width:133px;height:133px;background:var(--chart-6);"><strong>四季</strong><span>83.5%</span></div><div class="bubble" style="width:125px;height:125px;background:var(--chart-7);"><strong>野营</strong><span>74.4%</span></div><div class="bubble" style="width:125px;height:125px;background:var(--chart-8);"><strong>便携</strong><span>74.4%</span></div><div class="bubble" style="width:124px;height:124px;background:var(--chart-1);"><strong>折叠</strong><span>73.7%</span></div><div class="bubble" style="width:120px;height:120px;background:var(--chart-2);"><strong>过夜</strong><span>69.2%</span></div><div class="bubble" style="width:115px;height:115px;background:var(--chart-3);"><strong>超级立减</strong><span>63.2%</span></div><div class="bubble" style="width:111px;height:111px;background:var(--chart-4);"><strong>退货宝</strong><span>59.4%</span></div></div></div>
+    <div class="term-pills"><div class="chart-title">标题高频词 · 看对手在强调什么</div><div class="pill-rack"><span class="term-pill hot">户外 <b>×129</b></span><span class="term-pill hot">自动 <b>×127</b></span><span class="term-pill hot">露营 <b>×125</b></span><span class="term-pill hot">免搭建 <b>×115</b></span><span class="term-pill hot">速开 <b>×113</b></span><span class="term-pill">四季 <b>×111</b></span><span class="term-pill">野营 <b>×99</b></span><span class="term-pill">便携 <b>×99</b></span><span class="term-pill">折叠 <b>×98</b></span><span class="term-pill">过夜 <b>×92</b></span><span class="term-pill">超级立减 <b>×84</b></span><span class="term-pill">退货宝 <b>×79</b></span><span class="term-pill">装备 <b>×77</b></span><span class="term-pill">防雨 <b>×67</b></span><span class="term-pill">全自动 <b>×62</b></span><span class="term-pill">加厚 <b>×58</b></span><span class="term-pill">防晒 <b>×50</b></span><span class="term-pill">包邮 <b>×48</b></span><span class="term-pill">淘金币 <b>×29</b></span><span class="term-pill">天幕 <b>×28</b></span><span class="term-pill">次日达 <b>×26</b></span><span class="term-pill">黑胶 <b>×26</b></span><span class="term-pill">野餐 <b>×26</b></span><span class="term-pill">公园 <b>×21</b></span><span class="term-pill">沙滩 <b>×20</b></span><span class="term-pill">防暴雨 <b>×17</b></span><span class="term-pill">遮阳 <b>×17</b></span><span class="term-pill">充气 <b>×16</b></span><span class="term-pill">一键开合 <b>×13</b></span><span class="term-pill">防风 <b>×11</b></span></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>高频词 TOP5 是 户外、自动、露营、免搭建、速开。</p></div><div><b>经营解释</b><p>这些是准入词，不是差异化。继续堆词只会让搜索卡片更像同行。</p></div><div><b>可执行动作</b><p>把词根翻译成买家问题：搭建方式、天气能力、容量人数、使用场景、价格利益。</p></div></div>
+    <table><thead><tr><th>词根/表达</th><th>出现商品数</th><th>覆盖率</th><th>平均价格</th><th>平均销量</th><th>样例标题</th></tr></thead><tbody><tr><td>户外</td><td>129</td><td>97.0%</td><td>278</td><td>3053</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>自动</td><td>127</td><td>95.5%</td><td>286</td><td>3236</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>露营</td><td>125</td><td>94.0%</td><td>298</td><td>3375</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>免搭建</td><td>115</td><td>86.5%</td><td>224</td><td>3563</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>速开</td><td>113</td><td>85.0%</td><td>213</td><td>3619</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>四季</td><td>111</td><td>83.5%</td><td>319</td><td>3324</td><td>荒野拾光黑胶自动充气帐篷户外露营便携折叠野营过夜防暴雨免搭建</td></tr><tr><td>野营</td><td>99</td><td>74.4%</td><td>288</td><td>3737</td><td>荒野拾光黑胶自动充气帐篷户外露营便携折叠野营过夜防暴雨免搭建</td></tr><tr><td>便携</td><td>99</td><td>74.4%</td><td>249</td><td>3582</td><td>荒野拾光黑胶自动充气帐篷户外露营便携折叠野营过夜防暴雨免搭建</td></tr><tr><td>折叠</td><td>98</td><td>73.7%</td><td>238</td><td>4082</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>过夜</td><td>92</td><td>69.2%</td><td>322</td><td>4010</td><td>荒野拾光黑胶自动充气帐篷户外露营便携折叠野营过夜防暴雨免搭建</td></tr><tr><td>超级立减</td><td>84</td><td>63.2%</td><td>346</td><td>3381</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>退货宝</td><td>79</td><td>59.4%</td><td>245</td><td>2352</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>装备</td><td>77</td><td>57.9%</td><td>277</td><td>3913</td><td>探险者帐篷野营过夜便携式折叠天幕二合一露营装备防暴雨自动野外</td></tr><tr><td>防雨</td><td>67</td><td>50.4%</td><td>220</td><td>4436</td><td>荒野拾光帐篷户外便携式折叠露营野餐过夜防雨水自动一键开合儿童</td></tr><tr><td>全自动</td><td>62</td><td>46.6%</td><td>268</td><td>1807</td><td>帕克鲸户外精致帐篷露营轻量化折叠全自动野外速开公园沙滩野餐</td></tr><tr><td>加厚</td><td>58</td><td>43.6%</td><td>245</td><td>4544</td><td>探险者帐篷户外便捷式折叠露营野营过夜自动黑胶一键开合加厚防雨</td></tr></tbody></table>
+    <p>准入词要保留，但不要把主图和标题都写成词根堆叠。真正要拆的是：这些词分别在回答搭建方式、天气能力、容量人数、场景还是价格。</p>
+  </section>
+  <section class="section" id="c8">
+    <h2>08 营销话术与活动标签</h2>
+    <div class="chart-panel"><div class="chart-title">活动标签覆盖率 · 热区标签</div><div class="tag-heat"><span style="--heat:0.63;border-color:var(--chart-1);"><b>超级立减</b>63.2%</span><span style="--heat:0.59;border-color:var(--chart-2);"><b>退货宝</b>59.4%</span><span style="--heat:0.36;border-color:var(--chart-3);"><b>包邮</b>36.1%</span><span style="--heat:0.22;border-color:var(--chart-4);"><b>淘金币</b>21.8%</span></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>常见活动标签是 超级立减、退货宝、包邮、淘金币。</p></div><div><b>经营解释</b><p>促销信息密度高时，买家更难看清产品本身差异。</p></div><div><b>可执行动作</b><p>促销保留在辅助层，主图主体和标题前半段先讲产品选择理由。</p></div></div>
+    <table><thead><tr><th>活动/话术</th><th>出现商品数</th><th>覆盖率</th><th>样本销量合计</th><th>样例活动信息</th></tr></thead><tbody><tr><td>超级立减</td><td>84</td><td>63.2%</td><td>28.4万</td><td>超级立减24% 淘金币已抵2.29元 退货宝</td></tr><tr><td>退货宝</td><td>79</td><td>59.4%</td><td>18.6万</td><td>超级立减24% 淘金币已抵2.29元 退货宝</td></tr><tr><td>包邮</td><td>48</td><td>36.1%</td><td>11.5万</td><td>已补100元 退货宝 包邮</td></tr><tr><td>淘金币</td><td>29</td><td>21.8%</td><td>7.3万</td><td>超级立减24% 淘金币已抵2.29元 退货宝</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c9">
+    <h2>09 头部爆款 TOP10</h2>
+    <table><thead><tr><th>排名</th><th>商品类型</th><th>价格</th><th>销量文本</th><th>店铺</th><th>所在地</th><th>标题</th></tr></thead><tbody><tr><td>1</td><td>搭建方式</td><td>123</td><td>9万+人付款</td><td>探险者旗舰店</td><td>浙江 宁波</td><td>探险者帐篷户外便携式折叠野营过夜防雨加厚野外露营装备全套自动</td></tr><tr><td>2</td><td>搭建方式</td><td>90.97</td><td>4万+人付款</td><td>探险者旗舰店</td><td>浙江 宁波</td><td>探险者帐篷户外便捷式折叠露营野营过夜自动黑胶一键开合加厚防雨</td></tr><tr><td>3</td><td>搭建方式</td><td>90.16</td><td>3万+人付款</td><td>荒野拾光旗舰店</td><td>湖南 长沙</td><td>荒野拾光帐篷户外便携式折叠露营野餐过夜防雨水自动一键开合儿童</td></tr><tr><td>4</td><td>搭建方式</td><td>215</td><td>3万+人付款</td><td>探险者旗舰店</td><td>浙江 宁波</td><td>探险者帐篷野营过夜便携式折叠天幕二合一露营装备防暴雨自动野外</td></tr><tr><td>5</td><td>搭建方式</td><td>108</td><td>3万+人付款</td><td>原始人旗舰店</td><td>浙江 金华</td><td>原始人帐篷户外便携式折叠自动野外露营装备全套野营过夜加厚防雨</td></tr><tr><td>6</td><td>搭建方式</td><td>76.12</td><td>2万+人付款</td><td>捷路普旗舰店</td><td>安徽 阜阳</td><td>帐篷户外野营过夜折叠便携式加厚防雨露营装备全套全自动室内公园</td></tr><tr><td>7</td><td>搭建方式</td><td>92.8</td><td>2万+人付款</td><td>原始人旗舰店</td><td>浙江 金华</td><td>原始人帐篷户外便携式折叠露营装备全套野营过夜自动速开一键开合</td></tr><tr><td>8</td><td>使用场景</td><td>59.48</td><td>1万+人付款</td><td>佰樂户外休闲店</td><td>浙江 金华</td><td>帐篷户外折叠便携式公园露营装备野营过夜防雨加厚全自动沙滩室内</td></tr><tr><td>9</td><td>使用场景</td><td>179</td><td>1万+人付款</td><td>探险者旗舰店</td><td>浙江 宁波</td><td>探险者帐篷户外便携式折叠野营过夜防暴雨露营野外加厚天幕二合一</td></tr><tr><td>10</td><td>搭建方式</td><td>242</td><td>1万+人付款</td><td>牧高笛旗舰店</td><td>浙江 衢州</td><td>牧高笛零动155公园全自动速开帐篷户外露营装备黑胶防晒便携折叠</td></tr></tbody></table>
+    <p>TOP10 的价值不是让你照抄，而是判断头部商品把搜索页第一眼押在了什么问题上。</p>
+  </section>
+  <section class="section" id="c10">
+    <h2>10 选中竞品快拆</h2>
+    <div class="competitor">
+      <p><strong>样本内销量靠前商品：</strong>探险者帐篷户外便携式折叠野营过夜防雨加厚野外露营装备全套自动</p>
+      <p><strong>店铺/价格/销量：</strong>探险者旗舰店 / 123 元 / 9万+人付款</p>
+      <p><strong>商品类型：</strong>搭建方式</p>
+      <p><strong>标签/规格线索：</strong>四季帐 免搭建速开 自动帐</p>
+      <p><strong>活动信息：</strong>全网低价 超级立减10% 次日达</p>
+    </div>
+    <p class="note">当前输入只能支持搜索结果页快拆。要做完整竞品报告，需要继续补充详情页图片、评价、问大家和 SKU 图。</p>
+  </section>
+  <section class="section" id="c11">
+    <h2>11 机会点与风险提示</h2>
+    <div class="grid2"><div class="point"><strong>先选搜索页角色，不要只堆热门词</strong><p>高频词 TOP5 是 户外、自动、露营、免搭建、速开，覆盖率已经很高。</p><p>标题保留准入词，主图第一屏只押一个主答案：速开、过夜防雨、家庭大空间、黑胶防晒或轻量便携。</p></div><div class="point"><strong>用价格带决定 SKU 角色</strong><p>当前样本价格中位数 199 元；样本销售效率较高的价格段是 低价带。</p><p>拆出引流款、主推款、形象款，不要让所有 SKU 都承担同一个卖点。</p></div><div class="point"><strong>从头部类型里找可迁移打法</strong><p>样本内销量贡献较高的产品类型是 搭建方式。</p><p>拆头部商品的标题结构、主图承诺和活动信息，但不要复制品牌词、资质和不可验证承诺。</p></div><div class="point"><strong>测试低频高效表达</strong><p>次日达、一键开合、全网低价</p><p>把这些词放进副标题、主图角标或详情页解释位，先做小流量测试。</p></div><div class="point risk"><strong>样本重复会放大局部判断</strong><p>原始 188 行，去重后 133 个商品。</p><p>所有份额和排行按去重样本看，后续翻页导出也要先去重。</p></div><div class="point risk"><strong>低价带高销量不等于适合跟价</strong><p>最低价 47.14 元，最高价 2106 元，价差很大。</p><p>没有成本、投放和退货数据时，不输出强入场或利润判断。</p></div><div class="point risk"><strong>活动信息容易压住产品理由</strong><p>活动信息覆盖 133 个商品。</p><p>促销可以保留，但主图第一眼仍要先讲清产品类型和使用场景。</p></div><div class="point risk"><strong>促销话术同质化</strong><p>常见活动词包括 超级立减、退货宝、包邮、淘金币。</p><p>不要只模仿券、包邮、赠品，优先证明产品为什么值这个价。</p></div></div>
+  </section>
+  <section class="section" id="c12">
+    <h2>12 第一轮经营动作</h2>
+    <div class="grid2"><div class="action"><strong>标题</strong><p>`户外、自动、露营、免搭建、速开` 是当前搜索页的高频表达，属于准入词，不适合只靠堆叠取胜。</p><p>第一轮标题保留核心类目词，同时用 `次日达、一键开合、全网低价` 这类差异化词做组合测试。</p></div><div class="action"><strong>主图</strong><p>搜索页主图要先回答买家第一眼问题：这是什么、适合什么场景、为什么点它。</p><p>首图不要只堆装备感，优先明确搭建方式、容量/人数、天气能力和使用场景中的一个主答案。</p></div><div class="action"><strong>价格/SKU</strong><p>样本内销售效率更值得先看的价格段是 低价带（47.14-123元），但这只是当前导出样本的对比。</p><p>不要直接跟最低价，先拆引流款、主推款和形象款，给每个 SKU 一个明确的搜索页角色。</p></div><div class="action"><strong>活动/详情页</strong><p>活动信息密度较高，主图和标题需要避免被促销压住核心产品理由</p><p>详情页承接主图承诺，补清材质、防晒/防雨、收纳尺寸、适用人数、搭建步骤和售后边界。</p></div></div>
+  </section>
+  <section class="section">
+    <h2>13 下一步补数清单</h2>
+    <ul>
+      <li>完整竞品拆解：补 TOP3 商品详情页图片、SKU图、主图视频、评价和问大家。</li>
+      <li>主图优化：用 TOP10 商品主图链接接主图洞察 Skill，继续拆视觉标签矩阵和点击缺口。</li>
+      <li>自家链接方案：补自家商品成本、SKU、当前主图、详情页和评价反馈，再生成标题/主图/SKU测试 Brief。</li>
+    </ul>
+  </section>
+  <section class="section boundary">
+    <h2>14 数据边界</h2>
+    <ul><li>多文件存在重复商品，已按商品ID/链接去重；原始 188 行，去重后 133 个商品。</li><li>类目字段存在官方暂无数据，子类目判断主要来自标题和标签。</li><li>店透视导出是搜索结果页快照，只能支持样本内经营判断，不代表平台全量市场。</li></ul>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "recommended_threshold": 0.33,
+  "should_trigger": [
+    {"text": "输入一批词根，采集抖音搜索框两层联想词，截图并做 Excel。", "family": "two_level_capture"},
+    {"text": "把留学公司的抖音下拉相关词展开两层，记录每个词的位置并按商业意图评分。", "family": "industry_scoring"},
+    {"text": "从装修公司开始逐层获取抖音搜索建议，保留每次截图和来源路径。", "family": "two_level_capture"}
+  ],
+  "should_not_trigger": [
+    {"text": "帮我找抖音上最火的十篇装修笔记。", "family": "note_search"},
+    {"text": "分析这个抖音账号的粉丝和互动。", "family": "account_analytics"},
+    {"text": "发一篇抖音笔记宣传留学机构。", "family": "content_publish"}
+  ],
+  "near_neighbor": [
+    {"text": "我已有抖音搜索截图，只需要读图整理，不必进入网站。", "family": "image_transcription"},
+    {"text": "估算这些词在抖音的搜索量和投放价格。", "family": "marketing_metrics"}
+  ]
+}

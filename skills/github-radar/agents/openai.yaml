@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub 开源项目每日选品雷达"
+  short_description: "零依赖本地 GitHub 开源仓库发现与选品雷达，支持行业预设检索、多维透明打分、周报卡片与可复"
+  default_prompt: "Use $github-radar to execute this workflow with clear evidence boundaries."

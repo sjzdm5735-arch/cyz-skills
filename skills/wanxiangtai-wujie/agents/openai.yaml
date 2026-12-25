@@ -1,0 +1,4 @@
+interface:
+  display_name: "万相台无界版投放操作指南"
+  short_description: "面向淘宝和天猫运营查询万相台无界版操作逻辑，覆盖货品全站推、关键词与人群推广、活动助手及账户排障"
+  default_prompt: "Use $wanxiangtai-wujie to execute this workflow with clear evidence boundaries."

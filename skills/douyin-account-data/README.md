@@ -1,0 +1,35 @@
+# 抖音创作者中心账号数据采集 (`douyin-account-data`)
+
+在用户已登录授权前提下采集自有抖音创作者中心作品与账号分析数据，完成口径校验与本地结构化归档。
+
+- **所属分类**：社媒账号与资料采集整理
+- **适用环境**：Claude Code / Codex / Antigravity / Hermes / WorkBuddy 等支持 `SKILL.md` 的 Agent
+
+## 安装方式
+
+克隆总仓库后，将该技能目录复制到本地 Agent Skills 目录：
+
+```bash
+git clone https://github.com/sjzdm5735-arch/cyz-skills.git
+mkdir -p ~/.agents/skills
+cp -R cyz-skills/skills/douyin-account-data ~/.agents/skills/douyin-account-data
+```
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/sjzdm5735-arch/cyz-skills.git
+New-Item -ItemType Directory -Force "$HOME/.agents/skills" | Out-Null
+Copy-Item -Recurse "cyz-skills/skills/douyin-account-data" "$HOME/.agents/skills/douyin-account-data"
+```
+
+## 目录结构
+
+- `SKILL.md`：核心触发条件、执行流程与输出边界
+- `scripts/`：配套确定性处理、解析与报告生成脚本
+- `references/`：领域规则、字段映射与参考手册
+- `agents/openai.yaml`：Agent 界面展示配置
+
+## 开源协议
+
+[MIT](LICENSE)

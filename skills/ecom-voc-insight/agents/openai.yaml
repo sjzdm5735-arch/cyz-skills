@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商评价与问大家洞察"
+  short_description: "把买家评价与问大家导出表转化为可执行的痛点归因、主图卖点、详情页改版、客服 FAQ 与产品改进动"
+  default_prompt: "Use $ecom-voc-insight to execute this workflow with clear evidence boundaries."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商搜索结果页竞品洞察"
+  short_description: "把搜索结果页商品列表 Excel 转成市场集中度、价格销量带、高频词根打法与经营动作报告"
+  default_prompt: "Use $ecom-search-competitor-insight to execute this workflow with clear evidence boundaries."

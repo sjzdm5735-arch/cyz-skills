@@ -1,0 +1,4 @@
+interface:
+  display_name: "闲鱼搜索下拉词采集与研究"
+  short_description: "采集闲鱼搜索框两层下拉联想词，支持截图留证、来源去重、Excel 词库导出及可追加 HTML 研"
+  default_prompt: "Use $xianyu-keyword-skill to execute this workflow with clear evidence boundaries."

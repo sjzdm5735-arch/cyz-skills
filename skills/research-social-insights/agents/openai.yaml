@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文社媒热点与评论舆情深挖"
+  short_description: "围绕指定主题深挖国内社媒平台讨论、一二级评论、观点阵营、真实痛点与需求信号，输出证据化洞察报告"
+  default_prompt: "Use $research-social-insights to execute this workflow with clear evidence boundaries."

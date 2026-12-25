@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商客服聊天与询单流失复盘"
+  short_description: "从电商客服聊天记录识别买家犹豫点、话术断点与售后高频问题，输出带原句证据的页面与话术改进清单"
+  default_prompt: "Use $customer-chat-review to execute this workflow with clear evidence boundaries."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖店草稿整理与上架核对"
+  short_description: "将商品资料与本地图片整理为抖店商品草稿结构，逐款核对规格、图片与定价边界（仅整理草稿，不自动发布"
+  default_prompt: "Use $doudian-draft to execute this workflow with clear evidence boundaries."

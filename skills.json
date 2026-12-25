@@ -1,0 +1,705 @@
+{
+  "schema_version": "1.2",
+  "updated": "2026-12-25",
+  "owner": "CYZ",
+  "github_account": "sjzdm5735-arch",
+  "catalog": "cyz-skills",
+  "visibility": "public",
+  "homepage": "https://github.com/sjzdm5735-arch/cyz-skills",
+  "skills": [
+    {
+      "name": "analysis-report-orchestrator",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/analysis-report-orchestrator",
+      "summary": "按决策任务选择监测、诊断、比较、预测等报告类型，审计资料、选择模型并检查结论边界。",
+      "keywords": [
+        "证据型分析报告",
+        "数据分析"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "chatlab-analyzer",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/chatlab-analyzer",
+      "summary": "使用 ChatLab 分析用户已有聊天导出，组织统计、搜索、SQL 和证据报告。",
+      "keywords": [
+        "ChatLab 群聊分析",
+        "知识库与内容"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "customer-chat-review",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/customer-chat-review",
+      "summary": "从电商客服聊天记录识别买家犹豫点、话术断点与售后高频问题，输出带原句证据的页面与话术改进清单。",
+      "keywords": [
+        "客服复盘",
+        "询单转化",
+        "话术诊断",
+        "售后洞察"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "cyz-skill-collector",
+      "category": "设计、RPA 自动化与 Skill 工程",
+      "repo": "cyz-skills",
+      "subdir": "skills/cyz-skill-collector",
+      "summary": "将外部发现的开源 Skill、本地目录或独立脚本经脱敏扫描与标准化后，一键收录并推送至 CYZ 公开仓或私有仓。",
+      "keywords": [
+        "Skill收集",
+        "双仓管理",
+        "脱敏校验",
+        "GitHub自动化"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "data-lens",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/data-lens",
+      "summary": "面向智能体的证据型深度分析包，从表格、文本、PDF、图片及混合资料中建立跨来源证据链、统计检验与决策报告。",
+      "keywords": [
+        "深度数据分析",
+        "证据链",
+        "混合资料",
+        "统计建模"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "document-to-markdown",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/document-to-markdown",
+      "summary": "调用 MarkItDown 转换文档、表格及网页，支持批量输出、保留原稿与 PDF 中文断行清理。",
+      "keywords": [
+        "文档批量转 Markdown",
+        "资料采集"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "doubao-buyer-insight",
+      "category": "搜索关键词与买家需求洞察",
+      "repo": "cyz-skills",
+      "subdir": "skills/doubao-buyer-insight",
+      "summary": "从本地买家问询快照库匹配商品类目，梳理买家原始问法、顾虑维度分布与商品页属性核对建议并生成 HTML 报告。",
+      "keywords": [
+        "买家问询",
+        "豆包问需",
+        "详情页核对",
+        "买家痛点"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "doudian-draft",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/doudian-draft",
+      "summary": "将商品资料与本地图片整理为抖店商品草稿结构，逐款核对规格、图片与定价边界（仅整理草稿，不自动发布）。",
+      "keywords": [
+        "抖店上架",
+        "商品草稿",
+        "规格核对",
+        "抖音电商"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "douyin-account-data",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/douyin-account-data",
+      "summary": "在用户已登录授权前提下采集自有抖音创作者中心作品与账号分析数据，完成口径校验与本地结构化归档。",
+      "keywords": [
+        "抖音运营",
+        "创作者数据",
+        "自媒体复盘",
+        "本地采集"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "douyin-keyword-skill",
+      "category": "搜索关键词与买家需求洞察",
+      "repo": "cyz-skills",
+      "subdir": "skills/douyin-keyword-skill",
+      "summary": "通过浏览器采集抖音搜索框两层联想词，逐次截图留证、记录下拉位置与路径，评估商业转化价值并导出 Excel。",
+      "keywords": [
+        "抖音下拉词",
+        "抖音SEO",
+        "关键词采集",
+        "选题洞察"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-detail-page-brief-planner",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-detail-page-brief-planner",
+      "summary": "基于买家评价、问大家、产品资料与竞品详情页素材，按买家顾虑消除顺序生成逐屏详情页改版 Brief。",
+      "keywords": [
+        "详情页规划",
+        "买家顾虑",
+        "视觉Brief",
+        "转化率"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-image-reverse-sop-share",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-image-reverse-sop-share",
+      "summary": "把产品图和竞品图拆成图位任务、购买疑问、画面结构及自家商品提示词。",
+      "keywords": [
+        "电商图片拆解与反推提示词",
+        "电商视觉"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-main-image-diagnosis",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-main-image-diagnosis",
+      "summary": "诊断电商主图、搜索结果卡和广告素材中的视觉与点击问题。",
+      "keywords": [
+        "电商主图",
+        "视觉诊断",
+        "点击率",
+        "A/B测试"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-main-image-insight",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-main-image-insight",
+      "summary": "将店透视商品列表、主图样本文件夹转化为结构化主图拆解、视觉识别与点击成交改版报告。",
+      "keywords": [
+        "主图洞察",
+        "竞品主图",
+        "视觉拆解",
+        "点击率"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-market-insight-table",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-market-insight-table",
+      "summary": "把商品列表表格转成价格带、竞争结构、词根和市场机会洞察。",
+      "keywords": [
+        "Excel",
+        "市场洞察",
+        "价格带",
+        "选品"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-one-photo-page",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-one-photo-page",
+      "summary": "从一张产品照片建立 SKU 与数量约束，交付六张主图和详情页方案、独立提示词及产品一致性检查。",
+      "keywords": [
+        "一张产品图做商品页",
+        "电商视觉"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-page-planner",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-page-planner",
+      "summary": "从商品事实、竞品表达、关键词和反馈策划定位、卖点、1+5 主图序列及详情页。",
+      "keywords": [
+        "商品页定位与策划",
+        "电商视觉"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-product-assets-collector",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-product-assets-collector",
+      "summary": "从商品链接或保存的 HTML 采集主图、详情图和证明素材，保留来源与失败状态。",
+      "keywords": [
+        "商品图片与详情素材采集",
+        "资料采集"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-ranking-main-image-collector",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-ranking-main-image-collector",
+      "summary": "从公开榜单、保存页面或导出的商品卡片整理主图样本、位置、来源、联系表和报告。",
+      "keywords": [
+        "排行与搜索主图采集",
+        "资料采集"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-search-competitor-insight",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-search-competitor-insight",
+      "summary": "把搜索结果页商品列表 Excel 转成市场集中度、价格销量带、高频词根打法与经营动作报告。",
+      "keywords": [
+        "搜索竞品",
+        "价格带分析",
+        "店透视",
+        "市场结构"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-video-workflow",
+      "category": "视频蒸馏与制作",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-video-workflow",
+      "summary": "从本地视频提取时长与证据索引，形成单条脚本、分镜及营销视频矩阵。",
+      "keywords": [
+        "电商视频分析与策划",
+        "视频制作"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecom-voc-insight",
+      "category": "搜索关键词与买家需求洞察",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecom-voc-insight",
+      "summary": "把买家评价与问大家导出表转化为可执行的痛点归因、主图卖点、详情页改版、客服 FAQ 与产品改进动作。",
+      "keywords": [
+        "评价分析",
+        "问大家",
+        "VOC洞察",
+        "主图详情优化"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecommerce-competitor-analyzer",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecommerce-competitor-analyzer",
+      "summary": "基于商品链接、表格、截图和评论证据完成竞品分析。",
+      "keywords": [
+        "竞品分析",
+        "商品数据",
+        "评论VOC",
+        "市场研究"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecommerce-data-analysis-workflow",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecommerce-data-analysis-workflow",
+      "summary": "从电商导出表和维护表重建明细、重算业务公式、对账并输出报告。",
+      "keywords": [
+        "电商报表重建与对账",
+        "电商数据分析"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ecommerce-review-analysis",
+      "category": "搜索关键词与买家需求洞察",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecommerce-review-analysis",
+      "summary": "按数据质量、清洗、分类、人群、归因、参照物与报告七步分析评论。",
+      "keywords": [
+        "电商评价分析",
+        "电商数据分析"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "external-skill-adapter",
+      "category": "设计、RPA 自动化与 Skill 工程",
+      "repo": "cyz-skills",
+      "subdir": "skills/external-skill-adapter",
+      "summary": "把外部 Skill 或提示词包适配到目标 Agent，核对来源、工具、输出和验证边界。",
+      "keywords": [
+        "外部 Skill 适配",
+        "Skill 开发"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "feishu-project-weekly-report",
+      "category": "设计、RPA 自动化与 Skill 工程",
+      "repo": "cyz-skills",
+      "subdir": "skills/feishu-project-weekly-report",
+      "summary": "从群聊、文档和多维表格收集证据，生成周报、跟进表及催办消息草稿。",
+      "keywords": [
+        "飞书项目周报",
+        "协作与自动化"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "frontend-design-system",
+      "category": "设计、RPA 自动化与 Skill 工程",
+      "repo": "cyz-skills",
+      "subdir": "skills/frontend-design-system",
+      "summary": "为网页、报告、工作台和多页面产品提供主题优先的设计与视觉验收方法。",
+      "keywords": [
+        "网页设计",
+        "设计系统",
+        "HTML",
+        "视觉验收"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "full-spectrum-distiller",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/full-spectrum-distiller",
+      "summary": "按行业、品牌、网站或话题组织来源、竞品、知识地图与机会研究。",
+      "keywords": [
+        "全域蒸馏器",
+        "研究与情报"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "github-radar",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/github-radar",
+      "summary": "零依赖本地 GitHub 开源仓库发现与选品雷达，支持行业预设检索、多维透明打分、周报卡片与可复用 Skill 候选筛选。",
+      "keywords": [
+        "GitHub选品",
+        "开源雷达",
+        "Skill发现",
+        "技术情报"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "github-repo-dissector",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/github-repo-dissector",
+      "summary": "拆解 GitHub 仓库的定位、架构、维护状态、使用成本与落地方式。",
+      "keywords": [
+        "GitHub",
+        "仓库分析",
+        "开源项目",
+        "安装试跑"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "gpt-image-2-style-library",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/gpt-image-2-style-library",
+      "summary": "基于结构化风格分类、场景标签与避坑约束，选择或改写电商与商业视觉图像生成提示词模板。",
+      "keywords": [
+        "生图提示词",
+        "视觉风格库",
+        "Prompt模板",
+        "电商作图"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "kolsprite-tiktok-ops",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/kolsprite-tiktok-ops",
+      "summary": "用已授权的达人精灵 MCP 做视频、商品、店铺与达人研究，输出可追溯运营方案。",
+      "keywords": [
+        "达人精灵 TikTok 运营",
+        "跨境电商"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "local-video-distill",
+      "category": "视频蒸馏与制作",
+      "repo": "cyz-skills",
+      "subdir": "skills/local-video-distill",
+      "summary": "将本地视频课程或录屏蒸馏为带时间戳的逐字原稿、结构化学习指南与关键证据索引。",
+      "keywords": [
+        "视频转知识库",
+        "课程蒸馏",
+        "时间戳索引",
+        "本地转写"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "manim-hyperframes-video",
+      "category": "视频蒸馏与制作",
+      "repo": "cyz-skills",
+      "subdir": "skills/manim-hyperframes-video",
+      "summary": "用 Manim 处理公式和系统逻辑，用 HyperFrames 组织时间线、字幕及混合素材。",
+      "keywords": [
+        "技术讲解动画",
+        "视频制作"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "research-social-insights",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/research-social-insights",
+      "summary": "围绕指定主题深挖国内社媒平台讨论、一二级评论、观点阵营、真实痛点与需求信号，输出证据化洞察报告。",
+      "keywords": [
+        "社媒洞察",
+        "评论深挖",
+        "痛点挖掘",
+        "趋势研究"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "rpa-flow-architect",
+      "category": "设计、RPA 自动化与 Skill 工程",
+      "repo": "cyz-skills",
+      "subdir": "skills/rpa-flow-architect",
+      "summary": "设计、诊断、改造和验收影刀等 GUI RPA 流程。",
+      "keywords": [
+        "RPA",
+        "影刀",
+        "自动化",
+        "流程审计"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "sellersprite-amazon-ops",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/sellersprite-amazon-ops",
+      "summary": "用卖家精灵 MCP 做机会词扫描、竞品拆解、词库搭建和 Listing 方案。",
+      "keywords": [
+        "卖家精灵亚马逊运营",
+        "跨境电商"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "taobao-keyword-skill",
+      "category": "搜索关键词与买家需求洞察",
+      "repo": "cyz-skills",
+      "subdir": "skills/taobao-keyword-skill",
+      "summary": "以低风险最小验证与人工协同方式研究淘宝搜索下拉词，支持截图留证、离线两层扩词及 Excel/HTML 报告导出。",
+      "keywords": [
+        "淘宝下拉词",
+        "关键词扩词",
+        "搜索意图",
+        "截图留证"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "taobao-promotion-diagnosis-dashboard",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/taobao-promotion-diagnosis-dashboard",
+      "summary": "基于本地淘宝/天猫推广导出报表生成支持筛选、排序、多维穿透与确定性问题诊断的本地交互式 HTML 看板。",
+      "keywords": [
+        "淘宝推广",
+        "万相台",
+        "推广诊断",
+        "HTML看板"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "taobao-search-image-guide",
+      "category": "电商视觉与商品页",
+      "repo": "cyz-skills",
+      "subdir": "skills/taobao-search-image-guide",
+      "summary": "淘宝、天猫实物商品搜索主图设计与规范自查，辅助检查构图、营销字号、遮挡、留白与安全边框。",
+      "keywords": [
+        "淘宝主图",
+        "搜索规范",
+        "主图自查",
+        "电商视觉"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "top10stats-data-video",
+      "category": "视频蒸馏与制作",
+      "repo": "cyz-skills",
+      "subdir": "skills/top10stats-data-video",
+      "summary": "把热点映射到可核验的数据来源与视频形态，清洗数据并制作排行、分镜、封面及 MP4。",
+      "keywords": [
+        "数据动态排行视频",
+        "视频制作"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "video-producer-core",
+      "category": "视频蒸馏与制作",
+      "repo": "cyz-skills",
+      "subdir": "skills/video-producer-core",
+      "summary": "组织选题、脚本、分镜、素材、音频与渲染验证，连接不同视频工具。",
+      "keywords": [
+        "视频制作总流程",
+        "视频制作"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "wanxiangtai-wujie",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/wanxiangtai-wujie",
+      "summary": "面向淘宝和天猫运营查询万相台无界版操作逻辑，覆盖货品全站推、关键词与人群推广、活动助手及账户排障。",
+      "keywords": [
+        "万相台无界",
+        "全站推广",
+        "阿里妈妈",
+        "投放问答"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "web-collection-orchestrator",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/web-collection-orchestrator",
+      "summary": "发现并去重链接，组织可恢复采集、来源与资产记录，交付离线可读的资料合集。",
+      "keywords": [
+        "跨平台资料采集编排",
+        "资料采集"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "webbridge-archive-publisher",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/webbridge-archive-publisher",
+      "summary": "通过授权浏览器保存原始证据、Markdown、截图和阅读入口，记录失败及资源对应关系。",
+      "keywords": [
+        "网页与飞书资料归档",
+        "资料采集"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "wechat-account-data-review",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/wechat-account-data-review",
+      "summary": "合并公众号趋势与用户增长导出、文章档案，区分文章指标、每日信号和版式线索。",
+      "keywords": [
+        "公众号后台数据复盘",
+        "数据分析"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "wechat-article-knowledge-pack",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/wechat-article-knowledge-pack",
+      "summary": "把公众号文章链接或本地导出文件整理为原文档案、元数据和可追溯知识卡。",
+      "keywords": [
+        "公众号文章转知识库",
+        "知识库与内容"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "wechat-channels-account-data",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/wechat-channels-account-data",
+      "summary": "在用户已授权前提下采集并校验自有微信视频号助手作品播放、完播、互动及观众画像数据。",
+      "keywords": [
+        "视频号数据",
+        "视频号助手",
+        "短视频复盘",
+        "本地归档"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "wechat-group-insight-reports",
+      "category": "深度分析、研究与开源雷达",
+      "repo": "cyz-skills",
+      "subdir": "skills/wechat-group-insight-reports",
+      "summary": "从群聊导出生成匿名洞察工作台、内部需求报告及高频问答，支持原文定位和增量更新。",
+      "keywords": [
+        "群聊需求与问答分析",
+        "数据分析"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "xianyu-keyword-skill",
+      "category": "搜索关键词与买家需求洞察",
+      "repo": "cyz-skills",
+      "subdir": "skills/xianyu-keyword-skill",
+      "summary": "采集闲鱼搜索框两层下拉联想词，支持截图留证、来源去重、Excel 词库导出及可追加 HTML 研究报告。",
+      "keywords": [
+        "闲鱼下拉词",
+        "二手市场需求",
+        "关键词研究",
+        "截图留证"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "xiaohongshu-account-data",
+      "category": "社媒账号与资料采集整理",
+      "repo": "cyz-skills",
+      "subdir": "skills/xiaohongshu-account-data",
+      "summary": "在用户已授权会话中采集并校验自有小红书创作者中心笔记曝光、点击、互动与粉丝增长数据。",
+      "keywords": [
+        "小红书数据",
+        "笔记复盘",
+        "创作者中心",
+        "账号分析"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "xiaohongshu-keyword-skill",
+      "category": "搜索关键词与买家需求洞察",
+      "repo": "cyz-skills",
+      "subdir": "skills/xiaohongshu-keyword-skill",
+      "summary": "采集小红书搜索下拉两层联想词，保留截图证据与来源路径，结合需求分类与商业价值评分导出 Excel 词表。",
+      "keywords": [
+        "小红书下拉词",
+        "种草选词",
+        "需求洞察",
+        "关键词采集"
+      ],
+      "license": "MIT"
+    }
+  ]
+}

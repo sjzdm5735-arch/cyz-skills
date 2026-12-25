@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保洁员工工作服 搜索结果页竞品洞察报告</title>
+<style>
+:root { --ink:#1f2933; --muted:#64748b; --line:#dbe4ea; --bg:#f4f7f6; --card:#ffffff; --deep:#102a43; --accent:#0f8b8d; --soft:#e6f4f1; --warn:#fff7ed; --danger:#7f1d1d; --chart-1:#0f8b8d; --chart-2:#2563eb; --chart-3:#f59e0b; --chart-4:#64748b; --chart-5:#14b8a6; --chart-6:#7c3aed; --chart-7:#dc2626; --chart-8:#84cc16; --chart-rest:#e5edf0; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif; line-height:1.72; }
+.wrap { max-width:1460px; margin:0 auto; padding:36px 28px 60px; }
+.hero { display:grid; grid-template-columns:minmax(460px,.8fr) minmax(780px,1.2fr); gap:36px; align-items:stretch; min-height:620px; background:linear-gradient(135deg,#102a43,#163954 58%,#0f4f50); color:#fff; border-radius:18px; padding:48px 42px; margin-bottom:16px; box-shadow:0 24px 68px rgba(16,42,67,.2); }
+.hero-story { min-width:0; padding-top:8px; display:flex; flex-direction:column; justify-content:center; }
+.eyebrow { display:inline-flex; width:fit-content; padding:9px 13px; border:1px solid rgba(214,232,245,.18); border-radius:8px; background:rgba(255,255,255,.06); color:#d7ebf7; font-size:15px; font-weight:800; margin-bottom:20px; }
+h1 { font-size:38px; line-height:1.24; margin:0 0 16px; letter-spacing:.2px; }
+.hero p { margin:0; color:#d9ece9; font-size:18px; line-height:1.9; max-width:900px; }
+.hero-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.hero-tags span { padding:9px 13px; border:1px solid rgba(214,232,245,.2); border-radius:8px; background:rgba(255,255,255,.07); color:#d7ebf7; font-size:14px; font-weight:800; }
+.hero-focus { display:grid; gap:14px; margin-top:28px; }
+.focus-card { padding:18px 20px; border:1px solid rgba(214,232,245,.16); border-radius:10px; background:rgba(255,255,255,.07); }
+.focus-card b { display:block; color:#fff; font-size:16px; }
+.focus-card span { display:block; margin-top:7px; color:#d9ece9; font-size:15px; line-height:1.7; }
+.dashboard-board { min-width:0; padding:32px; color:var(--ink); background:rgba(255,255,255,.96); border:1px solid rgba(214,232,245,.4); border-radius:14px; box-shadow:0 20px 48px rgba(10,25,42,.22); }
+.dashboard-title { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:18px; }
+.dashboard-title span { display:block; color:var(--accent); font-size:13px; font-weight:900; }
+.dashboard-title strong { display:block; margin-top:6px; color:var(--deep); font-size:34px; line-height:1.16; }
+.dashboard-title em { flex:0 0 auto; padding:6px 10px; border:1px solid var(--line); border-radius:7px; color:var(--muted); font-style:normal; font-size:12px; font-weight:800; }
+.metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.metric-card { min-height:112px; padding:18px; background:#f4f8fb; border:1px solid var(--line); border-radius:10px; }
+.metric-card span { display:block; color:var(--muted); font-size:13px; font-weight:700; }
+.metric-card strong { display:block; margin-top:6px; color:var(--deep); font-size:31px; line-height:1.1; }
+.metric-card small { display:block; margin-top:7px; color:var(--muted); font-size:12px; line-height:1.35; }
+.dashboard-visuals { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:14px; margin-top:14px; }
+.dash-panel { min-width:0; overflow:hidden; padding:18px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+.panel-head { display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.panel-head b { color:var(--deep); font-size:14px; }
+.panel-head span { color:var(--muted); font-size:12px; }
+.dashboard-board > .note { margin:10px 0 0; color:#6b7f90; }
+.nav { position:sticky; top:0; z-index:5; display:flex; gap:8px; overflow:auto; padding:10px 0; background:var(--bg); }
+.nav a { flex:0 0 auto; color:#135e61; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; text-decoration:none; font-size:13px; }
+.metrics { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin:16px 0 20px; }
+.metric { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:0 8px 20px rgba(15,35,45,.04); }
+.metric b { display:block; font-size:24px; color:var(--accent); line-height:1.1; margin-bottom:6px; }
+.metric span { color:var(--muted); font-size:12px; }
+.section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 26px; margin:16px 0; }
+h2 { font-size:20px; margin:0 0 14px; color:var(--deep); }
+p { margin:8px 0; }
+.lead { background:var(--soft); border-left:4px solid var(--accent); border-radius:10px; padding:14px 16px; color:#164e52; }
+.note { color:var(--muted); font-size:13px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; table-layout:fixed; }
+th { background:#eef6f4; color:#135e61; font-size:13px; text-align:left; padding:10px; border-bottom:1px solid var(--line); }
+td { padding:10px; border-bottom:1px solid #eef2f5; font-size:13px; vertical-align:top; word-break:break-word; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.point,.action { background:#fbfdfc; border:1px solid #d5e8e2; border-radius:12px; padding:15px; }
+.point strong,.action strong { color:var(--accent); font-size:15px; }
+.point p,.action p { margin:7px 0 0; font-size:14px; }
+.risk strong { color:var(--danger); }
+.competitor { background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:16px; }
+.boundary { background:var(--warn); border-color:#fed7aa; }
+.boundary li { margin:6px 0; }
+.chart-panel { background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0 16px; }
+.chart-title { font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; }
+.chart-bars { display:flex; flex-direction:column; gap:9px; }
+.bar-row { display:grid; grid-template-columns:150px 1fr 72px; gap:10px; align-items:center; }
+.bar-label { font-size:13px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { height:12px; background:#e5edf0; border-radius:999px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px; }
+.bar-value { font-size:12px; color:var(--muted); text-align:right; }
+.stacked-bar { display:flex; overflow:hidden; min-height:38px; border-radius:999px; background:var(--chart-rest); margin:8px 0 12px; box-shadow:inset 0 0 0 1px rgba(16,42,67,.06); }
+.stacked-seg { display:flex; align-items:center; justify-content:center; min-width:38px; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; text-shadow:0 1px 1px rgba(16,42,67,.25); }
+.stacked-legend { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 12px; color:var(--muted); font-size:12px; }
+.stacked-legend span { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+.stacked-legend i { width:10px; height:10px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+.analysis-box { background:var(--soft); border-left:4px solid var(--accent); border-radius:10px; padding:12px 14px; margin:10px 0 14px; color:#164e52; }
+.analysis-box b { display:block; margin-bottom:4px; color:var(--deep); }
+.diagnosis-card { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:12px 0 16px; }
+.diagnosis-card div { background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:14px; }
+.diagnosis-card b { display:block; color:var(--accent); font-size:13px; margin-bottom:6px; }
+.diagnosis-card p { margin:0; font-size:14px; line-height:1.65; }
+.insight-box { margin:16px 0; padding:18px 20px; border-left:5px solid var(--chart-2); border-radius:10px; background:#eaf3ff; color:#102a43; box-shadow:0 10px 24px rgba(37,99,235,.08); }
+.insight-box b { display:block; margin-bottom:8px; color:#0b2e63; font-size:16px; }
+.insight-box p { margin:8px 0 0; }
+.compare-block { margin:16px 0; }
+.term-pills { margin:14px 0 16px; padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.pill-rack { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.term-pill { display:inline-flex; align-items:center; gap:4px; padding:9px 14px; border-radius:999px; background:#eef3f7; border:1px solid #dbe4ea; color:#0b3a67; font-weight:700; box-shadow:0 4px 10px rgba(16,42,67,.05); }
+.term-pill b { color:#174ea6; font-size:16px; }
+.term-pill.hot { background:#eaf2ff; color:#0d3f8f; border-color:#cdddf8; }
+.donut-wrap { display:grid; grid-template-columns:180px 1fr; gap:18px; align-items:center; }
+.donut { width:168px; height:168px; border-radius:50%; display:grid; place-items:center; position:relative; box-shadow:inset 0 0 0 1px rgba(16,42,67,.08); }
+.donut::after { content:""; position:absolute; width:94px; height:94px; border-radius:50%; background:#f8fafc; box-shadow:0 0 0 1px var(--line); }
+.donut div { position:relative; z-index:1; font-weight:800; color:var(--deep); }
+.donut-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; }
+.donut-legend span { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink); }
+.donut-legend i { width:10px; height:10px; border-radius:50%; flex:0 0 auto; }
+.donut-legend b { margin-left:auto; color:var(--muted); font-weight:600; }
+.dashboard-board .donut-wrap { grid-template-columns:156px minmax(0,1fr); gap:14px; }
+.dashboard-board .donut { width:148px; height:148px; }
+.dashboard-board .donut::after { width:84px; height:84px; }
+.dashboard-board .donut-legend { grid-template-columns:1fr; gap:7px; }
+.dashboard-board .donut-legend span { font-size:13px; }
+.dashboard-board .stacked-bar { min-height:42px; }
+.dashboard-board .stacked-seg { font-size:12px; min-width:34px; }
+.dashboard-board .stacked-legend { grid-template-columns:1fr; gap:7px; font-size:13px; }
+.column-chart { display:flex; align-items:end; gap:12px; min-height:220px; padding:8px 4px 0; }
+.col-item { flex:1; min-width:52px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.col-track { height:150px; width:26px; border-radius:999px; background:#e5edf0; display:flex; align-items:end; overflow:hidden; }
+.col-fill { width:100%; border-radius:999px 999px 0 0; min-height:2px; }
+.col-value { font-size:12px; color:var(--muted); height:18px; }
+.col-label { font-size:12px; color:var(--ink); text-align:center; line-height:1.25; max-width:72px; }
+.line-chart { width:100%; height:auto; display:block; }
+.line-chart .axis,.scatter-chart .axis { stroke:#cbd5df; stroke-width:1; }
+.line-path { fill:none; stroke:var(--chart-2); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.line-chart circle { fill:var(--chart-2); stroke:#fff; stroke-width:2; }
+.scatter-chart { width:100%; height:auto; display:block; }
+.scatter-chart circle { fill:var(--chart-1); fill-opacity:.58; stroke:#fff; stroke-width:1.5; }
+.axis-label,.point-value { font-size:12px; fill:var(--muted); }
+.point-value { fill:var(--deep); font-weight:700; }
+.bubble-cloud { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; padding:8px 0; }
+.bubble { border-radius:50%; color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; box-shadow:0 8px 18px rgba(15,35,45,.08); }
+.bubble strong { font-size:14px; line-height:1.1; }
+.bubble span { font-size:12px; opacity:.9; margin-top:4px; }
+.tag-heat { display:flex; flex-wrap:wrap; gap:10px; }
+.tag-heat span { display:inline-flex; gap:8px; align-items:center; border:1px solid; border-radius:999px; padding:9px 13px; background:rgba(245,158,11,calc(.08 + var(--heat) * .22)); color:var(--deep); font-size:13px; }
+.tag-heat b { font-size:14px; }
+@media(max-width:1180px) { .hero { grid-template-columns:1fr; } .dashboard-visuals { grid-template-columns:1fr 1fr; } }
+@media(max-width:1000px) { .dashboard-visuals { grid-template-columns:1fr; } .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:900px) { .metrics { grid-template-columns:repeat(2,1fr); } .grid2,.diagnosis-card { grid-template-columns:1fr; } .hero { padding:24px 22px; } table { table-layout:auto; } }
+@media(max-width:680px) { .bar-row { grid-template-columns:96px 1fr 56px; } .bar-label { font-size:12px; } .donut-wrap { grid-template-columns:1fr; } .donut { margin:0 auto; } .donut-legend { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-story">
+      <div class="eyebrow">搜索结果页竞品洞察 Skill</div>
+      <h1>保洁员工工作服 搜索结果页竞品洞察报告</h1>
+      <p>把店透视导出的商品列表先拆成市场结构、销量分层、价格带、词根打法和活动信息，再判断第一轮经营动作。</p>
+      <div class="hero-tags">
+        <span>搜索页市场诊断</span><span>价格-销量关系</span><span>词根与卖点打法</span>
+      </div>
+      <div class="hero-focus">
+        <div class="focus-card"><b>当前样本格局</b><span>分散竞争，白牌/多店混战明显</span></div>
+        <div class="focus-card"><b>先看哪里</b><span>不要只盯销量最高的商品，先判断搜索页里的主流供给、销量答案和同质化表达。</span></div>
+        <div class="focus-card"><b>第一轮动作</b><span>从标题词根、主图第一屏、价格带角色和 TOP 商品拆解开始。</span></div>
+      </div>
+    </div>
+    <div class="dashboard-board">
+      <div class="dashboard-title">
+        <div><span>搜索样本 Dashboard</span><strong>93 个去重商品</strong></div>
+        <em>当前样本</em>
+      </div>
+      <div class="metric-grid"><div class="metric-card"><span>原始行数</span><strong>94</strong><small>当前导出样本</small></div><div class="metric-card"><span>去重商品</span><strong>93</strong><small>当前导出样本</small></div><div class="metric-card"><span>重复行</span><strong>1</strong><small>当前导出样本</small></div><div class="metric-card"><span>店铺数</span><strong>47</strong><small>当前导出样本</small></div></div>
+      <div class="dashboard-visuals">
+        <div class="dash-panel"><div class="panel-head"><b>产品类型占比</b><span>服装类型</span></div><div class="donut-wrap"><div class="donut" style="background:conic-gradient(var(--chart-1) 0.00% 45.20%, var(--chart-2) 45.20% 72.10%, var(--chart-3) 72.10% 100.00%);"><div>3类</div></div><div class="donut-legend"><span><i style="background:var(--chart-1);"></i>服装类型<b>45.2%</b></span><span><i style="background:var(--chart-2);"></i>定制服务<b>26.9%</b></span><span><i style="background:var(--chart-3);"></i>使用场景<b>28.0%</b></span></div></div></div>
+        <div class="dash-panel"><div class="panel-head"><b>头腰尾销量分层</b><span>10 个商品贡献 63.4% 销量</span></div><div class="stacked-bar"><div class="stacked-seg" style="width:63.4%;background:var(--chart-1);" title="头部 · 10个商品 · 5.7万销量 · 63.4%">头部 63.4%</div><div class="stacked-seg" style="width:28.5%;background:var(--chart-2);" title="腰部 · 28个商品 · 2.6万销量 · 28.5%">腰部 28.5%</div><div class="stacked-seg" style="width:8.1%;background:var(--chart-3);" title="尾部 · 55个商品 · 7284销量 · 8.1%"></div></div><div class="stacked-legend"><span><i style="background:var(--chart-1);"></i>头部 · 10个商品 · 5.7万销量 · 63.4%</span><span><i style="background:var(--chart-2);"></i>腰部 · 28个商品 · 2.6万销量 · 28.5%</span><span><i style="background:var(--chart-3);"></i>尾部 · 55个商品 · 7284销量 · 8.1%</span></div></div>
+      </div>
+      <p class="note">高频词第一位：工作服。结论只代表当前导出样本，不代表平台全量市场。</p>
+    </div>
+  </section>
+  <nav class="nav"><a href="#c2">样本</a><a href="#c3">结构</a><a href="#c4">分层</a><a href="#c5">价格</a><a href="#c7">词根</a><a href="#c8">活动</a><a href="#c9">TOP10</a><a href="#c11">机会</a><a href="#c12">动作</a></nav>
+  <section class="section" id="c1">
+    <h2>01 关键数据速览</h2>
+    <div class="lead">这类搜索页不能只看谁销量高，更要看产品类型、标题词根、价格带、主图承诺和活动信息有没有形成同质化。如果同质化已经很高，新链接第一轮不要先追最低价，而要先确定自己在搜索页回答哪个问题。</div>
+    <p class="note">样本格局：分散竞争，白牌/多店混战明显</p>
+  </section>
+  <section class="section" id="c2">
+    <h2>02 样本覆盖与数据质量</h2>
+    <table><thead><tr><th>文件</th><th>行数</th></tr></thead><tbody><tr><td>商品列表-店透视2026-08-02_14_35_39.xlsx</td><td>47</td></tr><tr><td>商品列表-店透视2026-08-02_14_36_34.xlsx</td><td>47</td></tr></tbody></table>
+    <p class="note">原始 94 行，去重后 93 个商品，重复 1 行。</p>
+  </section>
+  <section class="section" id="c3">
+    <h2>03 市场结构扫描</h2>
+    <p>先把搜索页里的商品分成几类，判断这个关键词下到底在卖什么，而不是只看泛泛的类目词。</p>
+    <div class="chart-panel"><div class="chart-title">产品类型占比 · 环形图</div><div class="donut-wrap"><div class="donut" style="background:conic-gradient(var(--chart-1) 0.00% 45.20%, var(--chart-2) 45.20% 72.10%, var(--chart-3) 72.10% 100.00%);"><div>3类</div></div><div class="donut-legend"><span><i style="background:var(--chart-1);"></i>服装类型<b>45.2%</b></span><span><i style="background:var(--chart-2);"></i>定制服务<b>26.9%</b></span><span><i style="background:var(--chart-3);"></i>使用场景<b>28.0%</b></span></div></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>占比最高的是 服装类型，样本销量贡献更靠前的是 服装类型。</p></div><div><b>经营解释</b><p>供给主流和销量主流不一定是同一个答案，不能只按商品数量最多的类型去做主图。</p></div><div><b>可执行动作</b><p>先决定你要切主流供给、销量答案，还是做差异化侧翼，再定标题词根和主图第一屏。</p></div></div>
+    <table><thead><tr><th>产品类型</th><th>商品数</th><th>占比</th><th>样本销量合计</th><th>中位价</th><th>样例标题</th></tr></thead><tbody><tr><td>服装类型</td><td>42</td><td>45.2%</td><td>5.1万</td><td>38</td><td>高端灰色工作服t恤定制印绣logo夏季4s店公司团体工装polo衫短袖</td></tr><tr><td>定制服务</td><td>25</td><td>26.9%</td><td>3.1万</td><td>53.4</td><td>冰丝工作服定制polo衫短袖夏季男装企业翻领工装文化衫t恤印logo</td></tr><tr><td>使用场景</td><td>26</td><td>28.0%</td><td>7193</td><td>47.6</td><td>餐饮工作服t恤定制印logo夏季餐厅奶茶烧烤店服务员纯棉短袖衣服</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c4">
+    <h2>04 头腰尾销量分层</h2>
+    <p class="note">销量来自导出表里的付款/销量文本，只用于样本内相对比较。</p>
+    <div class="chart-panel"><div class="chart-title">头腰尾销量占比</div><div class="stacked-bar"><div class="stacked-seg" style="width:63.4%;background:var(--chart-1);" title="头部 · 10个商品 · 5.7万销量 · 63.4%">头部 63.4%</div><div class="stacked-seg" style="width:28.5%;background:var(--chart-2);" title="腰部 · 28个商品 · 2.6万销量 · 28.5%">腰部 28.5%</div><div class="stacked-seg" style="width:8.1%;background:var(--chart-3);" title="尾部 · 55个商品 · 7284销量 · 8.1%"></div></div><div class="stacked-legend"><span><i style="background:var(--chart-1);"></i>头部 · 10个商品 · 5.7万销量 · 63.4%</span><span><i style="background:var(--chart-2);"></i>腰部 · 28个商品 · 2.6万销量 · 28.5%</span><span><i style="background:var(--chart-3);"></i>尾部 · 55个商品 · 7284销量 · 8.1%</span></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>头部 10 个商品贡献 63.4% 的样本销量。</p></div><div><b>经营解释</b><p>头部虹吸明显，腰尾部照抄头部表达很容易变成弱化版。</p></div><div><b>可执行动作</b><p>拆头部商品的搜索页答案，再从腰部找可迁移但竞争没那么重的表达。</p></div></div>
+    <div class="insight-box"><b>💡 看这张图能看出什么</b><p>头部 10 个商品贡献 63.4% 的样本销量；腰部价格中位数 35.4，尾部价格中位数 52.65。</p><p>头部并不是靠高价取胜，而是靠性价比、搜索页第一眼表达和销量积累形成正循环。</p><p><strong>动作建议：</strong>新链接如果低价切入，要直面头部已有的流量壁垒；如果不拼低价，就必须用内容/品牌/场景把差异讲透。</p></div>
+    <table><thead><tr><th>层级</th><th>商品数</th><th>样本销量占比</th><th>销量中位数</th><th>价格中位数</th><th>该层级怎么用</th></tr></thead><tbody><tr><td>头部</td><td>10</td><td>63.4%</td><td>5000</td><td>38</td><td>样本里最值得拆主图、标题和SKU的商品</td></tr><tr><td>腰部</td><td>28</td><td>28.5%</td><td>900</td><td>35.4</td><td>判断常规商家还能靠什么出单</td></tr><tr><td>尾部</td><td>55</td><td>8.1%</td><td>95</td><td>52.65</td><td>识别低效表达和不要照搬的打法</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c5">
+    <h2>05 价格-销量分布</h2>
+    <div class="chart-panel"><div class="chart-title">价格-销量散点图 · 找甜区和异常值</div>
+    <svg class="scatter-chart" viewBox="0 0 720 280" role="img" aria-label="价格销量散点图">
+      <line class="axis" x1="58" y1="232" x2="696" y2="232" />
+      <line class="axis" x1="58" y1="24" x2="58" y2="232" />
+      <text class="axis-label" x="58" y="264" text-anchor="start">低价 15元</text>
+      <text class="axis-label" x="696" y="264" text-anchor="end">高价 110元</text>
+      <text class="axis-label" x="62" y="34" text-anchor="start">高销量 1.0万</text>
+      <circle cx="342.9" cy="24.0" r="12.5"><title>57.2元 / 1.0万 / 高端灰色工作服t恤定制印绣logo夏季4s店公司团体工装polo衫短袖</title></circle><circle cx="130.9" cy="24.0" r="12.5"><title>25.8元 / 1.0万 / 冰丝工作服定制polo衫短袖夏季男装企业翻领工装文化衫t恤印logo</title></circle><circle cx="58.0" cy="44.8" r="12.0"><title>15元 / 9000 / 翻领工作服定制T恤工衣订做刺绣纯棉广告文化polo衫短袖印字logo</title></circle><circle cx="213.3" cy="86.4" r="11.0"><title>38元 / 7000 / 夏季薄长袖耐磨工作服套装男工厂车间厂服工装定制维修汽修劳保服</title></circle><circle cx="213.3" cy="128.0" r="9.9"><title>38元 / 5000 / 高端冰丝polo衫工作服定制印logo夏季薄款男4s店团队工装短袖t恤</title></circle><circle cx="213.3" cy="128.0" r="9.9"><title>38元 / 5000 / 夏季短袖工作服套装男薄款耐磨车间维修工厂服上衣汽修工程劳保服</title></circle><circle cx="385.4" cy="169.7" r="8.4"><title>63.5元 / 3000 / 企业级标准 | 耐穿有型 | 免费定制 | 夏季工作服薄款</title></circle><circle cx="90.4" cy="169.7" r="8.4"><title>19.8元 / 3000 / 餐饮工作服t恤定制印logo夏季餐厅奶茶烧烤店服务员纯棉短袖衣服</title></circle><circle cx="317.3" cy="169.7" r="8.4"><title>53.4元 / 3000 / 企业员工夏季工作服polo衫定制印logo短袖纯棉T恤广告文化衫刺绣</title></circle><circle cx="280.8" cy="190.5" r="7.5"><title>48元 / 2000 / 夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</title></circle><circle cx="116.3" cy="190.5" r="7.5"><title>23.64元 / 2000 / 餐饮圆领工作服T恤定制印logo夏季火锅奶茶店餐厅服务员短袖工装</title></circle><circle cx="175.1" cy="190.5" r="7.5"><title>32.34元 / 2000 / 爱马仕橙polo衫工作服定制印logo夏季公司展会企业团体文化衫工衣</title></circle><circle cx="240.3" cy="211.3" r="6.3"><title>42元 / 1000 / 高端冰丝无痕工作服polo衫定制刺绣logo夏季公司团体翻领短袖t恤</title></circle><circle cx="618.4" cy="211.3" r="6.3"><title>98元 / 1000 / 高端索罗纳POLO衫工作服定制公司领导商务团体工衣短袖t恤印logo</title></circle><circle cx="126.9" cy="211.3" r="6.3"><title>25.2元 / 1000 / 冰丝工作服polo衫定制印logo企业4S店夏季T恤翻领工装团体服短袖</title></circle><circle cx="191.7" cy="211.3" r="6.3"><title>34.8元 / 1000 / 墨绿色翻领工作服定制polo衫短袖冰丝夏季4s店团体工装t恤印logo</title></circle><circle cx="157.9" cy="211.3" r="6.3"><title>29.8元 / 1000 / polo衫定制工作服餐饮服务员短袖夏季超市员工纯棉橘色t恤工装女</title></circle><circle cx="326.7" cy="211.3" r="6.3"><title>54.8元 / 1000 / Polo衫工作服定制t恤冰丝短袖企业翻领工衣刺绣夏季服装印字logo</title></circle><circle cx="186.3" cy="211.3" r="6.3"><title>34元 / 1000 / 高端灰冰丝工作服polo衫定制印logo公司员工短袖文化衫翻领t恤夏</title></circle><circle cx="355.1" cy="211.3" r="6.3"><title>59元 / 1000 / 能盾全棉夏季长短袖工作服套装男薄款全棉汽修厂服车间劳保服定制</title></circle><circle cx="167.4" cy="211.3" r="6.3"><title>31.2元 / 1000 / 团队polo衫定制印logo工作服T恤夏季团体班服广告文化衫工装短袖</title></circle><circle cx="342.9" cy="211.3" r="6.3"><title>57.2元 / 1000 / 高端纯棉polo衫定制印logo短袖t恤男工作服办公室团体文化衫刺绣</title></circle><circle cx="211.9" cy="211.3" r="6.3"><title>37.8元 / 1000 / 高端冰丝锦纶polo衫定制工作服文化衫团体夏季速干户外短袖t恤女</title></circle><circle cx="436.7" cy="213.4" r="6.2"><title>71.1元 / 900 / 夏季薄款速干工作服男装企业工程服汽修车间厂服短袖工服T恤定制</title></circle><circle cx="155.6" cy="213.4" r="6.2"><title>29.46元 / 900 / 餐饮工作服T恤定制夏季服务员短袖轻食汉堡饭店收银员工装印logo</title></circle><circle cx="334.8" cy="213.4" r="6.2"><title>56元 / 900 / 高端夏季工作服polo衫定制索罗娜文化衫翻领工服装工衣刺绣印logo</title></circle><circle cx="122.1" cy="215.4" r="6.0"><title>24.5元 / 800 / 冰丝polo衫工作服定制t恤幼儿园老师园服班服团体文化衫短袖工装</title></circle><circle cx="199.8" cy="215.4" r="6.0"><title>36元 / 800 / 冰丝速干厨师工作服短袖定制高级酒店餐厅后厨房夏季防水防油套装</title></circle><circle cx="325.8" cy="215.4" r="6.0"><title>54.66元 / 800 / 粉色蚕丝棉polo衫工作服定制印logo夏季4s店公司展会团体短袖工装</title></circle><circle cx="175.5" cy="215.4" r="6.0"><title>32.4元 / 800 / 餐饮工作服定制T恤短袖烤鱼火锅酒店奶茶餐厅饭店服务员POLO衫夏</title></circle><circle cx="120.1" cy="217.5" r="5.9"><title>24.2元 / 700 / 夏季餐饮服务员短袖工作服polo衫定制超市奶茶火锅店工装女印logo</title></circle><circle cx="260.5" cy="217.5" r="5.9"><title>45元 / 700 / 夏季保洁服短长袖女酒店客房保洁员工作服物业宾馆清洁工套装制服</title></circle><circle cx="109.9" cy="219.6" r="5.7"><title>22.68元 / 600 / 冰丝速干polo衫定制工作服夏季企业团体文化衫工装短袖T恤印logo</title></circle><circle cx="339.9" cy="219.6" r="5.7"><title>56.76元 / 600 / 绿色polo衫工作服定制印logo4s店公司展会团建团体工装短袖t恤夏</title></circle><circle cx="220.0" cy="219.6" r="5.7"><title>39元 / 600 / 冰丝餐饮工作服短袖polo衫定制夏季奶茶咖啡店前厅饭店服务员T恤</title></circle><circle cx="160.0" cy="221.7" r="5.5"><title>30.11元 / 500 / 凉感抗菌polo衫工作服定制印logo夏季企业公司团体文化衫短袖工装</title></circle><circle cx="150.4" cy="221.7" r="5.5"><title>28.68元 / 500 / 冰丝t恤餐饮工作服定制印logo咖啡饭店服务员夏季短袖polo衫工装</title></circle><circle cx="315.2" cy="221.7" r="5.5"><title>53.1元 / 500 / 中医馆工作服定制中式养身推拿按摩理疗技师夏季亚麻服务员短袖女</title></circle><circle cx="385.4" cy="221.7" r="5.5"><title>63.5元 / 500 / 夏季冰丝工作服定制polo文化衫男短袖工衣企业服装t恤订做印logo</title></circle><circle cx="319.3" cy="221.7" r="5.5"><title>53.7元 / 500 / 高端Polo衫工作服定制logo冰丝棉短袖T恤企业团体文化衫翻领工装</title></circle><circle cx="267.3" cy="223.8" r="5.3"><title>46元 / 400 / 冰丝速干餐饮工作服短袖夏季餐厅饭店服务员T恤定制印logo墨绿色</title></circle><circle cx="95.8" cy="223.8" r="5.3"><title>20.6元 / 400 / 冰丝速干polo衫工作服定制印logo夏季薄款女4s店团队工装短袖t恤</title></circle><circle cx="321.3" cy="223.8" r="5.3"><title>54元 / 400 / 冰丝餐饮工作服短袖定制印logo夏季餐厅火锅饭店服务员POLO衫工装</title></circle><circle cx="198.7" cy="225.8" r="5.1"><title>35.84元 / 300 / 冰丝polo衫工作服t恤定制logo幼儿园老师同学聚会班服短袖文化衫</title></circle><circle cx="409.7" cy="225.8" r="5.1"><title>67.1元 / 300 / 半拉链翻领polo衫定制高弹抗皱短袖速干t恤企业工作服印字logo夏</title></circle><circle cx="183.4" cy="225.8" r="5.1"><title>33.58元 / 300 / 纯棉t恤定制工作服夏季翻领短袖POLO衫男企业文化衫公司团体工装</title></circle><circle cx="193.8" cy="225.8" r="5.1"><title>35.11元 / 300 / 奶茶店工作服t恤定制印log咖啡厅餐饮服务员短袖高级感polo衫夏装</title></circle><circle cx="240.3" cy="227.9" r="4.8"><title>42元 / 200 / 拼领短袖工作服polo衫定制餐饮烘焙冰丝翻领前厅烧烤店服务员工装</title></circle><circle cx="403.7" cy="227.9" r="4.8"><title>66.2元 / 200 / 高端夏季工作服t恤定制印logo车企4s店销售工装半拉链POLO衫短袖</title></circle><circle cx="260.5" cy="227.9" r="4.8"><title>45元 / 200 / 厨师服短袖餐饮酒店饭店定制工装后厨房夏季透气高端厨师工作服男</title></circle><circle cx="470.5" cy="227.9" r="4.8"><title>76.1元 / 200 / 夏季polo衫定制工作服t恤印logo短袖公司团建周年文化衫团队工衣</title></circle><circle cx="448.9" cy="227.9" r="4.8"><title>72.9元 / 200 / 莫代尔polo衫定制工作服印Logo高端商务翻领短袖团体大码工装t恤</title></circle><circle cx="260.5" cy="227.9" r="4.8"><title>45元 / 200 / 冰丝餐饮工作服定制夏季薄款t恤咖啡烘焙面包店餐厅团队工装短袖</title></circle><circle cx="328.7" cy="227.9" r="4.8"><title>55.1元 / 200 / 华夫格冰丝无痕POLO衫工作服定制印logo企业商务团队短袖T恤工装</title></circle><circle cx="145.8" cy="230.0" r="4.4"><title>28元 / 100 / 纯棉烘焙工作服t恤定制印logo餐饮烧烤店夏季服务员圆领工装短袖</title></circle><circle cx="121.1" cy="230.0" r="4.4"><title>24.35元 / 100 / 新款冰丝棉polo衫工作服定制logo夏季t恤4S店团体短袖厂服员工装</title></circle><circle cx="348.3" cy="230.0" r="4.4"><title>58元 / 100 / 高端酒店服务员工作服男短袖夏季中式餐厅餐饮酒楼饭店服装女定制</title></circle><circle cx="696.0" cy="230.0" r="4.4"><title>110元 / 100 / 夏季速干短袖套装定制工作服工厂售后安装维修工薄款透气劳保工装</title></circle><circle cx="220.0" cy="230.0" r="4.4"><title>39元 / 100 / 夏季速干透气短袖工作服套装男薄款汽修物流员工厂服上衣工装耐脏</title></circle><circle cx="409.7" cy="230.0" r="4.4"><title>67.1元 / 100 / 海鸥领POLO衫定制印logo工装4S店工作服汽车销售工衣短袖V领t恤男</title></circle><circle cx="139.0" cy="230.0" r="4.4"><title>27元 / 100 / 餐饮工作服定制印logo夏季餐厅服务员冰丝短袖奶茶店工装polo衫女</title></circle><circle cx="325.1" cy="230.0" r="4.4"><title>54.56元 / 100 / 新中式餐饮工作服定制夏季中餐厅火锅饭店茶楼服务员专用短袖工装</title></circle><circle cx="280.8" cy="230.0" r="4.4"><title>48元 / 100 / 冰丝半拉链polo衫工作服定制印logo企业团体短袖员工工装翻领t恤</title></circle><circle cx="187.6" cy="230.0" r="4.4"><title>34.2元 / 100 / 2026新款餐饮厨师工作服定制短袖夏季烘焙餐厅饭店后厨房员工装男</title></circle><circle cx="342.9" cy="230.0" r="4.4"><title>57.2元 / 100 / 冰丝棉POLO衫定制工作服短袖印logo夏季企业团队工装T恤文化衫女</title></circle><circle cx="242.0" cy="230.1" r="4.4"><title>42.26元 / 95 / 高端商务冰丝无痕polo衫定制工作服印logo企业公司广告衫短袖夏季</title></circle><circle cx="376.0" cy="230.2" r="4.4"><title>62.1元 / 90 / 后蕴餐饮服务员工作服短袖女酒店中餐厅火锅饭店农家乐服装特色夏</title></circle><circle cx="348.3" cy="230.4" r="4.3"><title>58元 / 83 / 中式盘扣餐饮工作服短袖夏季中餐厅火锅店服务员logo定制工装短袖</title></circle><circle cx="226.8" cy="230.4" r="4.3"><title>40元 / 83 / 冰丝餐饮工作服定制印logo夏季奶茶咖啡酒饭店服务员工装短袖t恤</title></circle><circle cx="351.7" cy="230.5" r="4.3"><title>58.5元 / 75 / 后蕴简约厨师工作服男短袖夏季酒店餐饮专业厨房厨师服装女透气白</title></circle><circle cx="403.7" cy="230.5" r="4.3"><title>66.2元 / 74 / 莫兰迪卡其色网红山野风衬衫定制餐饮火锅奶茶店服务员工作服短袖</title></circle><circle cx="491.4" cy="230.5" r="4.3"><title>79.2元 / 74 / 高端山野风餐饮工作服定制印logo夏季短袖衬衫奶茶餐厅服务员工装</title></circle><circle cx="254.5" cy="230.6" r="4.3"><title>44.1元 / 71 / 新中式国风服务员短袖夏季餐厅火锅饭店亚麻工装餐饮厨师工作服男</title></circle><circle cx="270.7" cy="230.7" r="4.2"><title>46.5元 / 68 / 冰丝速干polo衫定制工作服短袖电信移动营业厅员工t恤工装印logo</title></circle><circle cx="288.9" cy="230.7" r="4.2"><title>49.2元 / 68 / 服务员工作服中国风夏季酒店茶楼餐厅饭店火锅店工装定制盘扣短袖</title></circle><circle cx="301.0" cy="231.0" r="4.2"><title>51元 / 53 / 高端速干POLO衫工作服定制印logo公司员工通勤短袖文化衫工装t恤</title></circle><circle cx="125.5" cy="231.0" r="4.2"><title>25元 / 53 / 冰丝餐饮工作服T恤定制logo夏火锅奶茶店餐厅服务员圆领短袖工装</title></circle><circle cx="342.9" cy="231.1" r="4.1"><title>57.2元 / 47 / 高端酒红POLO衫工作服定制印logo企业工装短袖T恤团体服文化衫夏</title></circle><circle cx="456.3" cy="231.1" r="4.1"><title>74元 / 47 / 咖啡店高端藏青色山野风衬衫定制餐饮酒楼奶茶店服务员工作服短袖</title></circle><circle cx="309.1" cy="231.1" r="4.1"><title>52.2元 / 45 / 新中式服务员工作服定制印logo夏季餐饮火锅饭店茶楼工装盘扣短袖</title></circle><circle cx="497.5" cy="231.2" r="4.1"><title>80.1元 / 43 / 高端中式酒店服务员工作服女红短袖茶楼饭店餐饮接待餐厅制服夏季</title></circle><circle cx="228.1" cy="231.2" r="4.1"><title>40.2元 / 43 / 冰丝V领餐饮服务员工作服定制夏季烧烤咖啡奶茶店前厅短袖工装t恤</title></circle><circle cx="412.4" cy="231.2" r="4.1"><title>67.5元 / 41 / 高级感餐饮工作服衬衣定制工装女咖啡店西餐厅服务员短袖衬衫套装</title></circle><circle cx="240.3" cy="231.2" r="4.1"><title>42元 / 41 / 美容师POLO衫定制印logo字美业美容院养生馆粉色工作服短袖T恤夏</title></circle><circle cx="351.7" cy="231.4" r="4.0"><title>58.5元 / 34 / 特色餐饮服务员工作服短袖夏季女中餐厅火锅饭店农家乐服装民族风</title></circle><circle cx="436.7" cy="231.4" r="4.0"><title>71.1元 / 34 / 后蕴简约保洁员工作服短袖女酒店客房服务员服装物业阿姨制服夏季</title></circle><circle cx="312.2" cy="231.4" r="4.0"><title>52.65元 / 34 / 2026冰丝保洁工作服定制印logo夏季酒店商场保洁阿姨薄款短袖工服</title></circle><circle cx="216.7" cy="231.4" r="4.0"><title>38.5元 / 34 / 夏季奶茶咖啡店冰丝餐饮工作服短袖polo衫定制前厅饭店服务员T恤</title></circle><circle cx="369.9" cy="231.6" r="4.0"><title>61.2元 / 25 / 时尚火锅店服务员工作服短袖女酒店餐饮新中式餐厅制服夏季宽松款</title></circle><circle cx="171.4" cy="231.9" r="3.8"><title>31.8元 / 9 / 中国移动工作服polo衫定制夏季冰丝棉短袖营业厅企业员工装t恤女</title></circle><circle cx="213.3" cy="231.9" r="3.8"><title>38元 / 8 / 冰丝餐饮工作服短袖定制夏季餐厅火锅店厨房服务员工装polo衫</title></circle><circle cx="395.6" cy="231.9" r="3.8"><title>65元 / 8 / 咖啡厅工作服短袖女蛋糕奶茶面包店西餐厅服务员服装餐饮夏季高级</title></circle><circle cx="463.1" cy="232.0" r="3.7"><title>75元 / 4 / 后蕴高档国风中医工作服短袖女男酒店客房服务员保洁阿姨服装夏季</title></circle>
+    </svg></div>
+    <div class="chart-panel"><div class="chart-title">各价格带平均销量 · 折线图</div>
+    <svg class="line-chart" viewBox="0 0 680 220" role="img" aria-label="价格带效率折线图">
+      <line class="axis" x1="50" y1="174" x2="656" y2="174" />
+      <line class="axis" x1="50" y1="18" x2="50" y2="174" />
+      <path class="line-path" d="M50.0,18.0 L252.0,64.6 L454.0,75.8 L656.0,137.6" />
+      <circle cx="50.0" cy="18.0" r="5" /><text class="point-value" x="50.0" y="8.0" text-anchor="middle">1498</text><circle cx="252.0" cy="64.6" r="5" /><text class="point-value" x="252.0" y="54.6" text-anchor="middle">1051</text><circle cx="454.0" cy="75.8" r="5" /><text class="point-value" x="454.0" y="65.8" text-anchor="middle">943</text><circle cx="656.0" cy="137.6" r="5" /><text class="point-value" x="656.0" y="127.6" text-anchor="middle">350</text>
+      <text class="axis-label" x="50.0" y="202" text-anchor="middle">低价带</text><text class="axis-label" x="252.0" y="202" text-anchor="middle">中低价带</text><text class="axis-label" x="454.0" y="202" text-anchor="middle">中高价带</text><text class="axis-label" x="656.0" y="202" text-anchor="middle">高价带</text>
+    </svg></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>样本内平均销量最高的是 低价带，价格区间 15-34.2 元。</p></div><div><b>经营解释</b><p>这只能说明搜索页当前销量集中，不代表利润或投放效率。</p></div><div><b>可执行动作</b><p>用散点图找价格甜区和异常值，再拆引流款、主推款、形象款。</p></div></div>
+    <table><thead><tr><th>价格带</th><th>范围</th><th>商品数</th><th>占比</th><th>样本销量合计</th><th>平均销量</th></tr></thead><tbody><tr><td>低价带</td><td>15-34.2</td><td>24</td><td>25.8%</td><td>3.6万</td><td>1498</td></tr><tr><td>中低价带</td><td>34.2-46</td><td>23</td><td>24.7%</td><td>2.4万</td><td>1051</td></tr><tr><td>中高价带</td><td>46-58</td><td>23</td><td>24.7%</td><td>2.2万</td><td>943</td></tr><tr><td>高价带</td><td>58-110</td><td>23</td><td>24.7%</td><td>8049</td><td>350</td></tr></tbody></table>
+    <p class="lead">价格带不是让你直接跟价，而是判断每个 SKU 应该承担什么任务。低价款负责被看见，主推款负责讲清价值，形象款负责抬高认知。</p>
+  </section>
+  <section class="section" id="c6">
+    <h2>06 店铺集中度与所在地</h2>
+    <p>当前样本店铺 HHI 约为 357，只用于判断样本里的店铺集中度。</p>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>店铺 HHI 约 357，样本内店铺数 47 个。</p></div><div><b>经营解释</b><p>市场偏分散，但分散也意味着卖点表达容易同质化。</p></div><div><b>可执行动作</b><p>不要只看第一名，重点对比 TOP 店铺和腰部店铺的标题、主图和活动信息差异。</p></div></div>
+    <div class="grid2">
+      <div class="chart-panel"><div class="chart-title">TOP 店铺商品数 · 横向排行</div><div class="bar-list"><div class="bar-row"><span>杰米都旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#0f8b8d;"></div></div><b>8 个</b></div><div class="bar-row"><span>后蕴旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#0f8b8d;"></div></div><b>8 个</b></div><div class="bar-row"><span>沛点旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:62.5%;background:#0f8b8d;"></div></div><b>5 个</b></div><div class="bar-row"><span>北罗服饰旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#0f8b8d;"></div></div><b>4 个</b></div><div class="bar-row"><span>骏乐天驰旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#0f8b8d;"></div></div><b>4 个</b></div><div class="bar-row"><span>潮名志旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#0f8b8d;"></div></div><b>4 个</b></div><div class="bar-row"><span>闲升旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:#0f8b8d;"></div></div><b>3 个</b></div><div class="bar-row"><span>俪楚旗舰店</span><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:#0f8b8d;"></div></div><b>3 个</b></div></div></div>
+      <div class="chart-panel"><div class="chart-title">所在地商品数 · 柱状图</div><div class="column-chart"><div class="col-item"><div class="col-value">70 个</div><div class="col-track"><div class="col-fill" style="height:100.0%;background:var(--chart-1);"></div></div><div class="col-label">湖北 武汉</div></div><div class="col-item"><div class="col-value">8 个</div><div class="col-track"><div class="col-fill" style="height:11.4%;background:var(--chart-2);"></div></div><div class="col-label">河南 郑州</div></div><div class="col-item"><div class="col-value">5 个</div><div class="col-track"><div class="col-fill" style="height:7.1%;background:var(--chart-3);"></div></div><div class="col-label">广东 深圳</div></div><div class="col-item"><div class="col-value">3 个</div><div class="col-track"><div class="col-fill" style="height:4.3%;background:var(--chart-4);"></div></div><div class="col-label">广东 广州</div></div><div class="col-item"><div class="col-value">2 个</div><div class="col-track"><div class="col-fill" style="height:4.0%;background:var(--chart-5);"></div></div><div class="col-label">河北 保定</div></div><div class="col-item"><div class="col-value">1 个</div><div class="col-track"><div class="col-fill" style="height:4.0%;background:var(--chart-6);"></div></div><div class="col-label">江西 南昌</div></div><div class="col-item"><div class="col-value">1 个</div><div class="col-track"><div class="col-fill" style="height:4.0%;background:var(--chart-7);"></div></div><div class="col-label">浙江 杭州</div></div><div class="col-item"><div class="col-value">1 个</div><div class="col-track"><div class="col-fill" style="height:4.0%;background:var(--chart-8);"></div></div><div class="col-label">江苏 苏州</div></div></div></div>
+    </div>
+    <div class="compare-block"><div class="chart-title">主产区 vs 其他地区对比</div><table><thead><tr><th>对比维度</th><th>湖北产业带</th><th>其他地区</th></tr></thead><tbody><tr><td>商品数量</td><td>70</td><td>23</td></tr><tr><td>均价</td><td>44.82</td><td>56.88</td></tr><tr><td>天猫占比</td><td>100.0%</td><td>69.6%</td></tr><tr><td>单品均销量</td><td>880</td><td>1229</td></tr></tbody></table><div class="insight-box"><b>💡 对比小结</b><p>湖北产业带 商品数约为其他地区的 3.0 倍；均价更低；单品均销量更低。</p><p>湖北产业带 更像供应链/产业带型打法：供给密度高、价格更压缩，优势来自规模、周转和上新效率。</p><p><strong>动作建议：</strong>非主产区玩家不要直接拼低价，应该把差异化产品、品牌信任、服务承诺或场景化主图放到第一屏。</p></div></div>
+    <table><thead><tr><th>店铺</th><th>商品数</th><th>占比</th><th>样本销量合计</th></tr></thead><tbody><tr><td>杰米都旗舰店</td><td>8</td><td>8.6%</td><td>1691</td></tr><tr><td>后蕴旗舰店</td><td>8</td><td>8.6%</td><td>313</td></tr><tr><td>沛点旗舰店</td><td>5</td><td>5.4%</td><td>1283</td></tr><tr><td>北罗服饰旗舰店</td><td>4</td><td>4.3%</td><td>5895</td></tr><tr><td>骏乐天驰旗舰店</td><td>4</td><td>4.3%</td><td>3900</td></tr><tr><td>潮名志旗舰店</td><td>4</td><td>4.3%</td><td>953</td></tr><tr><td>闲升旗舰店</td><td>3</td><td>3.2%</td><td>1.1万</td></tr><tr><td>俪楚旗舰店</td><td>3</td><td>3.2%</td><td>3841</td></tr></tbody></table>
+    <table><thead><tr><th>所在地</th><th>商品数</th><th>占比</th><th>样本销量合计</th></tr></thead><tbody><tr><td>湖北 武汉</td><td>70</td><td>75.3%</td><td>6.2万</td></tr><tr><td>河南 郑州</td><td>8</td><td>8.6%</td><td>313</td></tr><tr><td>广东 深圳</td><td>5</td><td>5.4%</td><td>1053</td></tr><tr><td>广东 广州</td><td>3</td><td>3.2%</td><td>1.1万</td></tr><tr><td>河北 保定</td><td>2</td><td>2.2%</td><td>8000</td></tr><tr><td>江西 南昌</td><td>1</td><td>1.1%</td><td>3000</td></tr><tr><td>浙江 杭州</td><td>1</td><td>1.1%</td><td>2000</td></tr><tr><td>江苏 苏州</td><td>1</td><td>1.1%</td><td>1000</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c7">
+    <h2>07 标题高频词与卖点打法</h2>
+    <div class="chart-panel"><div class="chart-title">标题/标签高频词覆盖率 · 气泡图</div><div class="bubble-cloud"><div class="bubble" style="width:144px;height:144px;background:var(--chart-1);"><strong>工作服</strong><span>100.0%</span></div><div class="bubble" style="width:143px;height:143px;background:var(--chart-2);"><strong>短袖</strong><span>94.6%</span></div><div class="bubble" style="width:136px;height:136px;background:var(--chart-3);"><strong>定制</strong><span>87.1%</span></div><div class="bubble" style="width:122px;height:122px;background:var(--chart-4);"><strong>包邮</strong><span>71.0%</span></div><div class="bubble" style="width:108px;height:108px;background:var(--chart-5);"><strong>logo</strong><span>55.9%</span></div><div class="bubble" style="width:107px;height:107px;background:var(--chart-6);"><strong>工装</strong><span>54.8%</span></div><div class="bubble" style="width:99px;height:99px;background:var(--chart-7);"><strong>印logo</strong><span>45.2%</span></div><div class="bubble" style="width:97px;height:97px;background:var(--chart-8);"><strong>polo</strong><span>43.0%</span></div><div class="bubble" style="width:94px;height:94px;background:var(--chart-1);"><strong>服务员</strong><span>39.8%</span></div><div class="bubble" style="width:94px;height:94px;background:var(--chart-2);"><strong>餐饮</strong><span>39.8%</span></div><div class="bubble" style="width:92px;height:92px;background:var(--chart-3);"><strong>冰丝</strong><span>37.6%</span></div><div class="bubble" style="width:91px;height:91px;background:var(--chart-4);"><strong>退货宝</strong><span>36.6%</span></div></div></div>
+    <div class="term-pills"><div class="chart-title">标题高频词 · 看对手在强调什么</div><div class="pill-rack"><span class="term-pill hot">工作服 <b>×93</b></span><span class="term-pill hot">短袖 <b>×88</b></span><span class="term-pill hot">定制 <b>×81</b></span><span class="term-pill hot">包邮 <b>×66</b></span><span class="term-pill hot">logo <b>×52</b></span><span class="term-pill">工装 <b>×51</b></span><span class="term-pill">印logo <b>×42</b></span><span class="term-pill">polo <b>×40</b></span><span class="term-pill">服务员 <b>×37</b></span><span class="term-pill">餐饮 <b>×37</b></span><span class="term-pill">冰丝 <b>×35</b></span><span class="term-pill">退货宝 <b>×34</b></span><span class="term-pill">超级立减 <b>×28</b></span><span class="term-pill">员工 <b>×27</b></span><span class="term-pill">餐厅 <b>×23</b></span><span class="term-pill">企业 <b>×20</b></span><span class="term-pill">文化衫 <b>×20</b></span><span class="term-pill">高端 <b>×20</b></span><span class="term-pill">团体 <b>×20</b></span><span class="term-pill">女 <b>×19</b></span><span class="term-pill">T恤 <b>×18</b></span><span class="term-pill">饭店 <b>×18</b></span><span class="term-pill">男 <b>×17</b></span><span class="term-pill">奶茶 <b>×15</b></span><span class="term-pill">公司 <b>×13</b></span><span class="term-pill">酒店 <b>×13</b></span><span class="term-pill">速干 <b>×11</b></span><span class="term-pill">POLO <b>×11</b></span><span class="term-pill">薄款 <b>×10</b></span><span class="term-pill">咖啡 <b>×10</b></span></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>高频词 TOP5 是 工作服、短袖、定制、包邮、logo。</p></div><div><b>经营解释</b><p>这些是准入词，不是差异化。继续堆词只会让搜索卡片更像同行。</p></div><div><b>可执行动作</b><p>把词根翻译成买家问题：搭建方式、天气能力、容量人数、使用场景、价格利益。</p></div></div>
+    <table><thead><tr><th>词根/表达</th><th>出现商品数</th><th>覆盖率</th><th>平均价格</th><th>平均销量</th><th>样例标题</th></tr></thead><tbody><tr><td>工作服</td><td>93</td><td>100.0%</td><td>47.8</td><td>966</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr><tr><td>短袖</td><td>88</td><td>94.6%</td><td>47.85</td><td>867</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr><tr><td>定制</td><td>81</td><td>87.1%</td><td>46.27</td><td>1033</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr><tr><td>包邮</td><td>66</td><td>71.0%</td><td>44.89</td><td>1092</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr><tr><td>logo</td><td>52</td><td>55.9%</td><td>44.78</td><td>1234</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr><tr><td>工装</td><td>51</td><td>54.8%</td><td>43.76</td><td>940</td><td>高端冰丝polo衫工作服定制印logo夏季薄款男4s店团队工装短袖t恤</td></tr><tr><td>印logo</td><td>42</td><td>45.2%</td><td>45.14</td><td>996</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr><tr><td>polo</td><td>40</td><td>43.0%</td><td>40.2</td><td>1448</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr><tr><td>服务员</td><td>37</td><td>39.8%</td><td>47.83</td><td>342</td><td>时尚火锅店服务员工作服短袖女酒店餐饮新中式餐厅制服夏季宽松款</td></tr><tr><td>餐饮</td><td>37</td><td>39.8%</td><td>46.06</td><td>341</td><td>时尚火锅店服务员工作服短袖女酒店餐饮新中式餐厅制服夏季宽松款</td></tr><tr><td>冰丝</td><td>35</td><td>37.6%</td><td>39.16</td><td>806</td><td>高端冰丝polo衫工作服定制印logo夏季薄款男4s店团队工装短袖t恤</td></tr><tr><td>退货宝</td><td>34</td><td>36.6%</td><td>53.53</td><td>669</td><td>时尚火锅店服务员工作服短袖女酒店餐饮新中式餐厅制服夏季宽松款</td></tr><tr><td>超级立减</td><td>28</td><td>30.1%</td><td>56.81</td><td>273</td><td>时尚火锅店服务员工作服短袖女酒店餐饮新中式餐厅制服夏季宽松款</td></tr><tr><td>员工</td><td>27</td><td>29.0%</td><td>49.57</td><td>300</td><td>时尚火锅店服务员工作服短袖女酒店餐饮新中式餐厅制服夏季宽松款</td></tr><tr><td>餐厅</td><td>23</td><td>24.7%</td><td>48.63</td><td>374</td><td>时尚火锅店服务员工作服短袖女酒店餐饮新中式餐厅制服夏季宽松款</td></tr><tr><td>企业</td><td>20</td><td>21.5%</td><td>46.82</td><td>1308</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr></tbody></table>
+    <p>准入词要保留，但不要把主图和标题都写成词根堆叠。真正要拆的是：这些词分别在回答搭建方式、天气能力、容量人数、场景还是价格。</p>
+  </section>
+  <section class="section" id="c8">
+    <h2>08 营销话术与活动标签</h2>
+    <div class="chart-panel"><div class="chart-title">活动标签覆盖率 · 热区标签</div><div class="tag-heat"><span style="--heat:0.71;border-color:var(--chart-1);"><b>包邮</b>71.0%</span><span style="--heat:0.37;border-color:var(--chart-2);"><b>退货宝</b>36.6%</span><span style="--heat:0.30;border-color:var(--chart-3);"><b>超级立减</b>30.1%</span><span style="--heat:0.03;border-color:var(--chart-4);"><b>淘金币</b>3.2%</span></div></div>
+    <div class="diagnosis-card"><div><b>数据发现</b><p>常见活动标签是 包邮、退货宝、超级立减、淘金币。</p></div><div><b>经营解释</b><p>促销信息密度高时，买家更难看清产品本身差异。</p></div><div><b>可执行动作</b><p>促销保留在辅助层，主图主体和标题前半段先讲产品选择理由。</p></div></div>
+    <table><thead><tr><th>活动/话术</th><th>出现商品数</th><th>覆盖率</th><th>样本销量合计</th><th>样例活动信息</th></tr></thead><tbody><tr><td>包邮</td><td>66</td><td>71.0%</td><td>7.2万</td><td>新品 包邮 公益宝贝</td></tr><tr><td>退货宝</td><td>34</td><td>36.6%</td><td>2.3万</td><td>超级立减10% 退货宝 包邮</td></tr><tr><td>超级立减</td><td>28</td><td>30.1%</td><td>7636</td><td>超级立减10% 退货宝 包邮</td></tr><tr><td>淘金币</td><td>3</td><td>3.2%</td><td>800</td><td>超级立减10% 淘金币已抵2.5元 48小时内发</td></tr></tbody></table>
+  </section>
+  <section class="section" id="c9">
+    <h2>09 头部爆款 TOP10</h2>
+    <table><thead><tr><th>排名</th><th>商品类型</th><th>价格</th><th>销量文本</th><th>店铺</th><th>所在地</th><th>标题</th></tr></thead><tbody><tr><td>1</td><td>服装类型</td><td>57.2</td><td>1万+人付款</td><td>米光旗舰店</td><td>湖北 武汉</td><td>高端灰色工作服t恤定制印绣logo夏季4s店公司团体工装polo衫短袖</td></tr><tr><td>2</td><td>定制服务</td><td>25.8</td><td>1万+人付款</td><td>闲升旗舰店</td><td>湖北 武汉</td><td>冰丝工作服定制polo衫短袖夏季男装企业翻领工装文化衫t恤印logo</td></tr><tr><td>3</td><td>服装类型</td><td>15</td><td>9000+人付款</td><td>末皖旗舰店</td><td>广东 广州</td><td>翻领工作服定制T恤工衣订做刺绣纯棉广告文化polo衫短袖印字logo</td></tr><tr><td>4</td><td>服装类型</td><td>38</td><td>7000+人付款</td><td>奥薇婉旗舰店</td><td>湖北 武汉</td><td>夏季薄长袖耐磨工作服套装男工厂车间厂服工装定制维修汽修劳保服</td></tr><tr><td>5</td><td>服装类型</td><td>38</td><td>5000+人付款</td><td>北罗服饰旗舰店</td><td>湖北 武汉</td><td>高端冰丝polo衫工作服定制印logo夏季薄款男4s店团队工装短袖t恤</td></tr><tr><td>6</td><td>服装类型</td><td>38</td><td>5000+人付款</td><td>奥薇婉旗舰店</td><td>河北 保定</td><td>夏季短袖工作服套装男薄款耐磨车间维修工厂服上衣汽修工程劳保服</td></tr><tr><td>7</td><td>定制服务</td><td>63.5</td><td>3000+人付款</td><td>依扬玖源旗舰店</td><td>河北 保定</td><td>企业级标准 | 耐穿有型 | 免费定制 | 夏季工作服薄款</td></tr><tr><td>8</td><td>使用场景</td><td>19.8</td><td>3000+人付款</td><td>俪楚旗舰店</td><td>湖北 武汉</td><td>餐饮工作服t恤定制印logo夏季餐厅奶茶烧烤店服务员纯棉短袖衣服</td></tr><tr><td>9</td><td>定制服务</td><td>53.4</td><td>3000+人付款</td><td>鼎作旗舰店</td><td>江西 南昌</td><td>企业员工夏季工作服polo衫定制印logo短袖纯棉T恤广告文化衫刺绣</td></tr><tr><td>10</td><td>定制服务</td><td>48</td><td>2000+人付款</td><td>姆秋凯旗舰店</td><td>浙江 杭州</td><td>夏季polo衫定制工作服印logo纯棉高端企业短袖t恤刺绣公司文化衫</td></tr></tbody></table>
+    <p>TOP10 的价值不是让你照抄，而是判断头部商品把搜索页第一眼押在了什么问题上。</p>
+  </section>
+  <section class="section" id="c10">
+    <h2>10 选中竞品快拆</h2>
+    <div class="competitor">
+      <p><strong>样本内销量靠前商品：</strong>高端灰色工作服t恤定制印绣logo夏季4s店公司团体工装polo衫短袖</p>
+      <p><strong>店铺/价格/销量：</strong>米光旗舰店 / 57.2 元 / 1万+人付款</p>
+      <p><strong>商品类型：</strong>服装类型</p>
+      <p><strong>标签/规格线索：</strong>官方暂无数据</p>
+      <p><strong>活动信息：</strong>新品 48小时内发 包邮</p>
+    </div>
+    <p class="note">当前输入只能支持搜索结果页快拆。要做完整竞品报告，需要继续补充详情页图片、评价、问大家和 SKU 图。</p>
+  </section>
+  <section class="section" id="c11">
+    <h2>11 机会点与风险提示</h2>
+    <div class="grid2"><div class="point"><strong>先选搜索页角色，不要只堆热门词</strong><p>高频词 TOP5 是 工作服、短袖、定制、包邮、logo，覆盖率已经很高。</p><p>标题保留准入词，主图第一屏只押一个主答案：速开、过夜防雨、家庭大空间、黑胶防晒或轻量便携。</p></div><div class="point"><strong>用价格带决定 SKU 角色</strong><p>当前样本价格中位数 46 元；样本销售效率较高的价格段是 低价带。</p><p>拆出引流款、主推款、形象款，不要让所有 SKU 都承担同一个卖点。</p></div><div class="point"><strong>从头部类型里找可迁移打法</strong><p>样本内销量贡献较高的产品类型是 服装类型。</p><p>拆头部商品的标题结构、主图承诺和活动信息，但不要复制品牌词、资质和不可验证承诺。</p></div><div class="point"><strong>测试低频高效表达</strong><p>T恤、男、公司、薄款</p><p>把这些词放进副标题、主图角标或详情页解释位，先做小流量测试。</p></div><div class="point risk"><strong>样本重复会放大局部判断</strong><p>原始 94 行，去重后 93 个商品。</p><p>所有份额和排行按去重样本看，后续翻页导出也要先去重。</p></div><div class="point risk"><strong>低价带高销量不等于适合跟价</strong><p>最低价 15 元，最高价 110 元，价差很大。</p><p>没有成本、投放和退货数据时，不输出强入场或利润判断。</p></div><div class="point risk"><strong>活动信息容易压住产品理由</strong><p>活动信息覆盖 93 个商品。</p><p>促销可以保留，但主图第一眼仍要先讲清产品类型和使用场景。</p></div><div class="point risk"><strong>促销话术同质化</strong><p>常见活动词包括 包邮、退货宝、超级立减、淘金币。</p><p>不要只模仿券、包邮、赠品，优先证明产品为什么值这个价。</p></div></div>
+  </section>
+  <section class="section" id="c12">
+    <h2>12 第一轮经营动作</h2>
+    <div class="grid2"><div class="action"><strong>标题</strong><p>`工作服、短袖、定制、包邮、logo` 是当前搜索页的高频表达，属于准入词，不适合只靠堆叠取胜。</p><p>第一轮标题保留核心类目词，同时用 `T恤、男、公司、薄款` 这类差异化词做组合测试。</p></div><div class="action"><strong>主图</strong><p>搜索页主图要先回答买家第一眼问题：这是什么、适合什么场景、为什么点它。</p><p>首图不要只堆装备感，优先明确搭建方式、容量/人数、天气能力和使用场景中的一个主答案。</p></div><div class="action"><strong>价格/SKU</strong><p>样本内销售效率更值得先看的价格段是 低价带（15-34.2元），但这只是当前导出样本的对比。</p><p>不要直接跟最低价，先拆引流款、主推款和形象款，给每个 SKU 一个明确的搜索页角色。</p></div><div class="action"><strong>活动/详情页</strong><p>活动信息密度较高，主图和标题需要避免被促销压住核心产品理由</p><p>详情页承接主图承诺，补清材质、防晒/防雨、收纳尺寸、适用人数、搭建步骤和售后边界。</p></div></div>
+  </section>
+  <section class="section">
+    <h2>13 下一步补数清单</h2>
+    <ul>
+      <li>完整竞品拆解：补 TOP3 商品详情页图片、SKU图、主图视频、评价和问大家。</li>
+      <li>主图优化：用 TOP10 商品主图链接接主图洞察 Skill，继续拆视觉标签矩阵和点击缺口。</li>
+      <li>自家链接方案：补自家商品成本、SKU、当前主图、详情页和评价反馈，再生成标题/主图/SKU测试 Brief。</li>
+    </ul>
+  </section>
+  <section class="section boundary">
+    <h2>14 数据边界</h2>
+    <ul><li>多文件存在重复商品，已按商品ID/链接去重；原始 94 行，去重后 93 个商品。</li><li>类目字段存在官方暂无数据，子类目判断主要来自标题和标签。</li><li>店透视导出是搜索结果页快照，只能支持样本内经营判断，不代表平台全量市场。</li></ul>
+  </section>
+</main>
+</body>
+</html>

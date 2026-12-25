@@ -1,0 +1,4 @@
+interface:
+  display_name: "淘宝搜索主图规范自查"
+  short_description: "淘宝、天猫实物商品搜索主图设计与规范自查，辅助检查构图、营销字号、遮挡、留白与安全边框"
+  default_prompt: "Use $taobao-search-image-guide to execute this workflow with clear evidence boundaries."

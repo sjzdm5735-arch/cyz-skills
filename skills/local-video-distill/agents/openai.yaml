@@ -1,0 +1,4 @@
+interface:
+  display_name: "本地视频课程知识蒸馏"
+  short_description: "将本地视频课程或录屏蒸馏为带时间戳的逐字原稿、结构化学习指南与关键证据索引"
+  default_prompt: "Use $local-video-distill to execute this workflow with clear evidence boundaries."
