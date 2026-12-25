@@ -1,5 +1,7 @@
 # 网页与飞书资料归档
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/webbridge-archive-publisher)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 通过授权浏览器保存原始证据、Markdown、截图和阅读入口，记录失败及资源对应关系。
 
 ## 开始使用

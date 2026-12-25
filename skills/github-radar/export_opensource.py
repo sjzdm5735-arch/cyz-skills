@@ -22,6 +22,7 @@ FILES = (
     '立即手动扫一次.bat', *IMAGES,
 )
 
+
 def private_values(root):
     # Compare in memory. Never echo a match or write it to a report.
     if os.getenv('GITHUB_TOKEN','').strip():
@@ -41,6 +42,7 @@ def private_values(root):
         with closing(sqlite3.connect(uri, uri=True)) as conn:
             for note, in conn.execute("SELECT DISTINCT user_note FROM repos WHERE trim(user_note)!=''"):
                 yield note
+
 
 def scan(directory, secrets=()):
     secrets = tuple(secrets)
@@ -64,7 +66,7 @@ def scan(directory, secrets=()):
         normalized = text.replace('\\','/').lower()
         if ('\x00' in text or re.search(r'g(?:hp_|ithub_pat_)', normalized)
                 or re.search(r'[a-z]:/+(?:公众号文章总库|公众号协作|users/[^/]+/)', normalized)
-                or 'private_brand_sentinel'+'pro' in normalized
+                or 'ai应用实战派'+'pro' in normalized
                 or re.search(r'''["']user_note["']\s*:\s*["'][^"']+''', text)
                 or any(v in text or json.dumps(v, ensure_ascii=False)[1:-1] in text for v in secrets)):
             raise ValueError(f'发现疑似隐私内容，检查 {name}')
@@ -74,6 +76,7 @@ def scan(directory, secrets=()):
     if json.loads((directory/'config.example.json').read_text('utf-8-sig')) != DEFAULTS:
         raise ValueError('示例设置与通用默认配置不一致')
     return count
+
 
 def build(out, root=ROOT):
     out = Path(out).resolve()
@@ -98,6 +101,7 @@ def build(out, root=ROOT):
         else:
             stage.rename(out)
     return scan(out,secrets)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='导出干净的开源版本')

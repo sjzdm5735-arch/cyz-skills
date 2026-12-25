@@ -1,5 +1,7 @@
 # 公众号后台数据复盘
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/wechat-account-data-review)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 合并公众号趋势与用户增长导出、文章档案，区分文章指标、每日信号和版式线索。
 
 ## 开始使用

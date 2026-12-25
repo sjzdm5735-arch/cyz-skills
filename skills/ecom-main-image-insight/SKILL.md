@@ -3,7 +3,7 @@ name: ecom-main-image-insight
 description: 电商主图洞察与成交方案 Skill。Use when analyzing or planning 淘宝、天猫、拼多多、京东、亚马逊、Shopify or 小红书商品主图, competitor main images, search-result screenshots, 店透视商品列表 exports, visual selling points, CTR problems, A/B test concepts, image prompts, 主图文案, 构图, or 商品首图点击率优化。
 ---
 
-# CYZ · 主图洞察 Skill
+# 电商主图洞察 Skill
 
 ## 目标
 

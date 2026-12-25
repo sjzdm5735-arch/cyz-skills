@@ -1,5 +1,7 @@
 # GitHub Repository Dissector
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/github-repo-dissector)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 一个用于理解、评估和试跑 GitHub 仓库的 Agent Skill。
 
 它会先回答“这是什么、怎么用、值不值得继续看”，再根据需要进入架构分析、安装试跑、增长信号或分享报告，而不是只复述 README 和 Star 数。

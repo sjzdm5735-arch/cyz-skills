@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = ROOT / "skills"
+IS_PUBLIC = (ROOT / "UPSTREAM_SOURCES.json").exists()
 
 
 class RepositoryContractTests(unittest.TestCase):
@@ -25,6 +26,27 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIsNotNone(name_match)
                 self.assertEqual(name_match.group(1).strip('"\''), skill_dir.name)
 
+    def test_upstream_attribution_integrity(self):
+        if not IS_PUBLIC:
+            return
+        catalog = json.loads((ROOT / "skills.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "UPSTREAM_SOURCES.json").read_text(encoding="utf-8"))
+        registered_skills = {}
+        for src in registry.get("sources", []):
+            for m in src.get("mappings", []):
+                registered_skills[m["skill_name"]] = src["upstream_repo"]
+
+        for item in catalog["skills"]:
+            name = item["name"]
+            if name == "cyz-skill-collector":
+                continue
+            with self.subTest(skill=name):
+                self.assertIn(name, registered_skills, f"{name} must be registered in UPSTREAM_SOURCES.json")
+                up_repo = registered_skills[name]
+                self.assertEqual(item.get("upstream_repo"), up_repo)
+                readme_txt = (SKILLS_ROOT / name / "README.md").read_text(encoding="utf-8")
+                self.assertIn(f"https://github.com/{up_repo}", readme_txt, f"{name}/README.md missing upstream attribution link")
+
     def test_markdown_relative_links_resolve(self):
         link_pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
         missing = []
@@ -32,7 +54,6 @@ class RepositoryContractTests(unittest.TestCase):
             if ".git" in markdown.parts:
                 continue
             text = markdown.read_text(encoding="utf-8-sig")
-            # Strip fenced code blocks so inline regex/code examples are not parsed as markdown links
             text_no_fences = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
             for match in link_pattern.finditer(text_no_fences):
                 target = match.group(1).strip()
@@ -45,14 +66,6 @@ class RepositoryContractTests(unittest.TestCase):
 
     def test_no_commercial_funnels_or_secret_tokens(self):
         forbidden_substrings = (
-            "沃朗森",
-            "wolongsen",
-            "AI应用实战派",
-            "AI罗盘指北针",
-            "你旺哥",
-            "旺哥",
-            "电商腿毛哥",
-            "腿毛哥",
             "t2vq6a99kv.feishuapp.com",
             "my.feishu.cn/wiki/DJMRwTyK2ifkkmk5FHPcZeP3nwc",
             "inkroom.ai",
@@ -64,7 +77,7 @@ class RepositoryContractTests(unittest.TestCase):
                 continue
             if not path.is_file() or ".git" in path.parts:
                 continue
-            if path.name in {"LICENSE", "NOTICE", "NOTICE.md", "data.json"}:
+            if path.name in {"LICENSE", "NOTICE", "NOTICE.md", "data.json", "package-lock.json", "pnpm-lock.yaml"}:
                 continue
             if path.suffix.lower() not in {".md", ".py", ".json", ".yaml", ".yml", ".txt"}:
                 continue

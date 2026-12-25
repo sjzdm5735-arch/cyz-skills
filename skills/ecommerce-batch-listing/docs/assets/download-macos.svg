@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 56" width="152" height="56">
+  <rect x=".5" y="3.5" width="151" height="49" rx="10" fill="#18191e" stroke="#ffffff" stroke-opacity=".25"/>
+  <g transform="translate(-5 4)"><g fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"><rect x="17" y="16" width="21" height="15" rx="2"/><path d="M14 34h27"/></g></g>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="white">
+    <text x="44" y="25" font-weight="bold" font-size="15">macOS</text>
+    <text x="44" y="41" font-size="12" opacity=".88">Apple 芯片</text>
+  </g>
+  <path d="M131 20v11m-5-5 5 5 5-5m-12 9h14" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

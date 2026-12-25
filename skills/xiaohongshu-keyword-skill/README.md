@@ -1,5 +1,7 @@
 # 小红书搜索下拉词两层采集 (`xiaohongshu-keyword-skill`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/xiaohongshu-keyword-skill](https://github.com/dstmg/xiaohongshu-keyword-skill)**（原作者：**dstmg (电商腿毛哥) / Yao** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`7354a54b8e`](https://github.com/dstmg/xiaohongshu-keyword-skill/commit/7354a54b8e70a4e3a25e42ead91f1f46c5da51d6)），著作权归原作者所有。
+
 采集小红书搜索下拉两层联想词，保留截图证据与来源路径，结合需求分类与商业价值评分导出 Excel 词表。
 
 - **所属分类**：搜索关键词与买家需求洞察

@@ -1,5 +1,7 @@
 # 飞书项目周报
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/feishu-project-weekly-report)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 从群聊、文档和多维表格收集证据，生成周报、跟进表及催办消息草稿。
 
 ## 快速使用

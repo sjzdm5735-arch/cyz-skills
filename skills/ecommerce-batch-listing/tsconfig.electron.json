@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist-electron",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": [
+    "electron",
+    "src/types.ts",
+    "src/domain.ts",
+    "src/platforms.ts",
+    "src/shop-account.ts",
+    "src/pdd-rim.ts",
+    "src/product-checks.ts",
+    "src/task-progress.ts",
+    "src/product-list.ts",
+    "src/workspace-state.ts"
+  ]
+}

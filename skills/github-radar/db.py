@@ -53,14 +53,18 @@ CREATE TABLE IF NOT EXISTS scan_runs(
 );
 """
 
+
 def now():
     return datetime.now().astimezone().isoformat(timespec='seconds')
+
 
 def day(ago=0):
     return (date.today()-timedelta(days=ago)).isoformat()
 
+
 class Connection(sqlite3.Connection):
     library_enabled: bool
+
 
 def connect(root):
     c = sqlite3.connect(root/'data/github_radar.sqlite3', timeout=30, factory=Connection)
@@ -70,11 +74,13 @@ def connect(root):
     c.execute('PRAGMA temp_store=MEMORY')
     return c
 
+
 def init(root):
     (root/'data').mkdir(parents=True, exist_ok=True)
     with closing(connect(root)) as c:
         c.execute('PRAGMA journal_mode=WAL')
         c.executescript(SCHEMA)
+
 
 @contextmanager
 def session(root, write=False):
@@ -82,8 +88,10 @@ def session(root, write=False):
         c.execute('BEGIN IMMEDIATE' if write else 'BEGIN')
         yield c
 
+
 def rows(c, sql, args=()):
     return [dict(r) for r in c.execute(sql,args)]
+
 
 def ensure(c, name):
     owner, repo = name.split('/')
@@ -93,17 +101,20 @@ def ensure(c, name):
         VALUES(?,?,?,?,?,?,?,?,?)""",(name.lower(),name,'https://github.com/'+name,owner,repo,stamp,stamp,
         int(owner.lower()==repo.lower()), PROFILE_REASON if owner.lower()==repo.lower() else None))
 
+
 def history(c, name):
     if not c.library_enabled:
         return []
     return rows(c, """SELECT * FROM peer_mentions WHERE repo_full_name=?
                        ORDER BY article_date DESC,account""",(name,))
 
+
 def get(c, name):
     row = c.execute('SELECT * FROM repos WHERE full_name=?',(name.lower(),)).fetchone()
     if row is None:
         raise KeyError('仓库尚未入库')
     return dict(row)
+
 
 def snapshot(c, name, patch, tags, today=None):
     """Prefer calendar day differences. No interpolation across missing days."""
@@ -123,6 +134,7 @@ def snapshot(c, name, patch, tags, today=None):
     sources = sorted(set(json.loads(current.get('source_tags_json','[]'))) | set(tags))
     c.execute("""INSERT OR REPLACE INTO daily_snapshots VALUES(?,?,?,?,?,?,?)""",
               (name,stamp,total,patch['stars_1d'],patch['stars_7d'],patch['trending_rank'],json.dumps(sources)))
+
 
 def save(c, name, fields):
     # Only internal fetcher/scorer keys may be written here.

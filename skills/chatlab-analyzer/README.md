@@ -1,5 +1,7 @@
 # ChatLab 群聊分析
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/chatlab-analyzer)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 使用 ChatLab 分析用户已有聊天导出，组织统计、搜索、SQL 和证据报告。
 
 ## 快速使用

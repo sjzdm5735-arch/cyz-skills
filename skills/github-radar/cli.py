@@ -8,6 +8,7 @@ import exporter
 from radar import Radar
 import queries
 
+
 def parser():
     p = argparse.ArgumentParser(description='开源仓库选品雷达')
     sub = p.add_subparsers(dest='action',required=True)
@@ -37,6 +38,7 @@ def parser():
             s.add_argument('--reason',default='')
     sub.add_parser('export')
     return p
+
 
 def main(argv=None,root=config.ROOT):
     args = parser().parse_args(argv)
@@ -77,6 +79,7 @@ def main(argv=None,root=config.ROOT):
             if not result['items']:
                 print('没有符合条件的仓库。')
     return 0
+
 
 if __name__=='__main__':
     for stream in (sys.stdout,sys.stderr):

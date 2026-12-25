@@ -1,5 +1,7 @@
 # 证据型分析报告
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/analysis-report-orchestrator)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 按决策任务选择监测、诊断、比较、预测等报告类型，审计资料、选择模型并检查结论边界。
 
 ## 开始使用

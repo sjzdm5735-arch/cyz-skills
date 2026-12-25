@@ -12,6 +12,7 @@ import peer_scanner
 import queries
 import scorer
 
+
 @contextmanager
 def scan_lock(root):
     # CLI scheduled scans and a browser scan share the same API quota.
@@ -28,6 +29,7 @@ def scan_lock(root):
             raise ValueError('另一轮扫描还在运行') from None
         yield
 
+
 def upsert(c, name, cfg, patch=None, sources=()):
     name = name.lower()
     db.ensure(c,name)
@@ -42,6 +44,7 @@ def upsert(c, name, cfg, patch=None, sources=()):
     fields.update(scorer.score_repo(previous|fields,db.history(c,name),cfg,previous))
     fields['scored_date'] = db.day()
     db.save(c,name,fields)
+
 
 class Radar:
     def __init__(self,root=config.ROOT,client=github_fetcher.GitHub):
@@ -249,6 +252,7 @@ class Radar:
         progress('刷新 AI 导出')
         exporter.export(self.root)
         return result
+
 
 @contextmanager
 def savepoint(c):

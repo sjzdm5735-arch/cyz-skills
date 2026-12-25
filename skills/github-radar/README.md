@@ -1,5 +1,7 @@
 # GitHub 开源项目每日选品雷达 (`github-radar`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-dev/github-radar](https://github.com/wangge-dev/github-radar)**（原作者：**wangge-dev (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`4f783cba04`](https://github.com/wangge-dev/github-radar/commit/4f783cba043c075e3f4959ec48aa0799c1ed2444)），著作权归原作者所有。
+
 零依赖本地 GitHub 开源仓库发现与选品雷达，支持行业预设检索、多维透明打分、周报卡片与可复用 Skill 候选筛选。
 
 - **所属分类**：深度分析、研究与开源雷达

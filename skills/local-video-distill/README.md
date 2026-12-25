@@ -1,5 +1,7 @@
 # 本地视频课程知识蒸馏 (`local-video-distill`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/local-video-distill](https://github.com/dstmg/local-video-distill)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`adacb5b8fa`](https://github.com/dstmg/local-video-distill/commit/adacb5b8fa531469e9c7fc9c649acc20a0e35b95)），著作权归原作者所有。
+
 将本地视频课程或录屏蒸馏为带时间戳的逐字原稿、结构化学习指南与关键证据索引。
 
 - **所属分类**：视频蒸馏与制作

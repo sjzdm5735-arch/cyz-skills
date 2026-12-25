@@ -1,5 +1,7 @@
 # GPT-Image 工业级视觉风格模板库 (`gpt-image-2-style-library`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-dev/awesome-gpt-image-2](https://github.com/wangge-dev/awesome-gpt-image-2/tree/main/agents/skills/gpt-image-2-style-library)**（原作者：**wangge-dev (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`b477278bb2`](https://github.com/wangge-dev/awesome-gpt-image-2/commit/b477278bb2a36d4c59655eb0daa4ce48e8dbc4c4)），著作权归原作者所有。
+
 基于结构化风格分类、场景标签与避坑约束，选择或改写电商与商业视觉图像生成提示词模板。
 
 - **所属分类**：电商视觉与商品页

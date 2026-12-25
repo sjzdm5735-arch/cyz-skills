@@ -487,7 +487,7 @@ def render_dashboard_hero(data: dict, opportunities: list[dict[str, object]]) ->
     return f"""
     <section class="hero">
       <div class="hero-story">
-        <div class="eyebrow">CYZ · 评价与问大家洞察 Skill</div>
+        <div class="eyebrow">电商评价与问大家洞察 Skill</div>
         <h1>评价与问大家 Dashboard</h1>
         <p>把购买后评价和购买前顾虑合成一份经营动作报告，先看哪里最该改，再落到主图、详情页、客服FAQ和产品路线图。</p>
         <div class="hero-tags">

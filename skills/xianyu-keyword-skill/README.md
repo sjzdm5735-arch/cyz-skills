@@ -1,5 +1,7 @@
 # 闲鱼搜索下拉词采集与研究 (`xianyu-keyword-skill`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/xianyu-keyword-skill](https://github.com/dstmg/xianyu-keyword-skill)**（原作者：**dstmg (电商腿毛哥) / Yao** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`5b1fab229e`](https://github.com/dstmg/xianyu-keyword-skill/commit/5b1fab229ea935d03765168fa2b62b13db47c044)），著作权归原作者所有。
+
 采集闲鱼搜索框两层下拉联想词，支持截图留证、来源去重、Excel 词库导出及可追加 HTML 研究报告。
 
 - **所属分类**：搜索关键词与买家需求洞察

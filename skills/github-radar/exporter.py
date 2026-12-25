@@ -4,6 +4,7 @@ import config
 import db
 import queries
 
+
 def summary(c,root):
     def items(view,limit,**kw):
         return queries.select(c,view,limit=limit,export=True,**kw)['items']
@@ -14,11 +15,14 @@ def summary(c,root):
                 shortlist=items('shortlist',-1),
                 weekly_top5=queries.weekly(c)['items'], weekly_logic=queries.WEEKLY_LOGIC)
 
+
 def num(n, delta=False):
     return '—' if n is None else format(n,'+,d' if delta else ',d')
 
+
 def clean(value):
     return escape(' '.join(str(value or '—').split()),quote=False)
+
 
 def card(r):
     reason = '。'.join(r['reasons']) or '暂缺依据'
@@ -33,12 +37,15 @@ def card(r):
     ]
     return '  \n'.join(lines)
 
+
 def section(title, rows):
     return '## '+title+'\n\n'+('\n\n'.join(map(card,rows)) or '暂无符合条件的仓库。')+'\n\n'
+
 
 def weekly_markdown(items, today):
     return (f'# 本周精选 · 截至 {today}\n\n筛选逻辑：{queries.WEEKLY_LOGIC}\n\n'
             + section('入选项目', items))
+
 
 def export(root):
     # Serialize writers and take the snapshot after acquiring the SQLite write lock.

@@ -1,5 +1,7 @@
 # 淘系推广报表诊断看板 (`taobao-promotion-diagnosis-dashboard`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/taobao-promotion-diagnosis-dashboard](https://github.com/dstmg/taobao-promotion-diagnosis-dashboard)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`1900ef6ba6`](https://github.com/dstmg/taobao-promotion-diagnosis-dashboard/commit/1900ef6ba688436db861525c556551b7e3cc7c9a)），著作权归原作者所有。
+
 基于本地淘宝/天猫推广导出报表生成支持筛选、排序、多维穿透与确定性问题诊断的本地交互式 HTML 看板。
 
 - **所属分类**：电商数据、推广与店铺运营

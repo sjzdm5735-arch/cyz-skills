@@ -1,5 +1,7 @@
 # 万相台无界版投放操作指南 (`wanxiangtai-wujie`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/wanxiangtai-wujie-skill](https://github.com/dstmg/wanxiangtai-wujie-skill)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`2f199c4b53`](https://github.com/dstmg/wanxiangtai-wujie-skill/commit/2f199c4b5322ec57b64b8d0ce4edc9499a12e69a)），著作权归原作者所有。
+
 面向淘宝和天猫运营查询万相台无界版操作逻辑，覆盖货品全站推、关键词与人群推广、活动助手及账户排障。
 
 - **所属分类**：电商数据、推广与店铺运营

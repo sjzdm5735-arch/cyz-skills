@@ -61,3 +61,15 @@ python3 scripts/collect_skill.py \
 - **严禁携带凭证与隐私**：`collect_skill.py` 内置 Token、API Key、Cookie 与本机个人路径扫描，命中即阻断提交。
 - **严禁携带第三方商业引流**：外部收集入公开仓前，必须剔除原仓库中的微信群、飞书群二维码、VIP 社群及付费引流链接，同时在 `LICENSE` / `NOTICE.md` 中依法保留原作者版权声明。
 - **契约测试必过**：每次收录自动更新 `skills.json` 与 `README.md` 目录表，并运行 `unittest` 校验包完整性与相对链接。
+
+## 追踪与同步上游原作者更新
+
+当需要检查或同步公开库中已收录第三方开源 Skill 的原作者更新时，在 `cyz-skills` 目录运行：
+
+```bash
+# 检查全部上游仓库是否有新提交并生成 docs/upstream-status.md
+python3 scripts/sync_upstream.py --check --write-report docs/upstream-status.md
+
+# 自动拉取同步有更新的上游仓库、跑通契约单测并推送到 GitHub
+python3 scripts/sync_upstream.py --sync --write-report docs/upstream-status.md --push
+```

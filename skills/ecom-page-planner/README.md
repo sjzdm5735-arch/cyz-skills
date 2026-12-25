@@ -1,5 +1,7 @@
 # 商品页定位与策划
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-page-planner)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 从商品事实、竞品表达、关键词和反馈策划定位、卖点、1+5 主图序列及详情页。
 
 ## 开始使用

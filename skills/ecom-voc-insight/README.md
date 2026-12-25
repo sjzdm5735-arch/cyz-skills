@@ -1,5 +1,7 @@
 # 电商评价与问大家洞察 (`ecom-voc-insight`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/ecom-voc-insight](https://github.com/dstmg/ecom-voc-insight)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`0fafdbcfa4`](https://github.com/dstmg/ecom-voc-insight/commit/0fafdbcfa41baa6d43dedaa62603fc526e4e382a)），著作权归原作者所有。
+
 把买家评价与问大家导出表转化为可执行的痛点归因、主图卖点、详情页改版、客服 FAQ 与产品改进动作。
 
 - **所属分类**：搜索关键词与买家需求洞察

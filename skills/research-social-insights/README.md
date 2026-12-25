@@ -1,5 +1,7 @@
 # 中文社媒热点与评论舆情深挖 (`research-social-insights`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/personal-ai-workbench](https://github.com/dstmg/personal-ai-workbench/tree/main/skills/research-social-insights)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`dd949fbd38`](https://github.com/dstmg/personal-ai-workbench/commit/dd949fbd3866d33b1115e1ad7cd3957a16d5af99)），著作权归原作者所有。
+
 围绕指定主题深挖国内社媒平台讨论、一二级评论、观点阵营、真实痛点与需求信号，输出证据化洞察报告。
 
 - **所属分类**：社媒账号与资料采集整理

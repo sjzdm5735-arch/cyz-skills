@@ -1,5 +1,7 @@
 # 抖店草稿整理与上架核对 (`doudian-draft`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/doudian-listing-skill](https://github.com/dstmg/doudian-listing-skill/tree/main/skills/doudian-draft)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`6f130b6f04`](https://github.com/dstmg/doudian-listing-skill/commit/6f130b6f0471e2e9973bd4ba6a86796ee218dcae)），著作权归原作者所有。
+
 将商品资料与本地图片整理为抖店商品草稿结构，逐款核对规格、图片与定价边界（仅整理草稿，不自动发布）。
 
 - **所属分类**：电商数据、推广与店铺运营

@@ -1,5 +1,7 @@
 # 达人精灵 TikTok 运营
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/kolsprite-tiktok-ops)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 用已授权的达人精灵 MCP 做视频、商品、店铺与达人研究，输出可追溯运营方案。
 
 ## 快速使用

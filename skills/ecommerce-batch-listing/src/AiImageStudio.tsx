@@ -1,0 +1,1452 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  ImagePlus,
+  LayoutGrid,
+  List,
+  LoaderCircle,
+  RefreshCw,
+  Settings2,
+  Sparkles,
+  Upload,
+  Wand2,
+  X,
+  ZoomIn,
+} from 'lucide-react';
+import { Modal } from './components';
+import { AiImageProviderModal } from './AiImageProviderModal';
+import { PLATFORM_ORDER, platformMeta, type PlatformId } from './platforms';
+import { AI_IMAGE_TEMPLATE_LABELS, detectAiImageTemplate } from './ai-image-template';
+import { isDouyinProduct, isTaobaoProduct } from './domain';
+import type {
+  AiImageCommitResult,
+  AiImageSlotGroup,
+  AiImageSlotPlan,
+  AiImageStyleId,
+  AiImageTemplateId,
+  Asset,
+  ImageProviderSettings,
+  Product,
+} from './types';
+
+type StudioSlotState = AiImageSlotPlan & {
+  platform: PlatformId;
+  status: 'planned' | 'generating' | 'done' | 'error';
+  asset?: Asset;
+  error?: string;
+  durationMs?: number;
+};
+
+const TEMPLATE_OPTIONS: { id: AiImageTemplateId; label: string; desc: string }[] = [
+  { id: 'auto', label: '自动识别（推荐）', desc: '根据产品说明自动匹配最佳品类套图模板' },
+  { id: 'general', label: '通用爆款', desc: '全品类黄金五图 + AIDA 详情骨架' },
+  { id: 'home', label: '家居百货', desc: '暖光实景台面 + 材质收纳特写' },
+  { id: 'electronics', label: '3C 数码', desc: '科技轮廓光 + 参数卖点拆解' },
+  { id: 'beauty_health', label: '美妆医药', desc: '洁净通透光感 + 成分与包装细节' },
+  { id: 'apparel', label: '服饰鞋包', desc: '杂志穿搭光影 + 面料走线微距' },
+  { id: 'food', label: '食品冲饮', desc: '食欲暖光 + 原料与开袋质感' },
+];
+
+const STYLE_OPTIONS: { id: AiImageStyleId; label: string }[] = [
+  { id: 'ecommerce', label: '高点击电商风' },
+  { id: 'minimal', label: '极简棚拍' },
+  { id: 'premium', label: '高端质感' },
+  { id: 'warm', label: '家居生活' },
+  { id: 'whitebg', label: '纯白底合规' },
+];
+
+type Props = {
+  products: Product[];
+  onCommitted: (result: AiImageCommitResult, extraCommittedCount?: number) => void;
+  onNotice: (text: string) => void;
+};
+
+export function AiImageStudio({ products, onCommitted, onNotice }: Props) {
+  const [providerSettings, setProviderSettings] = useState<ImageProviderSettings | null>(null);
+  const [providerModalOpen, setProviderModalOpen] = useState(false);
+
+  // 极简核心输入（无脑化：多选平台 + 上传实拍图 + 写产品说明）
+  const [selectedPlatforms, setSelectedPlatforms] = useState<PlatformId[]>(['pdd']);
+  const [activePlatform, setActivePlatform] = useState<PlatformId>('pdd');
+  const [refAssets, setRefAssets] = useState<Asset[]>([]);
+  const [primaryRefId, setPrimaryRefId] = useState('');
+  const [productDescription, setProductDescription] = useState('');
+  const [platformTitles, setPlatformTitles] = useState<Partial<Record<PlatformId, string>>>({});
+  const [douyinShortTitle, setDouyinShortTitle] = useState('');
+  const [generatingTitles, setGeneratingTitles] = useState(false);
+
+  // 可选：从商品库一键带入
+  const [showLibraryPicker, setShowLibraryPicker] = useState(false);
+  const [selectedProductId, setSelectedProductId] = useState('');
+
+  // 默认已配好的高级选项（折叠隐藏，不打扰常规使用）
+  const [templateId, setTemplateId] = useState<AiImageTemplateId>('auto');
+  const [style, setStyle] = useState<AiImageStyleId>('ecommerce');
+  const [renderText, setRenderText] = useState(true);
+  const [mainCount, setMainCount] = useState(5);
+  const [detailCount, setDetailCount] = useState(4);
+  const [tbThreeToFour, setTbThreeToFour] = useState(true);
+  const [tbWhiteBg, setTbWhiteBg] = useState(true);
+  const [tbUsp, setTbUsp] = useState(false);
+  const [code, setCode] = useState('');
+  const [spec, setSpec] = useState('');
+  const [groupPrice, setGroupPrice] = useState('');
+  const [stock, setStock] = useState('100');
+
+  // 右侧画布状态
+  const [canvasView, setCanvasView] = useState<'gallery' | 'storyboard'>('gallery');
+  const [activeTab, setActiveTab] = useState<'all' | 'main' | 'detail' | 'extra'>('all');
+  const [slots, setSlots] = useState<StudioSlotState[]>([]);
+  const [drawerSlotId, setDrawerSlotId] = useState<string | null>(null);
+  const [lightboxSlot, setLightboxSlot] = useState<StudioSlotState | null>(null);
+
+  const [planning, setPlanning] = useState(false);
+  const [batchRunning, setBatchRunning] = useState(false);
+  const [committing, setCommitting] = useState(false);
+  const [error, setError] = useState('');
+  const [dragOver, setDragOver] = useState(false);
+  const cancelBatchRef = useRef(false);
+
+  useEffect(() => {
+    let alive = true;
+    void window.desktop
+      .aiImageConfigGet()
+      .then((res) => {
+        if (alive) setProviderSettings(res);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const activeProvider = useMemo(
+    () =>
+      providerSettings?.presets.find((p) => p.id === providerSettings.activeId) ||
+      providerSettings?.presets[0],
+    [providerSettings],
+  );
+
+  const detectedTemplateId = useMemo(
+    () =>
+      templateId === 'auto'
+        ? detectAiImageTemplate(
+            [productDescription, ...Object.values(platformTitles)].filter(Boolean).join(' '),
+          )
+        : templateId,
+    [templateId, productDescription, platformTitles],
+  );
+
+  const orderedRefIds = useMemo(() => {
+    if (!refAssets.length) return [];
+    const primary = refAssets.find((a) => a.id === primaryRefId);
+    const rest = refAssets.filter((a) => a.id !== primaryRefId);
+    return [...(primary ? [primary] : []), ...rest].map((a) => a.id);
+  }, [refAssets, primaryRefId]);
+
+  const togglePlatform = (id: PlatformId) => {
+    setSelectedPlatforms((prev) => {
+      if (prev.includes(id)) {
+        if (prev.length === 1) return prev; // 至少保留 1 个平台
+        const next = prev.filter((x) => x !== id);
+        if (activePlatform === id) setActivePlatform(next[0]);
+        return next;
+      }
+      const next = PLATFORM_ORDER.filter((p) => prev.includes(p) || p === id);
+      return next;
+    });
+  };
+
+  const handleSelectLibraryProduct = (id: string) => {
+    setSelectedProductId(id);
+    const prod = products.find((p) => p.id === id);
+    if (!prod) return;
+    const inferredPlatform: PlatformId = isDouyinProduct(prod)
+      ? 'douyin'
+      : isTaobaoProduct(prod)
+        ? 'taobao'
+        : 'pdd';
+    setSelectedPlatforms((prev) =>
+      prev.includes(inferredPlatform) ? prev : [...prev, inferredPlatform],
+    );
+    setActivePlatform(inferredPlatform);
+    setPlatformTitles((prev) => ({ ...prev, [inferredPlatform]: prod.title || '' }));
+    const descLines = [
+      prod.title,
+      prod.category ? `品类：${prod.category}` : '',
+      prod.brand && prod.brand !== '无品牌' ? `品牌：${prod.brand}` : '',
+      prod.skus[0]?.spec ? `规格：${prod.skus[0].spec}` : '',
+      prod.skus[0]?.group ? `售价：¥${prod.skus[0].group}` : '',
+    ].filter(Boolean);
+    setProductDescription(descLines.join('\n'));
+    setCode(prod.code || '');
+    setSpec(prod.skus[0]?.spec || '');
+    setGroupPrice(prod.skus[0]?.group || '');
+    setStock(prod.skus[0]?.stock || '100');
+
+    const existingMainAssets = prod.main
+      .map((name) => prod.images[name])
+      .filter((a): a is Asset => Boolean(a))
+      .slice(0, 5);
+    if (existingMainAssets.length) {
+      setRefAssets(existingMainAssets);
+      setPrimaryRefId(existingMainAssets[0].id);
+    }
+    setShowLibraryPicker(false);
+    setError('');
+    onNotice(`已带入商品「${prod.code}」信息与主图作为参考`);
+  };
+
+  const handleSwitchProvider = async (id: string) => {
+    try {
+      const next = await window.desktop.aiImageConfigSetActive(id);
+      setProviderSettings(next);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
+  const handlePickRefImages = async () => {
+    setError('');
+    try {
+      const picked = await window.desktop.aiImagePickRefImages();
+      if (!picked?.length) return;
+      setRefAssets((prev) => {
+        const merged = [...prev];
+        for (const asset of picked) {
+          if (!merged.some((a) => a.id === asset.id) && merged.length < 5) merged.push(asset);
+        }
+        return merged;
+      });
+      setPrimaryRefId((prev) => prev || picked[0].id);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
+  const handleDropRefFiles = async (files: FileList | null) => {
+    if (!files?.length) return;
+    setError('');
+    try {
+      const imported = await window.desktop.aiImageImportRefPaths(Array.from(files));
+      if (!imported.length) return;
+      setRefAssets((prev) => {
+        const merged = [...prev];
+        for (const asset of imported) {
+          if (!merged.some((a) => a.id === asset.id) && merged.length < 5) merged.push(asset);
+        }
+        return merged;
+      });
+      setPrimaryRefId((prev) => prev || imported[0].id);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
+  const handleGenerateTitles = async (targetPlatforms = selectedPlatforms) => {
+    if (!productDescription.trim()) {
+      setError('请先在「产品说明」里简单写几句产品介绍、卖点或参数');
+      return;
+    }
+    setGeneratingTitles(true);
+    setError('');
+    try {
+      const res = await window.desktop.aiImageGenerateTitles({
+        platforms: targetPlatforms,
+        productDescription: productDescription.trim(),
+      });
+      setPlatformTitles((prev) => {
+        const next = { ...prev };
+        for (const pf of targetPlatforms) {
+          if (res.titles[pf]?.title) next[pf] = res.titles[pf]!.title;
+        }
+        return next;
+      });
+      if (res.titles.douyin?.shortTitle) {
+        setDouyinShortTitle(res.titles.douyin.shortTitle);
+      }
+      onNotice(res.usedAi ? '已由 AI 生成适配各平台的商品标题' : '已按产品说明自动生成商品标题');
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setGeneratingTitles(false);
+    }
+  };
+
+  const buildPlan = async (): Promise<StudioSlotState[] | null> => {
+    if (!productDescription.trim() && !refAssets.length) {
+      setError('请至少填写一段「产品说明」或上传产品实拍图');
+      return null;
+    }
+    setPlanning(true);
+    setError('');
+    try {
+      const res = await window.desktop.aiImagePlanSlots({
+        platforms: selectedPlatforms,
+        productDescription: productDescription.trim(),
+        platformTitles,
+        templateId,
+        style,
+        renderText,
+        mainCount,
+        detailCount,
+        taobaoExtras: { threeToFour: tbThreeToFour, whiteBg: tbWhiteBg, usp: tbUsp },
+        useAiPlanner: true,
+      });
+
+      const nextTitles: Partial<Record<PlatformId, string>> = { ...platformTitles };
+      const allSlots: StudioSlotState[] = [];
+      for (const plan of res.plans) {
+        nextTitles[plan.platform] = plan.title;
+        if (plan.platform === 'douyin' && plan.shortTitle) {
+          setDouyinShortTitle(plan.shortTitle);
+        }
+        for (const s of plan.slots) {
+          allSlots.push({
+            ...s,
+            platform: plan.platform,
+            status: 'planned',
+          });
+        }
+      }
+      setPlatformTitles(nextTitles);
+      setSlots(allSlots);
+      setActivePlatform(selectedPlatforms[0]);
+      setActiveTab('all');
+      setDrawerSlotId(null);
+      const labelList = selectedPlatforms.map((p) => platformMeta(p).label).join('、');
+      const tplName = AI_IMAGE_TEMPLATE_LABELS[res.resolvedTemplateId] || '通用爆款套图';
+      onNotice(
+        `已自动匹配「${tplName}」，为 ${labelList} 生成商品标题与 ${allSlots.length} 张出图分镜`,
+      );
+      return allSlots;
+    } catch (e) {
+      setError((e as Error).message);
+      return null;
+    } finally {
+      setPlanning(false);
+    }
+  };
+
+  const generateOneSlot = async (slot: StudioSlotState) => {
+    if (!activeProvider?.keySaved) {
+      setError('尚未配置生图平台 API Key，请先点击右上角「配置生图平台」填写并保存');
+      setProviderModalOpen(true);
+      return;
+    }
+    setSlots((prev) =>
+      prev.map((s) => (s.id === slot.id ? { ...s, status: 'generating', error: undefined } : s)),
+    );
+    try {
+      const res = await window.desktop.aiImageGenerateSlot({
+        providerId: activeProvider.id,
+        platform: slot.platform,
+        slot: {
+          id: slot.id,
+          group: slot.group,
+          role: slot.role,
+          aspectRatio: slot.aspectRatio,
+          targetWidth: slot.targetWidth,
+          targetHeight: slot.targetHeight,
+          copyText: slot.copyText,
+          prompt: slot.prompt,
+          enabled: slot.enabled,
+        },
+        referenceAssetIds: orderedRefIds,
+        title: platformTitles[slot.platform] || '',
+        style,
+        renderText,
+      });
+      setSlots((prev) =>
+        prev.map((s) =>
+          s.id === slot.id
+            ? {
+                ...s,
+                status: 'done',
+                asset: res.asset,
+                durationMs: res.durationMs,
+                error: undefined,
+              }
+            : s,
+        ),
+      );
+    } catch (e) {
+      const msg = (e as Error).message;
+      setSlots((prev) =>
+        prev.map((s) => (s.id === slot.id ? { ...s, status: 'error', error: msg } : s)),
+      );
+    }
+  };
+
+  const runBatch = async (explicitSlots?: StudioSlotState[]) => {
+    if (batchRunning) return;
+    if (!activeProvider?.keySaved) {
+      setError('尚未配置生图平台 API Key，请先点击右上角「配置生图平台」填写并保存');
+      setProviderModalOpen(true);
+      return;
+    }
+    const list = explicitSlots ?? slots;
+    const targets = list.filter((s) => s.enabled);
+    if (!targets.length) {
+      setError('请先生成分镜方案并至少勾选 1 张要生成的图片');
+      return;
+    }
+    setBatchRunning(true);
+    setError('');
+    cancelBatchRef.current = false;
+    const queue = [...targets];
+    const concurrency = Math.max(1, Math.min(3, activeProvider.concurrency || 2));
+
+    const worker = async () => {
+      while (queue.length && !cancelBatchRef.current) {
+        const next = queue.shift();
+        if (!next) break;
+        await generateOneSlot(next);
+      }
+    };
+    try {
+      await Promise.all(Array.from({ length: Math.min(concurrency, targets.length) }, worker));
+      if (!cancelBatchRef.current) {
+        onNotice('全部平台生图已完成，核对满意后点右下角一键上架');
+      }
+    } finally {
+      setBatchRunning(false);
+    }
+  };
+
+  const handlePlanAndGenerate = async () => {
+    const built = await buildPlan();
+    if (built) {
+      setCanvasView('gallery');
+      await runBatch(built);
+    }
+  };
+
+  const handleInsertLocalImage = async () => {
+    setError('');
+    try {
+      const asset = await window.desktop.aiImagePickLocalResult();
+      if (!asset) return;
+      const group: AiImageSlotGroup = activeTab === 'detail' ? 'detail' : 'main';
+      const next: StudioSlotState = {
+        id: `${activePlatform}_local_${Date.now()}`,
+        platform: activePlatform,
+        group,
+        role: `${group === 'detail' ? '详情图' : '主图'} · 本地实拍混排`,
+        aspectRatio: group === 'detail' ? '3:4' : '1:1',
+        targetWidth: asset.width,
+        targetHeight: asset.height,
+        copyText: '',
+        prompt: '本地实拍混排图片',
+        enabled: true,
+        status: 'done',
+        asset,
+      };
+      setSlots((prev) => [...prev, next]);
+      onNotice('已将本地实拍图混排加入当前平台画布');
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
+  const moveSlot = (id: string, dir: -1 | 1) => {
+    setSlots((prev) => {
+      const idx = prev.findIndex((s) => s.id === id);
+      if (idx < 0) return prev;
+      const { group, platform: pf } = prev[idx];
+      const indices = prev
+        .map((s, i) => (s.platform === pf && s.group === group ? i : -1))
+        .filter((i) => i !== -1);
+      const pos = indices.indexOf(idx);
+      const swapPos = pos + dir;
+      if (swapPos < 0 || swapPos >= indices.length) return prev;
+      const next = [...prev];
+      const swapIdx = indices[swapPos];
+      [next[idx], next[swapIdx]] = [next[swapIdx], next[idx]];
+      return next;
+    });
+  };
+
+  const updateSlot = (id: string, patch: Partial<StudioSlotState>) => {
+    setSlots((prev) => prev.map((s) => (s.id === id ? { ...s, ...patch } : s)));
+  };
+
+  const handleCommit = async () => {
+    const platformsWithImages = selectedPlatforms.filter((pf) =>
+      slots.some((s) => s.platform === pf && s.enabled && s.status === 'done' && s.asset),
+    );
+    if (!platformsWithImages.length) {
+      setError('请至少生成并勾选 1 张主图后再确认上架');
+      return;
+    }
+    setCommitting(true);
+    setError('');
+    try {
+      let primaryResult: AiImageCommitResult | null = null;
+      let totalCommitted = 0;
+
+      for (const pf of platformsWithImages) {
+        const pfSlots = slots.filter(
+          (s) => s.platform === pf && s.enabled && s.status === 'done' && s.asset,
+        );
+        if (!pfSlots.length) continue;
+        const canUpdateExisting = Boolean(selectedProductId && platformsWithImages.length === 1);
+        const pfCode = code.trim()
+          ? platformsWithImages.length > 1
+            ? `${code.trim()}-${pf.toUpperCase()}`
+            : code.trim()
+          : undefined;
+        const res = await window.desktop.aiImageCommitProduct({
+          platform: pf,
+          existingProductId: canUpdateExisting ? selectedProductId : undefined,
+          replaceExistingImages: true,
+          productInfo: {
+            code: pfCode,
+            title:
+              platformTitles[pf]?.trim() || productDescription.trim().slice(0, 30) || 'AI 生图商品',
+            shortTitle: pf === 'douyin' ? douyinShortTitle.trim() || undefined : undefined,
+            spec: spec.trim() || undefined,
+            groupPrice: groupPrice.trim() || undefined,
+            singlePrice: groupPrice.trim() || undefined,
+            stock: stock.trim() || undefined,
+          },
+          slots: pfSlots.map((s) => ({ group: s.group, assetId: s.asset!.id })),
+        });
+        totalCommitted += 1;
+        if (pf === activePlatform || !primaryResult) primaryResult = res;
+      }
+
+      if (primaryResult) {
+        onCommitted(primaryResult, totalCommitted > 1 ? totalCommitted : undefined);
+      }
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setCommitting(false);
+    }
+  };
+
+  // 当前预览平台的图位
+  const currentPlatformSlots = slots.filter((s) => s.platform === activePlatform);
+  const mainSlots = currentPlatformSlots.filter((s) => s.group === 'main');
+  const detailSlots = currentPlatformSlots.filter((s) => s.group === 'detail');
+  const extraSlots = currentPlatformSlots.filter((s) =>
+    ['threeToFour', 'whiteBg', 'usp'].includes(s.group),
+  );
+  const totalReadyMain = slots.filter(
+    (s) => s.group === 'main' && s.enabled && s.status === 'done' && s.asset,
+  ).length;
+  const totalReadyAll = slots.filter((s) => s.enabled && s.status === 'done' && s.asset).length;
+  const drawerSlot = slots.find((s) => s.id === drawerSlotId) || null;
+
+  const visibleSlots =
+    activeTab === 'all'
+      ? currentPlatformSlots
+      : activeTab === 'main'
+        ? mainSlots
+        : activeTab === 'detail'
+          ? detailSlots
+          : extraSlots;
+
+  const currentTitle = platformTitles[activePlatform] || '';
+
+  return (
+    <div className="ai-studio-page">
+      <div className="page-heading ai-studio-heading">
+        <div>
+          <h1>AI 生图工作台</h1>
+          <p>多选平台 + 传产品图 + 写产品说明 → AI 自动生成标题与各平台合规套图，确认后一键上架</p>
+        </div>
+        <div className="page-actions">
+          <div className="ai-provider-select-wrap">
+            <span
+              className={`breath ${activeProvider?.keySaved ? 'on' : 'warn'}`}
+              aria-hidden="true"
+            />
+            <select
+              aria-label="选择生图渠道"
+              value={providerSettings?.activeId || ''}
+              onChange={(e) => void handleSwitchProvider(e.target.value)}
+              disabled={batchRunning}
+            >
+              {(providerSettings?.presets || []).map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                  {p.keySaved ? '' : '（未填密钥）'}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button
+            type="button"
+            className="button"
+            onClick={() => setProviderModalOpen(true)}
+            disabled={batchRunning}
+          >
+            <Settings2 size={15} strokeWidth={1.75} />
+            配置生图平台
+          </button>
+        </div>
+      </div>
+
+      {error ? (
+        <div className="error-message" role="alert">
+          {error}
+        </div>
+      ) : null}
+
+      <div className="ai-studio-shell">
+        {/* 极简无脑化左侧栏：仅保留 3 步 */}
+        <aside className="ai-studio-inspector">
+          {/* 1. 多选目标平台 */}
+          <section className="ai-insp-block">
+            <div className="ai-insp-head">
+              <span className="ai-insp-title">1. 目标平台（可多选）</span>
+              <span className="ai-insp-sub">已选 {selectedPlatforms.length} 个</span>
+            </div>
+            <div className="ai-platform-multi">
+              {PLATFORM_ORDER.map((id) => {
+                const checked = selectedPlatforms.includes(id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    className={`ai-pf-check-btn ${checked ? 'checked' : ''}`}
+                    onClick={() => togglePlatform(id)}
+                    disabled={batchRunning}
+                  >
+                    <span className={`ai-pf-box ${checked ? 'checked' : ''}`}>
+                      {checked ? <Check size={11} strokeWidth={2.5} /> : null}
+                    </span>
+                    <span>{platformMeta(id).label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 2. 产品实拍图 */}
+          <section className="ai-insp-block">
+            <div className="ai-insp-head">
+              <span className="ai-insp-title">2. 产品实拍图</span>
+              {products.length ? (
+                <button
+                  type="button"
+                  className="button ghost ai-mini-btn"
+                  onClick={() => setShowLibraryPicker((v) => !v)}
+                  disabled={batchRunning}
+                >
+                  {showLibraryPicker ? '收起选品' : '从商品库选品'}
+                </button>
+              ) : null}
+            </div>
+
+            {showLibraryPicker ? (
+              <div className="ai-field" style={{ marginTop: 0, marginBottom: 10 }}>
+                <select
+                  aria-label="从商品库带入"
+                  value={selectedProductId}
+                  onChange={(e) => handleSelectLibraryProduct(e.target.value)}
+                  disabled={batchRunning}
+                >
+                  <option value="">-- 选择已有商品自动带入说明与参考图 --</option>
+                  {products.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.code} · {p.title || '未命名商品'}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
+
+            <div
+              className={`ai-dropzone ${dragOver ? 'dragover' : ''}`}
+              onClick={() => void handlePickRefImages()}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragOver(true);
+              }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOver(false);
+                void handleDropRefFiles(e.dataTransfer.files);
+              }}
+            >
+              <Upload size={16} strokeWidth={1.75} />
+              <div>
+                <strong>点击或拖入产品实拍图（1~5 张）</strong>
+                <span>支持 PNG / JPG · 点击缩略图设主参考</span>
+              </div>
+            </div>
+            {refAssets.length ? (
+              <div className="ai-ref-grid">
+                {refAssets.map((a) => {
+                  const isPrimary = a.id === (primaryRefId || refAssets[0]?.id);
+                  return (
+                    <div
+                      key={a.id}
+                      className={`ai-ref-thumb ${isPrimary ? 'primary' : ''}`}
+                      onClick={() => setPrimaryRefId(a.id)}
+                      title="点击设为主参考图"
+                    >
+                      <img src={a.url} alt={a.name} />
+                      {isPrimary ? <span className="ai-ref-tag">主参考</span> : null}
+                      <button
+                        type="button"
+                        className="ai-ref-del"
+                        aria-label="移除参考图"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setRefAssets((prev) => prev.filter((x) => x.id !== a.id));
+                        }}
+                      >
+                        <X size={11} />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
+          </section>
+
+          {/* 3. 产品说明（唯一核心文本框）+ AI 生成标题 */}
+          <section className="ai-insp-block">
+            <div className="ai-insp-head">
+              <span className="ai-insp-title">3. 产品说明</span>
+              <button
+                type="button"
+                className="button ghost ai-mini-btn"
+                onClick={() => void handleGenerateTitles()}
+                disabled={generatingTitles || batchRunning}
+              >
+                {generatingTitles ? (
+                  <LoaderCircle size={13} className="spin" />
+                ) : (
+                  <Wand2 size={13} strokeWidth={1.75} />
+                )}
+                AI 生成标题
+              </button>
+            </div>
+            <div className="ai-field" style={{ marginTop: 0 }}>
+              <textarea
+                rows={6}
+                aria-label="产品说明"
+                value={productDescription}
+                onChange={(e) => setProductDescription(e.target.value)}
+                placeholder={
+                  '随便粘贴一段产品介绍、卖点、规格或价格即可，AI 会自动识别品类模板并生成标题与各平台套图。\n\n例如：便携静音筋膜枪，38dB超静音无刷电机，12mm深层振幅，Type-C快充30天续航，送4个按摩头，适合健身和办公久坐人群，卖129元。'
+                }
+                disabled={batchRunning}
+              />
+            </div>
+
+            <div className="ai-detected-tpl-row">
+              <span>{templateId === 'auto' ? '自动识别模板' : '已指定模板'}</span>
+              <strong>{AI_IMAGE_TEMPLATE_LABELS[detectedTemplateId]}</strong>
+            </div>
+
+            {selectedPlatforms.some((pf) => platformTitles[pf]) ? (
+              <div className="ai-titles-preview">
+                <span className="ai-sub-label">AI 已生成标题（可直接微调）</span>
+                {selectedPlatforms.map((pf) => (
+                  <div key={pf} className="ai-title-item">
+                    <span className="ai-title-pf">{platformMeta(pf).label}</span>
+                    <input
+                      value={platformTitles[pf] || ''}
+                      onChange={(e) =>
+                        setPlatformTitles((prev) => ({ ...prev, [pf]: e.target.value }))
+                      }
+                      placeholder="点击「AI 生成标题」或生成分镜自动填写"
+                      disabled={batchRunning}
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </section>
+
+          {/* 其余非必填项全部收进一个默认折叠抽屉 */}
+          <section className="ai-insp-block">
+            <details className="ai-collapse">
+              <summary>更多设置（套图模板、张数、价格等 · 默认已配好）</summary>
+              <div className="ai-collapse-body">
+                <div className="ai-field" style={{ marginTop: 6 }}>
+                  <span className="ai-sub-label">内置电商套图模板</span>
+                  <div className="ai-style-chips">
+                    {TEMPLATE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`ai-style-chip ${templateId === opt.id ? 'active' : ''}`}
+                        title={opt.desc}
+                        onClick={() => setTemplateId(opt.id)}
+                        disabled={batchRunning}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="ai-field">
+                  <span className="ai-sub-label">光影基调</span>
+                  <div className="ai-style-chips">
+                    {STYLE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`ai-style-chip ${style === opt.id ? 'active' : ''}`}
+                        onClick={() => setStyle(opt.id)}
+                        disabled={batchRunning}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="ai-form-row">
+                  <div className="ai-stepper-field">
+                    <span className="ai-sub-label">主图张数（1~10）</span>
+                    <div className="ai-stepper">
+                      <button
+                        type="button"
+                        aria-label="减少主图张数"
+                        disabled={batchRunning || mainCount <= 1}
+                        onClick={() => setMainCount((n) => Math.max(1, n - 1))}
+                      >
+                        −
+                      </button>
+                      <input
+                        type="number"
+                        min={1}
+                        max={10}
+                        aria-label="主图张数"
+                        value={mainCount}
+                        disabled={batchRunning}
+                        onChange={(e) => {
+                          const v = parseInt(e.target.value, 10);
+                          if (!Number.isNaN(v)) setMainCount(Math.max(1, Math.min(10, v)));
+                        }}
+                      />
+                      <button
+                        type="button"
+                        aria-label="增加主图张数"
+                        disabled={batchRunning || mainCount >= 10}
+                        onClick={() => setMainCount((n) => Math.min(10, n + 1))}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div className="ai-stepper-field">
+                    <span className="ai-sub-label">详情图张数（0~20）</span>
+                    <div className="ai-stepper">
+                      <button
+                        type="button"
+                        aria-label="减少详情图张数"
+                        disabled={batchRunning || detailCount <= 0}
+                        onClick={() => setDetailCount((n) => Math.max(0, n - 1))}
+                      >
+                        −
+                      </button>
+                      <input
+                        type="number"
+                        min={0}
+                        max={20}
+                        aria-label="详情图张数"
+                        value={detailCount}
+                        disabled={batchRunning}
+                        onChange={(e) => {
+                          const v = parseInt(e.target.value, 10);
+                          if (!Number.isNaN(v)) setDetailCount(Math.max(0, Math.min(20, v)));
+                        }}
+                      />
+                      <button
+                        type="button"
+                        aria-label="增加详情图张数"
+                        disabled={batchRunning || detailCount >= 20}
+                        onClick={() => setDetailCount((n) => Math.min(20, n + 1))}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <label className="ai-check-inline">
+                  <input
+                    type="checkbox"
+                    checked={renderText}
+                    onChange={(e) => setRenderText(e.target.checked)}
+                    disabled={batchRunning}
+                  />
+                  <span>允许画面带中文卖点文字</span>
+                </label>
+                {selectedPlatforms.includes('taobao') ? (
+                  <div className="ai-taobao-extras">
+                    <span className="ai-sub-label">淘宝专属图位</span>
+                    <div className="ai-check-row">
+                      <label className="ai-check-inline">
+                        <input
+                          type="checkbox"
+                          checked={tbThreeToFour}
+                          onChange={(e) => setTbThreeToFour(e.target.checked)}
+                        />
+                        <span>3:4 竖图</span>
+                      </label>
+                      <label className="ai-check-inline">
+                        <input
+                          type="checkbox"
+                          checked={tbWhiteBg}
+                          onChange={(e) => setTbWhiteBg(e.target.checked)}
+                        />
+                        <span>纯白底图</span>
+                      </label>
+                      <label className="ai-check-inline">
+                        <input
+                          type="checkbox"
+                          checked={tbUsp}
+                          onChange={(e) => setTbUsp(e.target.checked)}
+                        />
+                        <span>卖点图</span>
+                      </label>
+                    </div>
+                  </div>
+                ) : null}
+                <div className="ai-form-row tri" style={{ marginTop: 10 }}>
+                  <label>
+                    售价 ¥
+                    <input
+                      value={groupPrice}
+                      onChange={(e) => setGroupPrice(e.target.value)}
+                      placeholder="选填"
+                    />
+                  </label>
+                  <label>
+                    规格
+                    <input
+                      value={spec}
+                      onChange={(e) => setSpec(e.target.value)}
+                      placeholder="默认规格"
+                    />
+                  </label>
+                  <label>
+                    库存
+                    <input
+                      value={stock}
+                      onChange={(e) => setStock(e.target.value)}
+                      placeholder="100"
+                    />
+                  </label>
+                </div>
+              </div>
+            </details>
+          </section>
+        </aside>
+
+        {/* 右侧画布与分镜工作区 */}
+        <section className="ai-studio-stage">
+          <div className="ai-stage-toolbar">
+            <div className="ai-stage-left">
+              {selectedPlatforms.length > 1 ? (
+                <div className="ai-platform-tabs">
+                  {selectedPlatforms.map((pf) => {
+                    const pfSlots = slots.filter((s) => s.platform === pf);
+                    const done = pfSlots.filter((s) => s.status === 'done' && s.asset).length;
+                    return (
+                      <button
+                        key={pf}
+                        type="button"
+                        className={`ai-pf-tab ${activePlatform === pf ? 'active' : ''}`}
+                        onClick={() => {
+                          setActivePlatform(pf);
+                          setActiveTab('all');
+                          setDrawerSlotId(null);
+                        }}
+                      >
+                        {platformMeta(pf).label}
+                        {pfSlots.length ? (
+                          <span className="ai-pf-tab-count">
+                            {done}/{pfSlots.length}
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+
+              <div className="ai-seg compact">
+                <button
+                  type="button"
+                  className={`ai-seg-btn ${canvasView === 'gallery' ? 'active' : ''}`}
+                  onClick={() => setCanvasView('gallery')}
+                >
+                  <LayoutGrid size={13} strokeWidth={1.75} />
+                  画布预览
+                </button>
+                <button
+                  type="button"
+                  className={`ai-seg-btn ${canvasView === 'storyboard' ? 'active' : ''}`}
+                  onClick={() => {
+                    setCanvasView('storyboard');
+                    setDrawerSlotId(null);
+                  }}
+                >
+                  <List size={13} strokeWidth={1.75} />
+                  分镜策划
+                </button>
+              </div>
+
+              {currentPlatformSlots.length ? (
+                <div className="ai-tabs">
+                  <button
+                    type="button"
+                    className={`ai-tab ${activeTab === 'all' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('all')}
+                  >
+                    全部 ({currentPlatformSlots.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`ai-tab ${activeTab === 'main' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('main')}
+                  >
+                    主图 ({mainSlots.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`ai-tab ${activeTab === 'detail' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('detail')}
+                  >
+                    详情图 ({detailSlots.length})
+                  </button>
+                  {extraSlots.length ? (
+                    <button
+                      type="button"
+                      className={`ai-tab ${activeTab === 'extra' ? 'active' : ''}`}
+                      onClick={() => setActiveTab('extra')}
+                    >
+                      淘宝专属 ({extraSlots.length})
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+
+            <div className="ai-stage-right">
+              {currentPlatformSlots.length ? (
+                <button
+                  type="button"
+                  className="button ai-mini-btn"
+                  onClick={() => void handleInsertLocalImage()}
+                  disabled={batchRunning}
+                >
+                  <ImagePlus size={14} strokeWidth={1.75} />
+                  混排本地图
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="button ai-mini-btn"
+                onClick={() => void buildPlan()}
+                disabled={planning || batchRunning}
+              >
+                {planning ? (
+                  <LoaderCircle size={14} className="spin" />
+                ) : (
+                  <RefreshCw size={14} strokeWidth={1.75} />
+                )}
+                {slots.length ? '重出分镜' : '生成分镜'}
+              </button>
+              <button
+                type="button"
+                className="button primary ai-mini-btn"
+                onClick={() => void handlePlanAndGenerate()}
+                disabled={planning || batchRunning}
+              >
+                <Sparkles size={14} strokeWidth={1.75} />
+                一键生成标题与套图
+              </button>
+            </div>
+          </div>
+
+          {/* 当前平台 AI 标题栏（已出分镜或标题时显示，随手可改） */}
+          {slots.length || currentTitle ? (
+            <div className="ai-stage-titlebar">
+              <span className="ai-stage-title-badge">{platformMeta(activePlatform).label}标题</span>
+              <input
+                value={currentTitle}
+                onChange={(e) =>
+                  setPlatformTitles((prev) => ({ ...prev, [activePlatform]: e.target.value }))
+                }
+                placeholder="AI 将自动生成适配该平台的商品标题…"
+                disabled={batchRunning}
+              />
+              <button
+                type="button"
+                className="button ghost ai-mini-btn"
+                onClick={() => void handleGenerateTitles([activePlatform])}
+                disabled={generatingTitles || batchRunning}
+              >
+                <Wand2 size={13} strokeWidth={1.75} />
+                AI 重写
+              </button>
+            </div>
+          ) : null}
+
+          <div className="ai-stage-body">
+            <div className="ai-stage-scroll">
+              {!currentPlatformSlots.length ? (
+                <div className="ai-empty-state">
+                  <Sparkles size={26} strokeWidth={1.6} />
+                  <h2>选平台 → 传产品图 → 写一段产品说明，剩下的交给 AI</h2>
+                  <p>
+                    支持一次性勾选拼多多、淘宝、抖店，AI
+                    会自动为每个平台生成对应标题和合规主图/详情图；确认后一键写入商品库并选店上架。
+                  </p>
+                  <div className="button-group" style={{ justifyContent: 'center' }}>
+                    <button
+                      type="button"
+                      className="button"
+                      onClick={() => void buildPlan()}
+                      disabled={planning}
+                    >
+                      先看标题和分镜（省额度）
+                    </button>
+                    <button
+                      type="button"
+                      className="button primary"
+                      onClick={() => void handlePlanAndGenerate()}
+                      disabled={planning || batchRunning}
+                    >
+                      一键生成标题与套图
+                    </button>
+                  </div>
+                </div>
+              ) : canvasView === 'storyboard' ? (
+                <div className="ai-storyboard-list">
+                  {visibleSlots.map((slot) => (
+                    <div key={slot.id} className={`ai-sb-row ${slot.enabled ? '' : 'excluded'}`}>
+                      <div
+                        className="ai-sb-thumb"
+                        onClick={() => slot.asset && setLightboxSlot(slot)}
+                      >
+                        {slot.asset ? (
+                          <img src={slot.asset.url} alt={slot.role} />
+                        ) : (
+                          <span>
+                            {slot.targetWidth}×{slot.targetHeight}
+                          </span>
+                        )}
+                      </div>
+                      <div className="ai-sb-fields">
+                        <div className="ai-sb-top">
+                          <label className="ai-check-inline">
+                            <input
+                              type="checkbox"
+                              checked={slot.enabled}
+                              onChange={(e) => updateSlot(slot.id, { enabled: e.target.checked })}
+                            />
+                            <strong>{slot.role}</strong>
+                          </label>
+                          <span className="ai-ratio-badge">
+                            {slot.aspectRatio} · {slot.targetWidth}×{slot.targetHeight}
+                          </span>
+                        </div>
+                        <input
+                          value={slot.copyText}
+                          onChange={(e) => updateSlot(slot.id, { copyText: e.target.value })}
+                          placeholder="画面卖点文案（留空则纯图无字）"
+                          disabled={slot.group === 'whiteBg' || slot.status === 'generating'}
+                        />
+                        <textarea
+                          rows={2}
+                          value={slot.prompt}
+                          onChange={(e) => updateSlot(slot.id, { prompt: e.target.value })}
+                          disabled={slot.status === 'generating'}
+                        />
+                        {slot.error ? <span className="ai-slot-err">{slot.error}</span> : null}
+                      </div>
+                      <div className="ai-sb-actions">
+                        <button
+                          type="button"
+                          className="button ai-mini-btn"
+                          disabled={slot.status === 'generating' || batchRunning}
+                          onClick={() => void generateOneSlot(slot)}
+                        >
+                          {slot.status === 'generating' ? '生成中…' : slot.asset ? '重绘' : '生成'}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="ai-gallery-grid">
+                  {visibleSlots.map((slot) => {
+                    const groupList = currentPlatformSlots.filter((s) => s.group === slot.group);
+                    const idxInGroup = groupList.findIndex((s) => s.id === slot.id);
+                    const isHero = slot.group === 'main' && idxInGroup === 0;
+                    return (
+                      <div
+                        key={slot.id}
+                        className={`ai-art-card ${slot.enabled ? '' : 'excluded'} ${
+                          drawerSlotId === slot.id ? 'active' : ''
+                        }`}
+                        onClick={() => setDrawerSlotId(slot.id)}
+                      >
+                        <div
+                          className={`ai-art-frame ${slot.aspectRatio === '3:4' ? 'ratio-34' : ''}`}
+                        >
+                          {slot.asset ? (
+                            <img src={slot.asset.url} alt={slot.role} />
+                          ) : (
+                            <div className="ai-art-placeholder">
+                              <strong>
+                                {slot.targetWidth}×{slot.targetHeight}
+                              </strong>
+                              <span>点击卡片可改文案与提示词</span>
+                            </div>
+                          )}
+                          {slot.status === 'generating' ? (
+                            <div className="ai-art-loading">
+                              <LoaderCircle size={20} className="spin" />
+                              <span>生图与合规裁切中…</span>
+                            </div>
+                          ) : null}
+                          <div className="ai-art-top">
+                            <button
+                              type="button"
+                              className={`ai-art-check ${slot.enabled ? 'checked' : ''}`}
+                              aria-label="采用或取消此图"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateSlot(slot.id, { enabled: !slot.enabled });
+                              }}
+                            >
+                              {slot.enabled ? <Check size={12} strokeWidth={2.5} /> : null}
+                            </button>
+                            <span className={`ai-art-pill ${isHero ? 'hero' : ''}`}>
+                              {isHero ? '首图 · 1:1' : slot.aspectRatio}
+                            </span>
+                          </div>
+                          <div className="ai-art-dock" onClick={(e) => e.stopPropagation()}>
+                            <div className="ai-dock-group">
+                              <button
+                                type="button"
+                                className="icon-button ai-dock-icon"
+                                disabled={idxInGroup <= 0}
+                                title="前移"
+                                onClick={() => moveSlot(slot.id, -1)}
+                              >
+                                <ArrowLeft size={13} />
+                              </button>
+                              <button
+                                type="button"
+                                className="icon-button ai-dock-icon"
+                                disabled={idxInGroup >= groupList.length - 1}
+                                title="后移"
+                                onClick={() => moveSlot(slot.id, 1)}
+                              >
+                                <ArrowRight size={13} />
+                              </button>
+                              {slot.asset ? (
+                                <button
+                                  type="button"
+                                  className="icon-button ai-dock-icon"
+                                  title="放大预览"
+                                  onClick={() => setLightboxSlot(slot)}
+                                >
+                                  <ZoomIn size={13} />
+                                </button>
+                              ) : null}
+                            </div>
+                            <button
+                              type="button"
+                              className="button ai-dock-redraw"
+                              disabled={slot.status === 'generating' || batchRunning}
+                              onClick={() => void generateOneSlot(slot)}
+                            >
+                              {slot.asset ? '重绘' : '生成'}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="ai-art-meta">
+                          <strong title={slot.role}>{slot.role}</strong>
+                          <div className="ai-art-sub">
+                            {slot.asset ? (
+                              <>
+                                <span>
+                                  {slot.asset.width}×{slot.asset.height} ·{' '}
+                                  {Math.round(slot.asset.bytes / 1024)}KB
+                                </span>
+                                <span className="ai-ok">合规</span>
+                              </>
+                            ) : slot.error ? (
+                              <span className="ai-slot-err" title={slot.error}>
+                                {slot.error}
+                              </span>
+                            ) : (
+                              <span>待生图</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {drawerSlot && canvasView === 'gallery' ? (
+              <aside className="ai-card-drawer">
+                <div className="ai-drawer-head">
+                  <strong>{drawerSlot.role}</strong>
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label="关闭微调面板"
+                    onClick={() => setDrawerSlotId(null)}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+                <div className="ai-drawer-body">
+                  {drawerSlot.asset ? (
+                    <div className="ai-drawer-preview" onClick={() => setLightboxSlot(drawerSlot)}>
+                      <img src={drawerSlot.asset.url} alt={drawerSlot.role} />
+                    </div>
+                  ) : null}
+                  <div className="ai-field">
+                    <label>
+                      画面卖点文案（留空不出字）
+                      <input
+                        value={drawerSlot.copyText}
+                        onChange={(e) => updateSlot(drawerSlot.id, { copyText: e.target.value })}
+                        disabled={drawerSlot.group === 'whiteBg'}
+                      />
+                    </label>
+                  </div>
+                  <div className="ai-field">
+                    <label>
+                      生图提示词
+                      <textarea
+                        rows={5}
+                        value={drawerSlot.prompt}
+                        onChange={(e) => updateSlot(drawerSlot.id, { prompt: e.target.value })}
+                      />
+                    </label>
+                  </div>
+                  {drawerSlot.error ? (
+                    <div className="error-message">{drawerSlot.error}</div>
+                  ) : null}
+                  <label className="ai-check-inline">
+                    <input
+                      type="checkbox"
+                      checked={drawerSlot.enabled}
+                      onChange={(e) => updateSlot(drawerSlot.id, { enabled: e.target.checked })}
+                    />
+                    <span>确认上架时采用此图片</span>
+                  </label>
+                </div>
+                <div className="ai-drawer-foot">
+                  <button
+                    type="button"
+                    className="button primary"
+                    style={{ width: '100%' }}
+                    disabled={drawerSlot.status === 'generating' || batchRunning}
+                    onClick={() => void generateOneSlot(drawerSlot)}
+                  >
+                    {drawerSlot.status === 'generating' ? (
+                      <LoaderCircle size={15} className="spin" />
+                    ) : (
+                      <Sparkles size={15} strokeWidth={1.75} />
+                    )}
+                    {drawerSlot.status === 'generating' ? '正在重绘…' : '按修改后提示词重绘'}
+                  </button>
+                </div>
+              </aside>
+            ) : null}
+          </div>
+
+          <footer className="ai-stage-foot">
+            <div className="ai-foot-summary">
+              {totalReadyAll > 0 ? (
+                <span>
+                  已选 {selectedPlatforms.map((p) => platformMeta(p).label).join(' + ')} · 已生成{' '}
+                  <strong>{totalReadyAll} 张合规图</strong>
+                </span>
+              ) : (
+                <span>
+                  {slots.length
+                    ? `已规划 ${selectedPlatforms.length} 个平台共 ${slots.filter((s) => s.enabled).length} 张图位`
+                    : `已选 ${selectedPlatforms.map((p) => platformMeta(p).label).join(' + ')}`}
+                </span>
+              )}
+            </div>
+            <div className="button-group">
+              {batchRunning ? (
+                <button
+                  type="button"
+                  className="button danger"
+                  onClick={() => {
+                    cancelBatchRef.current = true;
+                  }}
+                >
+                  停止批量生图
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="button"
+                  disabled={!slots.some((s) => s.enabled)}
+                  onClick={() => void runBatch()}
+                >
+                  <Sparkles size={15} strokeWidth={1.75} />
+                  {totalReadyAll > 0 ? '批量重新生图' : '开始批量生图'}
+                </button>
+              )}
+              <button
+                type="button"
+                className="button primary"
+                disabled={batchRunning || committing || totalReadyMain === 0}
+                onClick={() => void handleCommit()}
+              >
+                {committing ? <LoaderCircle size={15} className="spin" /> : null}
+                {selectedPlatforms.length > 1
+                  ? `确认全部 ${selectedPlatforms.length} 个平台并选店上架`
+                  : '确认图片并选择店铺上架'}
+              </button>
+            </div>
+          </footer>
+        </section>
+      </div>
+
+      {providerModalOpen ? (
+        <AiImageProviderModal
+          onClose={() => setProviderModalOpen(false)}
+          onSaved={(next) => setProviderSettings(next)}
+        />
+      ) : null}
+
+      {lightboxSlot?.asset ? (
+        <Modal
+          title={lightboxSlot.role}
+          subtitle={`${platformMeta(lightboxSlot.platform).label} · ${lightboxSlot.asset.width}×${lightboxSlot.asset.height} · ${Math.round(lightboxSlot.asset.bytes / 1024)}KB`}
+          onClose={() => setLightboxSlot(null)}
+          wide
+        >
+          <div className="modal-body" style={{ alignItems: 'center' }}>
+            <img
+              src={lightboxSlot.asset.url}
+              alt={lightboxSlot.role}
+              style={{ maxWidth: '100%', maxHeight: '68vh', borderRadius: 8 }}
+            />
+          </div>
+        </Modal>
+      ) : null}
+    </div>
+  );
+}

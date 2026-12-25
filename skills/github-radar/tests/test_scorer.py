@@ -5,16 +5,20 @@ from datetime import date, timedelta
 from config import DEFAULTS
 from scorer import score_repo
 
+
 TODAY = date(2026, 12, 24)
+
 
 def day(ago):
     return (TODAY - timedelta(days=ago)).isoformat()
+
 
 def assess(mentions=(), old=None, **fields):
     result = score_repo(fields, mentions, DEFAULTS | {"local_library_enabled":True}, old, TODAY)
     result['scores'] = json.loads(result['score_breakdown_json'])
     result['tracks'] = json.loads(result['tracks_json'])
     return result
+
 
 class ScoringRules(unittest.TestCase):
     def test_all_nine_and_full_score(self):

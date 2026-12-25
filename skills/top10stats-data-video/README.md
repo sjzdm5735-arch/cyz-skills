@@ -1,5 +1,7 @@
 # 数据动态排行视频
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/top10stats-data-video)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 把热点映射到可核验的数据来源与视频形态，清洗数据并制作排行、分镜、封面及 MP4。
 
 ## 开始使用

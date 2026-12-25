@@ -1,5 +1,7 @@
 # 抖音搜索下拉词两层采集 (`douyin-keyword-skill`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/douyin-keyword-skill](https://github.com/dstmg/douyin-keyword-skill)**（原作者：**dstmg (电商腿毛哥) / Yao** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`021317d4a2`](https://github.com/dstmg/douyin-keyword-skill/commit/021317d4a2abf824d184bc7133ba4561a4c7c23c)），著作权归原作者所有。
+
 通过浏览器采集抖音搜索框两层联想词，逐次截图留证、记录下拉位置与路径，评估商业转化价值并导出 Excel。
 
 - **所属分类**：搜索关键词与买家需求洞察

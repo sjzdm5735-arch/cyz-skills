@@ -1,5 +1,7 @@
 # 淘宝搜索下拉词采集与研究 (`taobao-keyword-skill`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/taobao-keyword-skill](https://github.com/dstmg/taobao-keyword-skill)**（原作者：**dstmg (电商腿毛哥) / Yao** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`ee7bcf356d`](https://github.com/dstmg/taobao-keyword-skill/commit/ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e)），著作权归原作者所有。
+
 以低风险最小验证与人工协同方式研究淘宝搜索下拉词，支持截图留证、离线两层扩词及 Excel/HTML 报告导出。
 
 - **所属分类**：搜索关键词与买家需求洞察

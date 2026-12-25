@@ -1,5 +1,7 @@
 # 淘宝搜索主图规范自查 (`taobao-search-image-guide`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/taobao-search-image-guide](https://github.com/dstmg/taobao-search-image-guide)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`8bfb588531`](https://github.com/dstmg/taobao-search-image-guide/commit/8bfb58853121f405d23c991feb1972173b80ed6f)），著作权归原作者所有。
+
 淘宝、天猫实物商品搜索主图设计与规范自查，辅助检查构图、营销字号、遮挡、留白与安全边框。
 
 - **所属分类**：电商视觉与商品页

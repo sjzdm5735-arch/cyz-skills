@@ -1,5 +1,7 @@
 # 买家真实问询快照洞察 (`doubao-buyer-insight`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/doubao-buyer-insight](https://github.com/dstmg/doubao-buyer-insight)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`2fe6fc5940`](https://github.com/dstmg/doubao-buyer-insight/commit/2fe6fc5940a060aad3ff95b6b0c847a5952cb77a)），著作权归原作者所有。
+
 从本地买家问询快照库匹配商品类目，梳理买家原始问法、顾虑维度分布与商品页属性核对建议并生成 HTML 报告。
 
 - **所属分类**：搜索关键词与买家需求洞察

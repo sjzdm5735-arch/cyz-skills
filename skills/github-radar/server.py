@@ -18,6 +18,7 @@ APP = 'OpenSourceRadar'
 STATIC = {'/':'index.html','/static/styles.css':'styles.css',
           '/static/tokens.css':'tokens.css','/static/app.js':'app.js'}
 
+
 class Server(ThreadingHTTPServer):
     daemon_threads = False
 
@@ -50,6 +51,7 @@ class Server(ThreadingHTTPServer):
             report('准备扫描')
             threading.Thread(target=worker,daemon=False).start()
             return self.progress
+
 
 class Handler(BaseHTTPRequestHandler):
     def setup(self):
@@ -140,6 +142,7 @@ class Handler(BaseHTTPRequestHandler):
 
     do_POST = do_GET
 
+
 def existing(port,stop=False):
     connection = HTTPConnection(HOST,port,timeout=3)
     try:
@@ -154,6 +157,7 @@ def existing(port,stop=False):
         return False
     finally:
         connection.close()
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -182,6 +186,7 @@ def main():
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
 
 if __name__=='__main__':
     main()

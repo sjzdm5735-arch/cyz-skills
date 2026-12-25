@@ -24,10 +24,12 @@ from server import Server,existing
 
 NAME = 'demo/sheet'
 
+
 def example(name=NAME):
     return dict(full_name=name,display_name=name,description='Excel report automation for Codex. Example. Free to use.',
                 pushed_at=db.day(),stars_total=200,has_win_installer=1,latest_release_tag='v1',
                 license_spdx='MIT',enriched_at=db.now(),readme_excerpt='Example.\nExcel test.')
+
 
 class Fake:
     def __init__(self,token):
@@ -49,6 +51,7 @@ class Fake:
     def enrich_repo(self,name):
         self.enriched.append(name)
         return example(name)
+
 
 class Integration(unittest.TestCase):
     def setUp(self):
@@ -387,7 +390,7 @@ class Integration(unittest.TestCase):
             package.build(clean)
         doc=clean/'README.md'
         original=doc.read_text('utf8')
-        for leak in ('gh'+'p_fake','github'+'_pat_fake','D:/'+'公众号文章总库','private_brand_sentinel'+'pro',
+        for leak in ('gh'+'p_fake','github'+'_pat_fake','D:/'+'公众号文章总库','AI应用实战派'+'pro',
                      'private-'+'test-note',json.dumps(dict(user_note='test leak'))):
             doc.write_text(original+leak,encoding='utf8')
             with self.assertRaises(ValueError):

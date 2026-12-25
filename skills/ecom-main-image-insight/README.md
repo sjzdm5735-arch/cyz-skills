@@ -1,5 +1,7 @@
 # 电商主图竞品洞察 (`ecom-main-image-insight`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/ecom-main-image-insight](https://github.com/dstmg/ecom-main-image-insight)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`a8934a8663`](https://github.com/dstmg/ecom-main-image-insight/commit/a8934a86634c63bcb7889f995042cbdce3e4888b)），著作权归原作者所有。
+
 将店透视商品列表、主图样本文件夹转化为结构化主图拆解、视觉识别与点击成交改版报告。
 
 - **所属分类**：电商视觉与商品页

@@ -1,5 +1,7 @@
 # 跨平台资料采集编排
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/web-collection-orchestrator)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 发现并去重链接，组织可恢复采集、来源与资产记录，交付离线可读的资料合集。
 
 ## 开始使用

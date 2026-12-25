@@ -1,5 +1,7 @@
 # Data Lens 证据型混合资料深度分析 (`data-lens`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/data-lens](https://github.com/wangge-ai/data-lens)**（原作者：**wangge-ai (旺哥)** · 协议：**[Apache-2.0](LICENSE)** · 同步基准提交：[`c362272a50`](https://github.com/wangge-ai/data-lens/commit/c362272a50e818ce2275fdcb5eb1a303d8d3d7f5)），著作权归原作者所有。
+
 面向智能体的证据型深度分析包，从表格、文本、PDF、图片及混合资料中建立跨来源证据链、统计检验与决策报告。
 
 - **所属分类**：深度分析、研究与开源雷达

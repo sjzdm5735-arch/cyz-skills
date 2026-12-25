@@ -1,5 +1,7 @@
 # 小红书创作者中心数据采集 (`xiaohongshu-account-data`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/personal-ai-workbench](https://github.com/dstmg/personal-ai-workbench/tree/main/skills/xiaohongshu-account-data)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`dd949fbd38`](https://github.com/dstmg/personal-ai-workbench/commit/dd949fbd3866d33b1115e1ad7cd3957a16d5af99)），著作权归原作者所有。
+
 在用户已授权会话中采集并校验自有小红书创作者中心笔记曝光、点击、互动与粉丝增长数据。
 
 - **所属分类**：社媒账号与资料采集整理

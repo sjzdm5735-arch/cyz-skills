@@ -1,5 +1,7 @@
 # 公众号文章转知识库
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/wechat-article-knowledge-pack)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 把公众号文章链接或本地导出文件整理为原文档案、元数据和可追溯知识卡。
 
 ## 快速使用

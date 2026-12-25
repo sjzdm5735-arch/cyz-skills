@@ -1,5 +1,7 @@
 # 技术讲解动画
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/manim-hyperframes-video)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 用 Manim 处理公式和系统逻辑，用 HyperFrames 组织时间线、字幕及混合素材。
 
 ## 开始使用

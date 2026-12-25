@@ -1035,7 +1035,7 @@ def main() -> None:
 <main class="page">
   <section class="hero">
     <div class="hero-main">
-      <div class="eyebrow">CYZ · 主图拆解 Skill</div>
+      <div class="eyebrow">电商主图拆解 Skill</div>
       <h1>{safe_text(category)}类目主图拆解报告</h1>
       <p>把店透视导出的 {len(enriched)} 张{safe_text(category)}主图拆成一份经营动作报告，先判断搜索页里什么信息最容易被看见，再落到主图优化和策划 Brief。</p>
       <div class="hero-judgment">最终判断：{safe_text(category)}类目的主图竞争，本质不是谁更好看，而是谁能在第一眼讲清：{safe_text(profile['core_question'])}</div>

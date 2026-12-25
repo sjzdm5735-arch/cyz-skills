@@ -1,5 +1,7 @@
 # Frontend Design System
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/frontend-design-system)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 一个用于网页、数据报告和工作台的主题优先设计 Skill。它先识别产品语境和现有视觉语言，再调整颜色、排版、间距、组件与响应式结构，避免把不同产品套成同一种模板。
 
 ## 安装

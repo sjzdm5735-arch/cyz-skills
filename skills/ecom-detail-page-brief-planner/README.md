@@ -1,5 +1,7 @@
 # 电商详情页改版 Brief 规划 (`ecom-detail-page-brief-planner`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/ecom-detail-page-brief-planner](https://github.com/dstmg/ecom-detail-page-brief-planner)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`a3b2ffc346`](https://github.com/dstmg/ecom-detail-page-brief-planner/commit/a3b2ffc34655db98f45a9a3499304eac2779cc9a)），著作权归原作者所有。
+
 基于买家评价、问大家、产品资料与竞品详情页素材，按买家顾虑消除顺序生成逐屏详情页改版 Brief。
 
 - **所属分类**：电商视觉与商品页

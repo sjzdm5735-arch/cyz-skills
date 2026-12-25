@@ -1,5 +1,7 @@
 # E-commerce Competitor Analyzer
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecommerce-competitor-analyzer)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 一个基于商品链接、表格、截图、保存页面和评论证据进行电商竞品分析的 Agent Skill。
 
 它会先盘点证据和字段，再决定能做价格带、卖点、规格、评论 VOC、关键词还是页面表达分析。商品链接只是线索，不会被自动写成实时销量、完整评论或全市场数据。

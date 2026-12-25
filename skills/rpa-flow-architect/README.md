@@ -1,5 +1,7 @@
 # RPA Flow Architect
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/rpa-flow-architect)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 一个用于设计、诊断、改造和验收 GUI RPA 流程的 Agent Skill。
 
 它把 RPA 看成围绕脆弱界面操作构建的可恢复状态机，而不是一长串点击步骤。适用于影刀、UiBot、Power Automate Desktop、UiPath 等平台。

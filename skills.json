@@ -1,10 +1,11 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "updated": "2026-12-25",
-  "owner": "CYZ",
+  "curator": "CYZ",
   "github_account": "sjzdm5735-arch",
   "catalog": "cyz-skills",
   "visibility": "public",
+  "collection_notice": "第三方收录技能著作权归各原作者所有，详见各条目 upstream_repo 及子目录 LICENSE/NOTICE。",
   "homepage": "https://github.com/sjzdm5735-arch/cyz-skills",
   "skills": [
     {
@@ -17,7 +18,12 @@
         "证据型分析报告",
         "数据分析"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/analysis-report-orchestrator",
+      "upstream_subpath": "skills/analysis-report-orchestrator",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "chatlab-analyzer",
@@ -29,7 +35,12 @@
         "ChatLab 群聊分析",
         "知识库与内容"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/chatlab-analyzer",
+      "upstream_subpath": "skills/chatlab-analyzer",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "customer-chat-review",
@@ -43,7 +54,12 @@
         "话术诊断",
         "售后洞察"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/customer-service-insights",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/customer-service-insights/tree/main/客服聊天分析Skill",
+      "upstream_subpath": "客服聊天分析Skill",
+      "upstream_commit": "d3bb8bc39e3f87619d722c1993f758d852d1566d"
     },
     {
       "name": "cyz-skill-collector",
@@ -57,7 +73,11 @@
         "脱敏校验",
         "GitHub自动化"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "sjzdm5735-arch/cyz-skills",
+      "upstream_author": "CYZ (本仓工具)",
+      "upstream_url": "https://github.com/sjzdm5735-arch/cyz-skills/tree/main/skills/cyz-skill-collector",
+      "upstream_subpath": "skills/cyz-skill-collector"
     },
     {
       "name": "data-lens",
@@ -71,7 +91,12 @@
         "混合资料",
         "统计建模"
       ],
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "upstream_repo": "wangge-ai/data-lens",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/data-lens",
+      "upstream_subpath": ".",
+      "upstream_commit": "c362272a50e818ce2275fdcb5eb1a303d8d3d7f5"
     },
     {
       "name": "document-to-markdown",
@@ -83,7 +108,12 @@
         "文档批量转 Markdown",
         "资料采集"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/document-to-markdown",
+      "upstream_subpath": "skills/document-to-markdown",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "doubao-buyer-insight",
@@ -97,7 +127,12 @@
         "详情页核对",
         "买家痛点"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/doubao-buyer-insight",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/doubao-buyer-insight",
+      "upstream_subpath": ".",
+      "upstream_commit": "2fe6fc5940a060aad3ff95b6b0c847a5952cb77a"
     },
     {
       "name": "doudian-draft",
@@ -111,7 +146,12 @@
         "规格核对",
         "抖音电商"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/doudian-listing-skill",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/doudian-listing-skill/tree/main/skills/doudian-draft",
+      "upstream_subpath": "skills/doudian-draft",
+      "upstream_commit": "6f130b6f0471e2e9973bd4ba6a86796ee218dcae"
     },
     {
       "name": "douyin-account-data",
@@ -125,7 +165,12 @@
         "自媒体复盘",
         "本地采集"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/personal-ai-workbench",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/personal-ai-workbench/tree/main/skills/douyin-account-data",
+      "upstream_subpath": "skills/douyin-account-data",
+      "upstream_commit": "dd949fbd3866d33b1115e1ad7cd3957a16d5af99"
     },
     {
       "name": "douyin-keyword-skill",
@@ -139,7 +184,12 @@
         "关键词采集",
         "选题洞察"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/douyin-keyword-skill",
+      "upstream_author": "dstmg (电商腿毛哥) / Yao",
+      "upstream_url": "https://github.com/dstmg/douyin-keyword-skill",
+      "upstream_subpath": ".",
+      "upstream_commit": "021317d4a2abf824d184bc7133ba4561a4c7c23c"
     },
     {
       "name": "ecom-detail-page-brief-planner",
@@ -153,7 +203,12 @@
         "视觉Brief",
         "转化率"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/ecom-detail-page-brief-planner",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/ecom-detail-page-brief-planner",
+      "upstream_subpath": ".",
+      "upstream_commit": "a3b2ffc34655db98f45a9a3499304eac2779cc9a"
     },
     {
       "name": "ecom-image-reverse-sop-share",
@@ -165,7 +220,12 @@
         "电商图片拆解与反推提示词",
         "电商视觉"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-image-reverse-sop-share",
+      "upstream_subpath": "skills/ecom-image-reverse-sop-share",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-main-image-diagnosis",
@@ -179,7 +239,12 @@
         "点击率",
         "A/B测试"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-main-image-diagnosis",
+      "upstream_subpath": "skills/ecom-main-image-diagnosis",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-main-image-insight",
@@ -193,7 +258,12 @@
         "视觉拆解",
         "点击率"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/ecom-main-image-insight",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/ecom-main-image-insight",
+      "upstream_subpath": ".",
+      "upstream_commit": "a8934a86634c63bcb7889f995042cbdce3e4888b"
     },
     {
       "name": "ecom-market-insight-table",
@@ -207,7 +277,12 @@
         "价格带",
         "选品"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-market-insight-table",
+      "upstream_subpath": "skills/ecom-market-insight-table",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-one-photo-page",
@@ -219,7 +294,12 @@
         "一张产品图做商品页",
         "电商视觉"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-one-photo-page",
+      "upstream_subpath": "skills/ecom-one-photo-page",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-page-planner",
@@ -231,7 +311,12 @@
         "商品页定位与策划",
         "电商视觉"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-page-planner",
+      "upstream_subpath": "skills/ecom-page-planner",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-product-assets-collector",
@@ -243,7 +328,12 @@
         "商品图片与详情素材采集",
         "资料采集"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-product-assets-collector",
+      "upstream_subpath": "skills/ecom-product-assets-collector",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-ranking-main-image-collector",
@@ -255,7 +345,12 @@
         "排行与搜索主图采集",
         "资料采集"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-ranking-main-image-collector",
+      "upstream_subpath": "skills/ecom-ranking-main-image-collector",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-search-competitor-insight",
@@ -269,7 +364,12 @@
         "店透视",
         "市场结构"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/ecom-search-competitor-insight",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/ecom-search-competitor-insight",
+      "upstream_subpath": ".",
+      "upstream_commit": "6a8d3edf0d337218f54827a5a3cb6c53a77b35a9"
     },
     {
       "name": "ecom-video-workflow",
@@ -281,7 +381,12 @@
         "电商视频分析与策划",
         "视频制作"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-video-workflow",
+      "upstream_subpath": "skills/ecom-video-workflow",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecom-voc-insight",
@@ -295,7 +400,31 @@
         "VOC洞察",
         "主图详情优化"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/ecom-voc-insight",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/ecom-voc-insight",
+      "upstream_subpath": ".",
+      "upstream_commit": "0fafdbcfa41baa6d43dedaa62603fc526e4e382a"
+    },
+    {
+      "name": "ecommerce-batch-listing",
+      "category": "电商数据、推广与店铺运营",
+      "repo": "cyz-skills",
+      "subdir": "skills/ecommerce-batch-listing",
+      "summary": "多平台电商批量上架助手（拼多多/淘宝/抖店）：支持多店防重调价、原生 AI 生图与 23 个全链路本机 MCP 工具。",
+      "keywords": [
+        "批量上架",
+        "MCP工具",
+        "拼多多",
+        "淘宝抖店"
+      ],
+      "license": "Apache-2.0",
+      "upstream_repo": "XXm222/ecommerce-batch-listing",
+      "upstream_author": "XXm222 (商品运营台项目)",
+      "upstream_url": "https://github.com/XXm222/ecommerce-batch-listing",
+      "upstream_subpath": ".",
+      "upstream_commit": "749ed0e012b584adb4ffe197bbd4a4d59b5646c6"
     },
     {
       "name": "ecommerce-competitor-analyzer",
@@ -309,7 +438,12 @@
         "评论VOC",
         "市场研究"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecommerce-competitor-analyzer",
+      "upstream_subpath": "skills/ecommerce-competitor-analyzer",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecommerce-data-analysis-workflow",
@@ -321,7 +455,12 @@
         "电商报表重建与对账",
         "电商数据分析"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecommerce-data-analysis-workflow",
+      "upstream_subpath": "skills/ecommerce-data-analysis-workflow",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "ecommerce-review-analysis",
@@ -333,7 +472,12 @@
         "电商评价分析",
         "电商数据分析"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecommerce-review-analysis",
+      "upstream_subpath": "skills/ecommerce-review-analysis",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "external-skill-adapter",
@@ -345,7 +489,12 @@
         "外部 Skill 适配",
         "Skill 开发"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/external-skill-adapter",
+      "upstream_subpath": "skills/external-skill-adapter",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "feishu-project-weekly-report",
@@ -357,7 +506,12 @@
         "飞书项目周报",
         "协作与自动化"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/feishu-project-weekly-report",
+      "upstream_subpath": "skills/feishu-project-weekly-report",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "frontend-design-system",
@@ -371,7 +525,12 @@
         "HTML",
         "视觉验收"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/frontend-design-system",
+      "upstream_subpath": "skills/frontend-design-system",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "full-spectrum-distiller",
@@ -383,7 +542,12 @@
         "全域蒸馏器",
         "研究与情报"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/full-spectrum-distiller",
+      "upstream_subpath": "skills/full-spectrum-distiller",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "github-radar",
@@ -397,7 +561,12 @@
         "Skill发现",
         "技术情报"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-dev/github-radar",
+      "upstream_author": "wangge-dev (旺哥)",
+      "upstream_url": "https://github.com/wangge-dev/github-radar",
+      "upstream_subpath": ".",
+      "upstream_commit": "4f783cba043c075e3f4959ec48aa0799c1ed2444"
     },
     {
       "name": "github-repo-dissector",
@@ -411,7 +580,12 @@
         "开源项目",
         "安装试跑"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/github-repo-dissector",
+      "upstream_subpath": "skills/github-repo-dissector",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "gpt-image-2-style-library",
@@ -425,7 +599,12 @@
         "Prompt模板",
         "电商作图"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-dev/awesome-gpt-image-2",
+      "upstream_author": "wangge-dev (旺哥)",
+      "upstream_url": "https://github.com/wangge-dev/awesome-gpt-image-2/tree/main/agents/skills/gpt-image-2-style-library",
+      "upstream_subpath": "agents/skills/gpt-image-2-style-library",
+      "upstream_commit": "b477278bb2a36d4c59655eb0daa4ce48e8dbc4c4"
     },
     {
       "name": "kolsprite-tiktok-ops",
@@ -437,7 +616,12 @@
         "达人精灵 TikTok 运营",
         "跨境电商"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/kolsprite-tiktok-ops",
+      "upstream_subpath": "skills/kolsprite-tiktok-ops",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "local-video-distill",
@@ -451,7 +635,12 @@
         "时间戳索引",
         "本地转写"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/local-video-distill",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/local-video-distill",
+      "upstream_subpath": ".",
+      "upstream_commit": "adacb5b8fa531469e9c7fc9c649acc20a0e35b95"
     },
     {
       "name": "manim-hyperframes-video",
@@ -463,7 +652,12 @@
         "技术讲解动画",
         "视频制作"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/manim-hyperframes-video",
+      "upstream_subpath": "skills/manim-hyperframes-video",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "research-social-insights",
@@ -477,7 +671,12 @@
         "痛点挖掘",
         "趋势研究"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/personal-ai-workbench",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/personal-ai-workbench/tree/main/skills/research-social-insights",
+      "upstream_subpath": "skills/research-social-insights",
+      "upstream_commit": "dd949fbd3866d33b1115e1ad7cd3957a16d5af99"
     },
     {
       "name": "rpa-flow-architect",
@@ -491,7 +690,12 @@
         "自动化",
         "流程审计"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/rpa-flow-architect",
+      "upstream_subpath": "skills/rpa-flow-architect",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "sellersprite-amazon-ops",
@@ -503,7 +707,12 @@
         "卖家精灵亚马逊运营",
         "跨境电商"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/sellersprite-amazon-ops",
+      "upstream_subpath": "skills/sellersprite-amazon-ops",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "taobao-keyword-skill",
@@ -517,7 +726,12 @@
         "搜索意图",
         "截图留证"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/taobao-keyword-skill",
+      "upstream_author": "dstmg (电商腿毛哥) / Yao",
+      "upstream_url": "https://github.com/dstmg/taobao-keyword-skill",
+      "upstream_subpath": ".",
+      "upstream_commit": "ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e"
     },
     {
       "name": "taobao-promotion-diagnosis-dashboard",
@@ -531,7 +745,12 @@
         "推广诊断",
         "HTML看板"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/taobao-promotion-diagnosis-dashboard",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard",
+      "upstream_subpath": ".",
+      "upstream_commit": "1900ef6ba688436db861525c556551b7e3cc7c9a"
     },
     {
       "name": "taobao-search-image-guide",
@@ -545,7 +764,12 @@
         "主图自查",
         "电商视觉"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/taobao-search-image-guide",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/taobao-search-image-guide",
+      "upstream_subpath": ".",
+      "upstream_commit": "8bfb58853121f405d23c991feb1972173b80ed6f"
     },
     {
       "name": "top10stats-data-video",
@@ -557,7 +781,12 @@
         "数据动态排行视频",
         "视频制作"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/top10stats-data-video",
+      "upstream_subpath": "skills/top10stats-data-video",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "video-producer-core",
@@ -569,7 +798,12 @@
         "视频制作总流程",
         "视频制作"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/video-producer-core",
+      "upstream_subpath": "skills/video-producer-core",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "wanxiangtai-wujie",
@@ -583,7 +817,12 @@
         "阿里妈妈",
         "投放问答"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/wanxiangtai-wujie-skill",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/wanxiangtai-wujie-skill",
+      "upstream_subpath": ".",
+      "upstream_commit": "2f199c4b5322ec57b64b8d0ce4edc9499a12e69a"
     },
     {
       "name": "web-collection-orchestrator",
@@ -595,7 +834,12 @@
         "跨平台资料采集编排",
         "资料采集"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/web-collection-orchestrator",
+      "upstream_subpath": "skills/web-collection-orchestrator",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "webbridge-archive-publisher",
@@ -607,7 +851,12 @@
         "网页与飞书资料归档",
         "资料采集"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/webbridge-archive-publisher",
+      "upstream_subpath": "skills/webbridge-archive-publisher",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "wechat-account-data-review",
@@ -619,7 +868,12 @@
         "公众号后台数据复盘",
         "数据分析"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/wechat-account-data-review",
+      "upstream_subpath": "skills/wechat-account-data-review",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "wechat-article-knowledge-pack",
@@ -631,7 +885,12 @@
         "公众号文章转知识库",
         "知识库与内容"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/wechat-article-knowledge-pack",
+      "upstream_subpath": "skills/wechat-article-knowledge-pack",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "wechat-channels-account-data",
@@ -645,7 +904,12 @@
         "短视频复盘",
         "本地归档"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/personal-ai-workbench",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/personal-ai-workbench/tree/main/skills/wechat-channels-account-data",
+      "upstream_subpath": "skills/wechat-channels-account-data",
+      "upstream_commit": "dd949fbd3866d33b1115e1ad7cd3957a16d5af99"
     },
     {
       "name": "wechat-group-insight-reports",
@@ -657,7 +921,12 @@
         "群聊需求与问答分析",
         "数据分析"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "wangge-ai/wangge-skills",
+      "upstream_author": "wangge-ai (旺哥)",
+      "upstream_url": "https://github.com/wangge-ai/wangge-skills/tree/main/skills/wechat-group-insight-reports",
+      "upstream_subpath": "skills/wechat-group-insight-reports",
+      "upstream_commit": "333ef968482a14aaaad6f422193650005a05b145"
     },
     {
       "name": "xianyu-keyword-skill",
@@ -671,7 +940,12 @@
         "关键词研究",
         "截图留证"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/xianyu-keyword-skill",
+      "upstream_author": "dstmg (电商腿毛哥) / Yao",
+      "upstream_url": "https://github.com/dstmg/xianyu-keyword-skill",
+      "upstream_subpath": ".",
+      "upstream_commit": "5b1fab229ea935d03765168fa2b62b13db47c044"
     },
     {
       "name": "xiaohongshu-account-data",
@@ -685,7 +959,12 @@
         "创作者中心",
         "账号分析"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/personal-ai-workbench",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/personal-ai-workbench/tree/main/skills/xiaohongshu-account-data",
+      "upstream_subpath": "skills/xiaohongshu-account-data",
+      "upstream_commit": "dd949fbd3866d33b1115e1ad7cd3957a16d5af99"
     },
     {
       "name": "xiaohongshu-keyword-skill",
@@ -699,7 +978,12 @@
         "需求洞察",
         "关键词采集"
       ],
-      "license": "MIT"
+      "license": "MIT",
+      "upstream_repo": "dstmg/xiaohongshu-keyword-skill",
+      "upstream_author": "dstmg (电商腿毛哥) / Yao",
+      "upstream_url": "https://github.com/dstmg/xiaohongshu-keyword-skill",
+      "upstream_subpath": ".",
+      "upstream_commit": "7354a54b8e70a4e3a25e42ead91f1f46c5da51d6"
     }
   ]
 }

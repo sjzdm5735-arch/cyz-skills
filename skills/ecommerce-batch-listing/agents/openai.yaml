@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商批量上架助手 (MCP)"
+  short_description: "拼多多/淘宝/抖店批量草稿、AI生图与23个MCP工具协同"
+  default_prompt: "Use $ecommerce-batch-listing to inspect templates or orchestrate the local Goods Workspace MCP tools."

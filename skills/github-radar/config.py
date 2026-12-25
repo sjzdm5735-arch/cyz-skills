@@ -11,12 +11,15 @@ ROOT = Path(__file__).resolve().parent
 OWNER = r'[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?'
 _lock = threading.RLock()
 
+
 def group(priority, terms):
     return dict(priority=priority, keywords=terms.split('|'))
+
 
 def preset(name, description, owners, groups):
     return dict(name=name, description=description, watch_owners=owners.split(),
                 keyword_groups=groups)
+
 
 OFFICE = group('S', 'excel|csv|pdf|ocr|invoice|table extraction|dashboard|data analysis')
 BROWSER = group('A', 'browser automation|browser agent|browser skill|playwright|web extraction')
@@ -58,10 +61,12 @@ PRESETS = {
         })
 }
 
+
 def template(key):
     if not isinstance(key, str) or key not in PRESETS:
         raise ValueError('请选择有效的场景预设')
     return deepcopy({k: PRESETS[key][k] for k in ('keyword_groups', 'watch_owners')})
+
 
 DEFAULTS = dict(
     port=8788, github_token='', preset='ai_general', local_library_enabled=False,
@@ -70,6 +75,7 @@ DEFAULTS = dict(
     hard_blacklist_keywords='绕过风控|破解|翻墙|账号凭据窃取|灰产|外挂|credential stealer|credential theft|password stealer|bypass risk control|空壳广告库|仅广告无代码|requires multi-gpu|必须多卡|需要多卡 GPU'.split('|'),
     soft_downgrade_keywords='论文复现|paper reproduction|内核|linux kernel|编译器|compiler|安全运维|security operations|terminal theme|终端美化|娱乐游戏|video game|awesome|chat ui|chatgpt clone'.split('|')
 )
+
 
 def atomic(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -84,8 +90,10 @@ def atomic(path, content):
             f.close()
             tmp.unlink(missing_ok=True)
 
+
 def dumps(obj):
     return json.dumps(obj, ensure_ascii=False, indent=2) + '\n'
+
 
 def load(root=ROOT):
     with _lock:
@@ -102,11 +110,14 @@ def load(root=ROOT):
             raise ValueError('请将文章库开关设为 true 或 false')
         return cfg
 
+
 def token(cfg):
     return os.getenv('GITHUB_TOKEN', '').strip() or cfg['github_token'].strip()
 
+
 def public(cfg):
     return cfg | {'github_token': '已配置' if token(cfg) else ''}
+
 
 def validate_groups(groups):
     if not isinstance(groups, dict) or not groups:
@@ -122,6 +133,7 @@ def validate_groups(groups):
             raise ValueError('关键词不能为空')
         cleaned[name.strip()] = dict(priority=item['priority'],keywords=list(dict.fromkeys(t.strip() for t in terms)))
     return cleaned
+
 
 def update(root, changes):
     with _lock:

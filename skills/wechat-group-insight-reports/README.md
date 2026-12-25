@@ -1,5 +1,7 @@
 # 群聊需求与问答分析
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/wechat-group-insight-reports)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 从群聊导出生成匿名洞察工作台、内部需求报告及高频问答，支持原文定位和增量更新。
 
 ## 开始使用

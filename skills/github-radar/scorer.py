@@ -4,15 +4,18 @@ import re
 from datetime import date
 from functools import lru_cache
 
+
 PROFILE_REASON = '个人主页 Profile 仓库，非独立开源工具'
 TRACKS = dict(A_HOT='热榜', B_NICHE='细分命中', C_WAKEUP='版本更新', PEER_NEW='资讯提及', MANUAL='手动收录')
 TIERS = dict(A='开箱即用', B='Skill / 桌面端', C='Python / 脚本', D='Docker 部署', E='高配 / 源码')
+
 
 def is_profile(repo):
     owner, _, name = (repo.get('full_name') or '').partition('/')
     owner = repo.get('owner') or owner
     name = repo.get('name') or name
     return bool(owner and owner.lower() == name.lower())
+
 
 # These are test recipes. A matching word does not prove the proposed output exists.
 RECIPES = {
@@ -45,15 +48,18 @@ SPECIFIC_TESTS = {
     'token usage': ('本地工具使用者', '模拟请求 → 用量记录', '用两条不含隐私的短句核对计数变化'),
 }
 
+
 def age(value, today):
     try:
         return (today - date.fromisoformat(str(value)[:10])).days
     except ValueError:
         return None
 
+
 def recent(value, today, days):
     diff = age(value, today)
     return diff is not None and 0 <= diff < days
+
 
 @lru_cache(maxsize=512)
 def pattern(term):
@@ -63,6 +69,7 @@ def pattern(term):
     parts = re.split(r'[-_\s]+', term)
     body = r'[-_\s]+'.join(map(re.escape, parts))
     return max(parts, key=len).lower(), re.compile(prefix + body + suffix, re.I)
+
 
 def hits(text, words):
     # Avoid scanning every long README with every regular expression.
@@ -74,6 +81,7 @@ def hits(text, words):
             if needle in lower and regex.search(text):
                 result.append(word)
     return result
+
 
 def classify(main, excerpt, groups):
     # Prefer the project's declared purpose over incidental tool names in its manual.
@@ -91,6 +99,7 @@ def classify(main, excerpt, groups):
             return name, priority, found, reason
     return '未分类', 'C', [], '没有找到赛道关键词'
 
+
 def hot(stars, day, week, major=False):
     if stars < 100:
         return False
@@ -103,6 +112,7 @@ def hot(stars, day, week, major=False):
     if stars < 50000:
         return day >= 300 or week >= 1000
     return day >= 500 or major
+
 
 def major_release(repo, previous, today):
     def major(tag):
@@ -118,6 +128,7 @@ def major_release(repo, previous, today):
     notes = repo.get('latest_release_notes') or ''
     return recent(repo.get('latest_release_at'), today, 7) and bool(
         re.search(r'major release|breaking changes?|重大更新|重大版本|不兼容变更', notes, re.I))
+
 
 def peer_signals(mentions, today):
     own, peers, accounts = [], [], set()
@@ -145,6 +156,7 @@ def peer_signals(mentions, today):
     score = 0 if own else 2 if len(accounts) >= 2 else 3 if peers else 5
     return score, reason, len(accounts), bool(peers and recent(max(peers), today, 14))
 
+
 def deployment(repo, text, multi):
     if multi:
         return 'E', 0, '检测到多卡 GPU 要求'
@@ -164,6 +176,7 @@ def deployment(repo, text, multi):
         return 'C', 8, f'找到 {env[0]} 线索，需核对安装步骤'
     return 'C', 0, '缺少安装依据，暂按脚本处理，未加分'
 
+
 def penalties(config, text, repo, today):
     hard = hits(text, config['hard_blacklist_keywords'])
     soft = hits(text, config['soft_downgrade_keywords'])
@@ -180,6 +193,7 @@ def penalties(config, text, repo, today):
     if hard:
         return True, '硬拦截，总分归零。' + '、'.join(hard), multi
     return False, ('降权 30 分。' + '、'.join(soft)) if soft else '', multi
+
 
 def score_repo(repo, mentions, config, previous=None, today=None):
     """Return only writable computed columns. Never overwrite a user's decision."""

@@ -14,11 +14,13 @@ SLUG = rf'({OWNER})/([a-zA-Z0-9_.-]{{1,104}})'
 LINK = re.compile(rf'(?<![a-z0-9_.-])(?:https?://)?(?:www\.)?github\.com/\s*{SLUG}', re.I)
 RESERVED = set('orgs users features collections about topics settings marketplace sponsors login search explore trending events notifications apps enterprise organizations site pricing security discussions issues pulls actions codespaces new'.split())
 
+
 def normalize(owner, repo):
     repo = re.sub(r'\.git(?:cd|cp|conda|npm|pip|python|bash)?$', '', repo.rstrip('.'), flags=re.I).rstrip('.')
     if not repo or len(repo)>100 or owner.lower() in RESERVED or repo.lower() in ('.git','..'):
         raise ValueError('仓库名无效')
     return (owner+'/'+repo).lower()
+
 
 def slug(value):
     match = re.fullmatch(rf'(?:(?:https?://)?(?:www\.)?github\.com/)?{SLUG}(?:[/?#]\S*)?',
@@ -26,6 +28,7 @@ def slug(value):
     if not match:
         raise ValueError('请输入 GitHub 仓库链接或 owner/repo')
     return normalize(*match.groups())
+
 
 def extract_repos(text):
     if 'github' not in text.lower():
@@ -58,6 +61,7 @@ def extract_repos(text):
             continue
     return found
 
+
 def articles(cfg):
     path = Path(cfg['wechat_library_db']).resolve(strict=True)
     accounts = list(dict.fromkeys([cfg['own_account'],*cfg['peer_accounts']]))
@@ -75,6 +79,7 @@ def articles(cfg):
         for path, day, title, name in data:
             grouped.setdefault(path,[]).append((name,day or '',title or '',int(name==cfg['own_account'])))
     return grouped
+
 
 def scan_peers(c, cfg):
     if not cfg.get('local_library_enabled'):
@@ -133,6 +138,7 @@ def scan_peers(c, cfg):
             c.execute('DELETE FROM peer_scan_state WHERE path IN (SELECT local_md_path FROM peer_mentions WHERE account=?)',(row[0],))
             c.execute('DELETE FROM peer_mentions WHERE account=?',(row[0],))
     return dict(paths=len(index), read=read, added=added, changed=changed, warnings=warnings)
+
 
 def candidates(c, limit=10):
     if not c.library_enabled:

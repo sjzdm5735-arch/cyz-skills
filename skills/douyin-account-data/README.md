@@ -1,5 +1,7 @@
 # 抖音创作者中心账号数据采集 (`douyin-account-data`)
 
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/personal-ai-workbench](https://github.com/dstmg/personal-ai-workbench/tree/main/skills/douyin-account-data)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`dd949fbd38`](https://github.com/dstmg/personal-ai-workbench/commit/dd949fbd3866d33b1115e1ad7cd3957a16d5af99)），著作权归原作者所有。
+
 在用户已登录授权前提下采集自有抖音创作者中心作品与账号分析数据，完成口径校验与本地结构化归档。
 
 - **所属分类**：社媒账号与资料采集整理

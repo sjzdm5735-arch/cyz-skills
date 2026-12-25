@@ -7,14 +7,17 @@ WEEKLY_LOGIC = '从近 7 天活跃或更新的候选项目中，排除已忽略�
 SOURCES = dict(TRENDING_DAILY='GitHub 热榜', TRENDING_WEEKLY='GitHub 热榜',
                OWNER='关注作者', SEARCH='搜索发现', MANUAL='手动收录', DETAIL='GitHub 详情')
 
+
 def this_week(field):
     return f"substr({field},1,10) BETWEEN date('now','localtime','-6 days') AND date('now','localtime')"
+
 
 # A visit by our scanner alone is not activity by the project.
 RELEASE = this_week('latest_release_at')
 ACTIVITY = f"""({this_week('pushed_at')} OR {RELEASE} OR {this_week('wakeup_date')}
     OR EXISTS(SELECT 1 FROM daily_snapshots s WHERE s.repo_full_name=repos.full_name
         AND {this_week('s.snap_date')} AND (s.stars_1d>0 OR s.trending_rank>0)))"""
+
 
 VISIBLE = "is_blocked=0 AND lower(owner) NOT IN (SELECT owner_lower FROM blocked_owners)"
 ACTIVE = VISIBLE + " AND status NOT IN ('ignored','published')"
@@ -36,6 +39,7 @@ FIELDS = """full_name,display_name,html_url,owner,name,description,language,star
  score_total,one_liner_zh,target_audience,input_output,caveats,test_material_hint,latest_release_tag,
  pushed_at,latest_release_at,wakeup_date,manual,trending_rank,first_seen_at,last_seen_at,observed_date,status,user_note,decided_at,is_blocked,penalty_reason,
  lower(owner) IN (SELECT owner_lower FROM blocked_owners) AS owner_blocked"""
+
 
 def source_summary(c, r, history):
     if history:
@@ -62,6 +66,7 @@ def source_summary(c, r, history):
         return source + ' · 今天上榜'
     return source + (' · ' + r['observed_date'][5:10] + ' 记录' if r['observed_date'] else ' · 待补资料')
 
+
 def present(c, r, export):
     history = db.history(c, r['full_name'])
     r['tracks'] = [TRACKS[t] for t in json.loads(r.pop('tracks_json')) if t in TRACKS
@@ -78,6 +83,7 @@ def present(c, r, export):
         r['reasons'] = (reasons + [r['source_summary'], '评分依据有限，请核对仓库说明'])[:2]
     return r
 
+
 def detail(c, name):
     r = present(c, db.get(c,name), True)
     r['snapshots'] = db.rows(c,'SELECT * FROM daily_snapshots WHERE repo_full_name=? ORDER BY snap_date',
@@ -87,6 +93,7 @@ def detail(c, name):
     r['owner_blocked'] = bool(c.execute('SELECT 1 FROM blocked_owners WHERE owner_lower=lower(?)',
                                         (r['owner'],)).fetchone())
     return r
+
 
 def select(c, view='all', *, category='', deploy_tier='', q='', sort='score', limit=30, offset=0,
            track='', min_score=0, status='', since=None, export=False, newest_peer=False):
@@ -126,8 +133,10 @@ def select(c, view='all', *, category='', deploy_tier='', q='', sort='score', li
     result = db.rows(c,sql, args+[int(limit),max(0,int(offset))])
     return dict(total=count,items=[present(c,r,export) for r in result])
 
+
 def weekly(c):
     return select(c,'weekly',limit=5,export=True) | dict(logic=WEEKLY_LOGIC, date=db.day())
+
 
 def overview(c,root):
     stats = {k:c.execute('SELECT count(*) FROM repos WHERE '+expr).fetchone()[0]

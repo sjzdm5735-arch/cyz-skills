@@ -1,5 +1,7 @@
 # E-commerce Main Image Diagnosis
 
+> **开源收录归属声明**：本技能收录自开源项目 **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-main-image-diagnosis)**（原作者：**wangge-ai (旺哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`333ef96848`](https://github.com/wangge-ai/wangge-skills/commit/333ef968482a14aaaad6f422193650005a05b145)），著作权归原作者所有。
+
 一个面向中国电商主图、搜索结果卡片和商品页截图的 Agent Skill。
 
 它不只判断图片“好不好看”，而是检查目标买家能否快速看懂商品、感知利益、建立信任，并获得比相邻竞品更明确的点击理由。

@@ -1,13 +1,21 @@
-# 开源归属与第三方许可声明 (NOTICE)
+# 第三方开源项目归属与许可声明 (NOTICE)
 
-`cyz-skills` 由 **CYZ** 整理、标准化与持续维护，遵循开源社区许可证要求保留上游开源项目的版权与许可声明：
+`cyz-skills` 是开源 Agent Skills 与电商实战工具的**精选收录与同步仓库（Curated Collection）**。本仓库绝不将任何收录的第三方开源作品声明为自有原创；各收录组件的著作权严格归原权利人所有，并按原项目开源许可证分发：
 
-1. **MIT License 上游开源组件**
-   - 部分电商分析、内容采集、视觉诊断、下拉词研究与自动化 Skill 整理自 GitHub 开源社区按 **MIT License** 发布的项目（包括但不限于 `wangge-ai/wangge-skills`、`wangge-dev/github-radar`、`wangge-dev/awesome-gpt-image-2` 及 `dstmg` 发布的 MIT 许可电商 Skill 项目，含其中引用的 `Yao`、`Manho/Panelize`、`oyorf/person_dashboard` 等上游归属）。
-   - 各子目录均完整保留了对应的 `LICENSE` 版权声明文本。
+## 1. Apache License 2.0 收录项目（完整保留原项目 LICENSE 与 NOTICE）
 
-2. **Apache License 2.0 上游开源组件**
-   - `skills/data-lens` 源自 `wangge-ai/data-lens`，遵循 **Apache License 2.0**（详见 `skills/data-lens/LICENSE` 与 `skills/data-lens/NOTICE`），本仓库在整合时对安装路径说明与统一包结构进行了适配修改。
+- **[XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing)**（电商批量上架助手 / 商品运营台 · Goods Workspace，版权所有 Copyright 2026 商品运营台项目）
+  - 收录路径：`skills/ecommerce-batch-listing`
+  - 随附完整 `LICENSE`（Apache-2.0）与原项目 `NOTICE` 文件；本仓新增了 `SKILL.md` 与 `agents/openai.yaml` 智能体调用说明，并移除了大体积预编译桥接二进制文件（已在子目录 `README.md` 醒目注明变更说明，完整桌面客户端请前往原项目官方 Releases 下载）。
+- **[wangge-ai/data-lens](https://github.com/wangge-ai/data-lens)**（Data Lens 证据型深度分析 Skill，原作者 `wangge-ai` / 旺哥）
+  - 收录路径：`skills/data-lens`
+  - 随附完整 `LICENSE`（Apache-2.0）与 `NOTICE` 文件。
 
-3. **CYZ 原创与工程化工具链**
-   - 仓库级双仓分流架构、自动化收集与脱敏扫描引擎（`scripts/collect_skill.py`、`scripts/rebuild_catalog.py`）、`skills/cyz-skill-collector` 以及统一重构的目录索引与契约测试由 **CYZ** 编写并按 [MIT License](LICENSE) 授权。
+## 2. MIT License 收录项目（完整保留各子目录原作者 LICENSE）
+
+- **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills)**（原作者 `wangge-ai` / 旺哥，MIT License）：收录其 30 个电商视觉、数据分析、资料采集、研究与视频制作标准 Skill。
+- **[wangge-dev/github-radar](https://github.com/wangge-dev/github-radar)** 及 **[wangge-dev/awesome-gpt-image-2](https://github.com/wangge-dev/awesome-gpt-image-2)**（原作者 `wangge-dev` / 旺哥，MIT License）：收录 `github-radar` 与 `gpt-image-2-style-library`。
+- **[dstmg](https://github.com/dstmg) 系列开源电商 Skill 项目**（原作者 `dstmg` / 电商腿毛哥，及部分项目上游合作署名 `Yao`、`Manho/Panelize`、`oyorf/person_dashboard`，MIT License）：
+  - 包括 `taobao-search-image-guide`、`taobao-promotion-diagnosis-dashboard`、`wanxiangtai-wujie-skill`、`doudian-listing-skill`、`ecom-search-competitor-insight`、`ecom-main-image-insight`、`ecom-detail-page-brief-planner`、`ecom-voc-insight`、`customer-service-insights`、`doubao-buyer-insight`、`taobao-keyword-skill`、`douyin-keyword-skill`、`xiaohongshu-keyword-skill`、`xianyu-keyword-skill`、`local-video-distill`、`personal-ai-workbench` 中的 4 个社媒数据采集与洞察 Skill。
+
+完整机器可读上游仓库、分支与同步 Commit 清单请查阅根目录 [`UPSTREAM_SOURCES.json`](UPSTREAM_SOURCES.json)。

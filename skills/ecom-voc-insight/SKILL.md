@@ -3,7 +3,7 @@ name: ecom-voc-insight
 description: Generate ecommerce VOC insight reports from review and Q&A exports. Use when the user provides Taobao/Tmall/Pinduoduo/JD ecommerce review files, buyer-show/comment exports, negative-review tables, or 问大家/问答 exports and wants an HTML/Markdown report that turns VOC evidence into main-image actions, detail-page actions, customer-service FAQ, and product improvement priorities. Do not use for writing public WeChat articles, scraping platforms, generic sentiment summaries, or main-image generation without review/Q&A data.
 ---
 
-# CYZ · 评价与问大家洞察 Skill
+# 电商评价与问大家洞察 Skill
 
 Use this skill to turn ecommerce review and 问大家 exports into one evidence-backed operating report.
 
