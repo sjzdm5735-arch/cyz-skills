@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "curator": "CYZ",
   "github_account": "sjzdm5735-arch",
   "catalog": "cyz-skills",
@@ -424,7 +424,7 @@
       "upstream_author": "XXm222 (商品运营台项目)",
       "upstream_url": "https://github.com/XXm222/ecommerce-batch-listing",
       "upstream_subpath": ".",
-      "upstream_commit": "749ed0e012b584adb4ffe197bbd4a4d59b5646c6"
+      "upstream_commit": "b3176759a8b75264c59d8b9db26d0199e4136fd3"
     },
     {
       "name": "ecommerce-competitor-analyzer",
@@ -566,7 +566,7 @@
       "upstream_author": "wangge-dev (旺哥)",
       "upstream_url": "https://github.com/wangge-dev/github-radar",
       "upstream_subpath": ".",
-      "upstream_commit": "4f783cba043c075e3f4959ec48aa0799c1ed2444"
+      "upstream_commit": "639ff0a5a3560978524702a06acc1f804986f9cb"
     },
     {
       "name": "github-repo-dissector",

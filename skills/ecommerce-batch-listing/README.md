@@ -4,7 +4,7 @@
 > - **原项目名称**：电商批量上架助手（商品运营台 · Goods Workspace）
 > - **原作者 / 官方仓库**：[XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing)
 > - **开源协议**：[Apache-2.0](LICENSE)（随附完整原始 [NOTICE](NOTICE) 声明）
-> - **当前同步上游提交**：[`749ed0e012`](https://github.com/XXm222/ecommerce-batch-listing/commit/749ed0e012b584adb4ffe197bbd4a4d59b5646c6)
+> - **当前同步上游提交**：[`b3176759a8`](https://github.com/XXm222/ecommerce-batch-listing/commit/b3176759a8b75264c59d8b9db26d0199e4136fd3)
 
 支持**拼多多、淘宝/天猫、抖店**的多店批量草稿上架、一键防重差异化调价、原生 BYOK AI 生图工作台与 **23 个全链路本机 MCP 工具**（`127.0.0.1:19527/mcp`）。
 

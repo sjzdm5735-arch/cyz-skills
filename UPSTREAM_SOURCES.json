@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "description": "cyz-skills 第三方开源上游仓库注册表（用于原作者归属追溯与上游更新自动检测同步）",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "upstream_count": 21,
   "sources": [
     {
@@ -12,7 +12,7 @@
       "license": "MIT",
       "synced_commit": "333ef968482a14aaaad6f422193650005a05b145",
       "synced_commit_date": "2026-10-09T01:14:33Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "analysis-report-orchestrator",
@@ -174,7 +174,7 @@
       "license": "MIT",
       "synced_commit": "d3bb8bc39e3f87619d722c1993f758d852d1566d",
       "synced_commit_date": "2026-12-12T01:43:50Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "customer-chat-review",
@@ -191,7 +191,7 @@
       "license": "Apache-2.0",
       "synced_commit": "c362272a50e818ce2275fdcb5eb1a303d8d3d7f5",
       "synced_commit_date": "2026-09-05T13:37:44Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "data-lens",
@@ -208,7 +208,7 @@
       "license": "MIT",
       "synced_commit": "2fe6fc5940a060aad3ff95b6b0c847a5952cb77a",
       "synced_commit_date": "2026-12-01T11:56:08Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "doubao-buyer-insight",
@@ -225,7 +225,7 @@
       "license": "MIT",
       "synced_commit": "6f130b6f0471e2e9973bd4ba6a86796ee218dcae",
       "synced_commit_date": "2026-12-23T15:13:04Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "doudian-draft",
@@ -242,7 +242,7 @@
       "license": "MIT",
       "synced_commit": "dd949fbd3866d33b1115e1ad7cd3957a16d5af99",
       "synced_commit_date": "2026-08-29T11:24:04Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "douyin-account-data",
@@ -274,7 +274,7 @@
       "license": "MIT",
       "synced_commit": "021317d4a2abf824d184bc7133ba4561a4c7c23c",
       "synced_commit_date": "2026-10-17T02:06:59Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "douyin-keyword-skill",
@@ -291,7 +291,7 @@
       "license": "MIT",
       "synced_commit": "a3b2ffc34655db98f45a9a3499304eac2779cc9a",
       "synced_commit_date": "2026-08-02T06:13:10Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "ecom-detail-page-brief-planner",
@@ -308,7 +308,7 @@
       "license": "MIT",
       "synced_commit": "a8934a86634c63bcb7889f995042cbdce3e4888b",
       "synced_commit_date": "2026-08-01T07:04:24Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "ecom-main-image-insight",
@@ -325,7 +325,7 @@
       "license": "MIT",
       "synced_commit": "6a8d3edf0d337218f54827a5a3cb6c53a77b35a9",
       "synced_commit_date": "2026-08-02T09:44:38Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "ecom-search-competitor-insight",
@@ -342,7 +342,7 @@
       "license": "MIT",
       "synced_commit": "0fafdbcfa41baa6d43dedaa62603fc526e4e382a",
       "synced_commit_date": "2026-08-01T07:23:15Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "ecom-voc-insight",
@@ -357,9 +357,9 @@
       "author": "XXm222 (商品运营台项目)",
       "branch": "main",
       "license": "Apache-2.0",
-      "synced_commit": "749ed0e012b584adb4ffe197bbd4a4d59b5646c6",
-      "synced_commit_date": "2026-12-24T01:12:45Z",
-      "last_checked_date": "2026-12-25",
+      "synced_commit": "b3176759a8b75264c59d8b9db26d0199e4136fd3",
+      "synced_commit_date": "2026-12-26T03:37:30Z",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "ecommerce-batch-listing",
@@ -374,9 +374,9 @@
       "author": "wangge-dev (旺哥)",
       "branch": "main",
       "license": "MIT",
-      "synced_commit": "4f783cba043c075e3f4959ec48aa0799c1ed2444",
-      "synced_commit_date": "2026-12-25T07:27:43Z",
-      "last_checked_date": "2026-12-25",
+      "synced_commit": "639ff0a5a3560978524702a06acc1f804986f9cb",
+      "synced_commit_date": "2026-12-25T08:43:28Z",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "github-radar",
@@ -393,7 +393,7 @@
       "license": "MIT",
       "synced_commit": "b477278bb2a36d4c59655eb0daa4ce48e8dbc4c4",
       "synced_commit_date": "2026-09-03T03:25:53Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "gpt-image-2-style-library",
@@ -410,7 +410,7 @@
       "license": "MIT",
       "synced_commit": "adacb5b8fa531469e9c7fc9c649acc20a0e35b95",
       "synced_commit_date": "2026-10-12T06:55:48Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "local-video-distill",
@@ -427,7 +427,7 @@
       "license": "MIT",
       "synced_commit": "ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e",
       "synced_commit_date": "2026-11-22T03:06:42Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "taobao-keyword-skill",
@@ -444,7 +444,7 @@
       "license": "MIT",
       "synced_commit": "1900ef6ba688436db861525c556551b7e3cc7c9a",
       "synced_commit_date": "2026-10-26T04:20:15Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "taobao-promotion-diagnosis-dashboard",
@@ -461,7 +461,7 @@
       "license": "MIT",
       "synced_commit": "8bfb58853121f405d23c991feb1972173b80ed6f",
       "synced_commit_date": "2026-12-18T10:34:29Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "taobao-search-image-guide",
@@ -478,7 +478,7 @@
       "license": "MIT",
       "synced_commit": "2f199c4b5322ec57b64b8d0ce4edc9499a12e69a",
       "synced_commit_date": "2026-11-15T04:24:37Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "wanxiangtai-wujie",
@@ -495,7 +495,7 @@
       "license": "MIT",
       "synced_commit": "5b1fab229ea935d03765168fa2b62b13db47c044",
       "synced_commit_date": "2026-11-21T12:33:14Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "xianyu-keyword-skill",
@@ -512,7 +512,7 @@
       "license": "MIT",
       "synced_commit": "7354a54b8e70a4e3a25e42ead91f1f46c5da51d6",
       "synced_commit_date": "2026-10-17T02:02:31Z",
-      "last_checked_date": "2026-12-25",
+      "last_checked_date": "2026-12-26",
       "mappings": [
         {
           "skill_name": "xiaohongshu-keyword-skill",

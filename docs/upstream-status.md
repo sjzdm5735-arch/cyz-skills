@@ -1,6 +1,6 @@
 # 上游原作者仓库更新巡检报告
 
-- **最近巡检时间**：`2026-12-25 08:29 UTC`
+- **最近巡检时间**：`2026-12-26 06:59 UTC`
 - **追踪上游仓库总数**：**21** 个
 
 | 上游仓库 | 原作者 | 协议 | 当前同步 Commit | 上游最新 Commit | 状态 | 最新提交时间 / 说明 |
@@ -16,8 +16,8 @@
 | [dstmg/ecom-main-image-insight](https://github.com/dstmg/ecom-main-image-insight) | dstmg (电商腿毛哥) | `MIT` | `a8934a8663` | `a8934a8663` | 🟢 已是最新 | 2026-08-01 · Rename skill to ecom main image insight |
 | [dstmg/ecom-search-competitor-insight](https://github.com/dstmg/ecom-search-competitor-insight) | dstmg (电商腿毛哥) | `MIT` | `6a8d3edf0d` | `6a8d3edf0d` | 🟢 已是最新 | 2026-08-02 · Update release review after smoke test |
 | [dstmg/ecom-voc-insight](https://github.com/dstmg/ecom-voc-insight) | dstmg (电商腿毛哥) | `MIT` | `0fafdbcfa4` | `0fafdbcfa4` | 🟢 已是最新 | 2026-08-01 · Release ecom VOC insight skill v1.0.0 |
-| [XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing) | XXm222 (商品运营台项目) | `Apache-2.0` | `749ed0e012` | `749ed0e012` | 🟢 已是最新 | 2026-12-24 · chore: 发布 v0.2.2（修复旧任务继续执行停留在页面模式及新版发布页类目兼容） |
-| [wangge-dev/github-radar](https://github.com/wangge-dev/github-radar) | wangge-dev (旺哥) | `MIT` | `4f783cba04` | `4f783cba04` | 🟢 已是最新 | 2026-12-25 · fix: add automatic retry with backoff for transient GitHub network errors |
+| [XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing) | XXm222 (商品运营台项目) | `Apache-2.0` | `b3176759a8` | `b3176759a8` | ✅ 已自动同步 | 2026-12-26 · 已同步 1 个 Skill (docs(readme): 将「请作者喝杯咖啡」赞赏区移至文档底部) |
+| [wangge-dev/github-radar](https://github.com/wangge-dev/github-radar) | wangge-dev (旺哥) | `MIT` | `639ff0a5a3` | `639ff0a5a3` | ✅ 已自动同步 | 2026-12-25 · 已同步 1 个 Skill (chore: rename UI title to 开源仓库监测雷达 and refresh screenshots) |
 | [wangge-dev/awesome-gpt-image-2](https://github.com/wangge-dev/awesome-gpt-image-2) | wangge-dev (旺哥) | `MIT` | `b477278bb2` | `b477278bb2` | 🟢 已是最新 | 2026-09-03 · feat: integrate APIMart GPT-Image-2 generation |
 | [dstmg/local-video-distill](https://github.com/dstmg/local-video-distill) | dstmg (电商腿毛哥) | `MIT` | `adacb5b8fa` | `adacb5b8fa` | 🟢 已是最新 | 2026-10-12 · docs: introduce 商知 branding and ecommerce learning cover |
 | [dstmg/taobao-keyword-skill](https://github.com/dstmg/taobao-keyword-skill) | dstmg (电商腿毛哥) / Yao | `MIT` | `ee7bcf356d` | `ee7bcf356d` | 🟢 已是最新 | 2026-11-22 · feat: support explicitly scoped Taobao layers with provenance and stop states |

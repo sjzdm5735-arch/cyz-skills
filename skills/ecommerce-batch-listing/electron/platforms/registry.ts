@@ -4,7 +4,14 @@ import { DouyinAdapter } from './douyin-adapter';
 import { requireEnabledPlatform, platformMeta, type PlatformId } from '../../src/platforms';
 import type { PlatformAdapter } from '../execution';
 import type { PageFacts, PageRecovery, RecoveryResult } from '../agent-service';
-import type { DouyinBrandProbeResult, Shop, ShopLoginEvent, Task } from '../../src/types';
+import type { CategoryAttributeAgent } from '../category-attribute-agent';
+import type {
+  CategoryPropertySpec,
+  DouyinBrandProbeResult,
+  Shop,
+  ShopLoginEvent,
+  Task,
+} from '../../src/types';
 
 /** 核对成功后带回的店铺后台身份；拼多多提供编号，淘宝暂不提供。 */
 export type VerifiedIdentity = {
@@ -42,6 +49,16 @@ export type PlatformRuntime = {
   ): Promise<unknown>;
   /** 只读当前已绑定的抖店标签；不建连接、不导航、不改页面。 */
   probeVisibleBrand?(shop: Shop): Promise<DouyinBrandProbeResult>;
+  /** 只读探测目标类目的后台属性 Schema 与运费模板（不写任何店铺数据）。 */
+  probeCategorySchema?(
+    shop: Shop,
+    category: string,
+  ): Promise<{
+    categoryPath: string;
+    catId: number;
+    properties: CategoryPropertySpec[];
+    freightTemplates: string[];
+  }>;
 };
 
 export class PlatformRegistry {
@@ -50,6 +67,7 @@ export class PlatformRegistry {
   constructor(
     private readonly userDataDirectory: string,
     private readonly decrypt: (shop: Shop) => Promise<string>,
+    private readonly categoryAgent?: CategoryAttributeAgent,
   ) {
     this.runtimes = {
       pdd: this.createRuntime('pdd'),
@@ -59,7 +77,7 @@ export class PlatformRegistry {
   }
   private createRuntime(platform: PlatformId): PlatformRuntime {
     if (platform === 'taobao') {
-      const taobao = new TaobaoAdapter(this.userDataDirectory, this.decrypt);
+      const taobao = new TaobaoAdapter(this.userDataDirectory, this.decrypt, this.categoryAgent);
       return {
         id: 'taobao',
         portal: platformMeta('taobao').portal,
@@ -73,7 +91,7 @@ export class PlatformRegistry {
       };
     }
     if (platform === 'douyin') {
-      const douyin = new DouyinAdapter(this.userDataDirectory, this.decrypt);
+      const douyin = new DouyinAdapter(this.userDataDirectory, this.decrypt, this.categoryAgent);
       return {
         id: 'douyin',
         portal: platformMeta('douyin').portal,
@@ -85,9 +103,10 @@ export class PlatformRegistry {
         inspectDiagnosis: (task, shop) => douyin.inspectDiagnosis(task, shop),
         recoverPage: (task, shop, action) => douyin.recoverPage(task, shop, action),
         probeVisibleBrand: (shop) => douyin.probeVisibleBrand(shop),
+        probeCategorySchema: (shop, category) => douyin.probeCategorySchema(shop, category),
       };
     }
-    const pdd = new PddAdapter(this.userDataDirectory, this.decrypt);
+    const pdd = new PddAdapter(this.userDataDirectory, this.decrypt, this.categoryAgent);
     return {
       id: 'pdd',
       portal: platformMeta('pdd').portal,
@@ -96,6 +115,7 @@ export class PlatformRegistry {
       inspectDiagnosis: (task, shop) => pdd.inspectDiagnosis(task, shop),
       recoverPage: (task, shop, action) => pdd.recoverPage(task, shop, action),
       installTemplates: (shop, editUrls) => pdd.installTemplates(shop, editUrls),
+      probeCategorySchema: (shop, category) => pdd.probeCategorySchema(shop, category),
     };
   }
   of(platform: unknown): PlatformRuntime {
