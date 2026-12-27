@@ -1,4 +1,9 @@
 interface:
-  display_name: "抖店草稿整理与上架核对"
-  short_description: "将商品资料与本地图片整理为抖店商品草稿结构，逐款核对规格、图片与定价边界（仅整理草稿，不自动发布"
-  default_prompt: "Use $doudian-draft to execute this workflow with clear evidence boundaries."
+  display_name: "抖店自动上架 · 社区版"
+  short_description: "自选 EGO 浏览器和店铺规则，从淘宝商品与本地图片生成抖店草稿"
+  default_prompt: "请用 $doudian-draft 帮我选择 EGO 环境和上架规则，按淘宝链接和图片目录创建抖店商品草稿。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#165BDE"
+policy:
+  allow_implicit_invocation: true

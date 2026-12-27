@@ -10,6 +10,8 @@ from unicodedata import normalize
 from urllib.parse import parse_qs, urlsplit
 
 import checks
+import matching
+import pictures
 from checks import key
 import settings
 from settings import price as calculate, verify_shops
@@ -22,10 +24,15 @@ except ImportError:
 
 SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".avif", ".heic", ".jfif", ".tiff"}
 GROUPS = {"main": ("1比1主图", "主图", "商品主图", "主图1比1", "1x1主图", "首图", "main"),
-          "detail": ("详情图", "详情", "商品详情", "宝贝详情", "详情页", "详情页图", "商品详情图", "detail"),
+          "detail": ("详情图", "详情图_完整版", "详情", "商品详情", "宝贝详情", "详情页", "详情页图", "商品详情图", "detail"),
           "sku": ("SKU图", "SKU", "SKU图片", "规格图", "规格图片", "颜色分类", "颜色图", "销售属性图")}
-PREFIX = "|".join(sorted((re.escape(n) for ns in GROUPS.values() for n in ns), key=len, reverse=True))
+PREFIX = "|".join(sorted((re.escape(n) for ns in [*GROUPS.values(), ("优化版",)] for n in ns), key=len, reverse=True))
 LABEL = re.compile(r"^(?:(?:" + PREFIX + r"))?[_\-\s]*(\d+)(?:[_\-\s]+(.*))?$", re.I)
+
+# Visually verified standalone Taobao price notice. Do not infer from dimensions,
+# directory positions alone, or price keywords on an actual product photograph.
+PRICE_NOTICE = "f4723aebfea62256ba9b0dcbcf159421b97e8590df61c23f95a52694253034d7"
+
 
 def as_id(url):
     u = urlsplit(url.strip().replace(r"\&", "&").replace("&amp;", "&"))
@@ -35,11 +42,13 @@ def as_id(url):
         raise ValueError("需要淘宝单品链接。短链接先在浏览器核实最终商品页")
     return ids[0]
 
+
 def amount(value):
     text = str(value).strip()
     if not re.fullmatch(r"[0-9]{1,10}(?:\.[0-9]{1,2})?", text) or Decimal(text) <= 0:
         raise ValueError("需要明确的正数单价，不能使用空值、优惠提示或价格区间")
     return Decimal(text)
+
 
 def read_json(path):
     value = json.loads(path.read_text(encoding="utf-8-sig"), parse_float=Decimal)
@@ -47,7 +56,25 @@ def read_json(path):
         raise ValueError("输入需为 JSON 对象")
     return value
 
-def inventory(folder, issues, src=None, dirs=None):
+
+def original_set(candidates):
+    """Prefer exactly one complete original 1:1 set over derivative assets."""
+    originals, derivatives = [], []
+    for path in candidates:
+        stem = normalize("NFKC", path.stem)
+        hit = re.fullmatch(r"(?:(1比1主图|主图1比1|1x1主图|商品主图|主图)[ _-]*)?0?([1-5])", stem, re.I)
+        if hit:
+            originals.append(((hit[1] or "").lower(), int(hit[2])))
+        elif re.fullmatch(r"优化版[ _-]*0?[1-5]|白底图(?:[ _-]*\d+)?", stem):
+            derivatives.append(path.name)
+        else:
+            return []
+    if len({prefix for prefix, _ in originals}) == 1 and sorted(n for _, n in originals) == [1, 2, 3, 4, 5]:
+        return sorted(derivatives)
+    return []
+
+
+def inventory(folder, issues, src=None, dirs=None, *, skipped=None, notice=None, keep=False, variants=None):
     groups = {}
     src, dirs = src or {}, dirs or {}
     if set(dirs) - set(GROUPS):
@@ -55,6 +82,10 @@ def inventory(folder, issues, src=None, dirs=None):
     choices = [d for d in folder.iterdir() if d.is_dir() and not d.is_symlink()
                and d.resolve().parent == folder and d.resolve() == d]
     assigned = set()
+    if skipped is None:
+        skipped = []
+    if notice and not re.fullmatch(r"[a-f0-9]{64}", notice):
+        raise ValueError("请用已目视核实的末张淘宝价格说明图 SHA256")
     for kind, aliases in GROUPS.items():
         label = aliases[0]
         matches = [d for d in choices if key(d.name) in {key(a) for a in aliases}]
@@ -84,6 +115,13 @@ def inventory(folder, issues, src=None, dirs=None):
             raise ValueError("不同用途不能指定同一目录")
         assigned.add(base)
         candidates = [p for p in base.iterdir() if p.suffix.lower() in SUFFIXES and p.is_file()]
+        if kind == "main" and not order:
+            excluded = original_set(candidates)
+            optimized = [p for p in candidates if normalize("NFKC", p.stem).startswith("优化版")]
+            if not excluded and 0 < len(optimized) < len(candidates):
+                issues.append("原主图与优化版混放，未找到唯一完整原图，请确认采用哪一组")
+            if variants is not None:
+                variants.extend(excluded)
         if order and set(order + excluded) != {p.name for p in candidates}:
             raise ValueError(label + " 手工排序未覆盖全部本地素材或含不存在文件")
         for p in candidates:
@@ -120,6 +158,18 @@ def inventory(folder, issues, src=None, dirs=None):
             issues.append(label + " 存在重复编号")
         if numbers and numbers != list(range(1, len(numbers) + 1)):
             issues.append(label + " 序号不连续，请确认是否缺图")
+        if kind == "detail" and not keep:
+            # Decide once on the original last image, before checking the count.
+            ordered = (rows and not excluded and len(rows) == len(candidates)
+                       and numbers == list(range(1, len(rows) + 1)))
+            if notice and (not ordered or rows[-1]["sha256"] != notice):
+                raise ValueError("目视确认的价格说明与实际详情末图不符或排序不明，已停止排除")
+            if ordered and rows[-1]["sha256"] == (notice or PRICE_NOTICE):
+                tail = rows.pop()
+                skipped.append(dict(group="detail", n=tail["n"], name=Path(tail["file"]).name,
+                                    sha256=tail["sha256"], reason="末张独立淘宝价格说明"))
+                if not rows:
+                    issues.append("去掉淘宝价格说明后没有商品详情图，请补充详情素材")
         if not rows and not optional:
             issues.append(label + " 未找到图片")
         if kind in ("main", "detail"):
@@ -129,7 +179,10 @@ def inventory(folder, issues, src=None, dirs=None):
                 raise ValueError("请核对页面图片限制")
             if not minimum <= len(rows) <= maximum:
                 issues.append(f"{label} 共{len(rows)}张，请核实页面要求 {minimum}~{maximum} 张，未截取")
+    if notice and not skipped:
+        raise ValueError("没有找到对应的末张淘宝价格说明")
     return groups
+
 
 def make_rows(src, item_id, files, config, stocks=None):
     if str(src.get("item_id")) != item_id:
@@ -176,7 +229,23 @@ def make_rows(src, item_id, files, config, stocks=None):
             used.add(photo)
         planned.append(dict(name=name, basis=entry["basis"], source_price=str(base),
                             price=str(final), stock=stock, merchant_code=code, image=photo))
+        parts = checks.layout(entry, src)
+        if parts:
+            planned[-1]["parts"] = parts
+        else:
+            display = checks.structured_name(entry, src)
+            if display:
+                planned[-1]["structured_name"] = display
+    if len({len(r.get("parts", [r["name"]])) for r in planned}) != 1:
+        raise ValueError("各行的规格列数不一致")
+    groups = {}
+    for row in planned:
+        if "parts" in row and row["image"]:
+            primary = checks.sku_text(row["parts"][0])
+            if groups.setdefault(primary, row["image"]) != row["image"]:
+                raise ValueError("同一主规格绑定多张规格图，请核实图片维度")
     return planned
+
 
 def compare(plan, actual, src, config):
     problems = []
@@ -196,17 +265,16 @@ def compare(plan, actual, src, config):
         else:
             check(actual.get(field) == expected, "未核实或不符 " + expected)
     for tag in ("main", "detail"):
-        check(actual.get(tag) == [f["n"] for f in plan["files"][tag]], tag + " 图数量或顺序不符")
+        check(pictures.in_order(actual.get(tag), [f["n"] for f in plan["files"][tag]]),
+              tag + " 图数量或顺序不符")
     rows = actual.get("rows")
     if not isinstance(rows, list):
         raise ValueError("缺少抖店表格实读值 rows")
     check(len(rows) == len(plan["rows"]), "在售组合数不符")
     for idx, (want, seen) in enumerate(zip(plan["rows"], rows), 1):
         prefix = f"第{idx}行 "
-        display = seen.get("name", "")
-        exact = isinstance(display, str) and normalize("NFKC", display) == normalize("NFKC", want["name"])
-        if not exact and seen.get("structured") is True and isinstance(display, str):
-            exact = checks.structured_ok(display, src["rows"][idx - 1], src)
+        matched = [i for i, row in enumerate(src["rows"], 1) if checks.row_matches(seen, row, src)]
+        exact = matched == [idx]
         check(exact, prefix + "规格名称、件数、单位或顺序不符")
         check(seen.get("enabled") is True or seen.get("enabled") == "无开关", prefix + "组合未启用或未核实")
         try:
@@ -216,7 +284,8 @@ def compare(plan, actual, src, config):
         check(str(seen.get("stock")) == str(want["stock"]), prefix + f"库存不符，计划 {want['stock']}，实读 {seen.get('stock')}")
         check(seen.get("merchant_code") == want["merchant_code"], prefix + "商家编码不符")
         check("image" in seen and seen["image"] == want["image"], prefix + "预览图不符")
-    return problems
+    return problems, pending
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -226,6 +295,12 @@ def main():
     parser.add_argument("--observed", type=Path, help="抖店表单逐项实读 JSON")
     parser.add_argument("--out", type=Path, help="可选，写入新的本地 JSON 文件，禁止覆盖")
     parser.add_argument("--preset", help="本次选用的具名经营规则")
+    tail = parser.add_mutually_exclusive_group()
+    tail.add_argument("--taobao-price-tail", type=str.lower, metavar="SHA256",
+                      help="人工核实新版淘宝价格说明专页后绑定末图摘要")
+    tail.add_argument("--keep-price-tail", action="store_true", help="用户本次明确要保留淘宝价格说明")
+    parser.add_argument("--preview", type=Path, help="只在本地生成编号预览，指定新 JPG 路径")
+    parser.add_argument("--cards", type=Path, help="当前新建页各分区实读的图片编号或文件名")
     for name in ("override", "dirs", "baseline"):
         parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
@@ -239,15 +314,47 @@ def main():
     issues = []
     units = sum(1 if ord(c) < 128 else 2 for c in folder.name)
     src = read_json(args.source) if args.source else None
-    files = inventory(folder, issues, src, read_json(args.dirs) if args.dirs else None)
+    initial = read_json(args.baseline) if args.baseline else None
+    notice, keep = args.taobao_price_tail, args.keep_price_tail
+    if notice == "":
+        raise ValueError("末图摘要不可为空")
+    if initial is not None:
+        if notice or keep:
+            raise ValueError("已使用基线，不能中途改变尾图决定。请先复核初次清单")
+        # Existing tasks keep their original policy, including pre-1.2 drafts.
+        prior = initial.get("skipped", [])
+        notice = prior[0]["sha256"] if prior else None
+        keep = not prior
+    skipped = []
+    variants = []
+    dirs = read_json(args.dirs) if args.dirs else {}
+    files = inventory(folder, issues, src, dirs,
+                      skipped=skipped, notice=notice, keep=keep, variants=variants)
     plan = {"item_id": as_id(args.url), "title": folder.name, "estimated_units": units,
             "counts": {k: len(v) for k, v in files.items()}, "files": files, "review": issues}
-    plan["material_key"] = digest(files)
+    plan["skipped"] = skipped
+    plan["alternate_main"] = variants
+    plan["material_key"] = digest([files, skipped, variants] if variants else
+                                  [files, skipped] if skipped else files)
+    manual_detail = dirs.get("detail")
+    exclusions = isinstance(manual_detail, dict) and manual_detail.get("confirmed_exclusions")
+    if initial is None and not skipped and not keep and files["detail"] and not exclusions:
+        plan["inspect_tail"] = {k: files["detail"][-1][k] for k in ("file", "n", "sha256")}
     plan["orders"] = {tag: [f["n"] for f in files[tag]] for tag in ("main", "detail")}
-    if args.baseline:
-        initial = read_json(args.baseline)
-        if initial.get("item_id") != plan["item_id"] or initial.get("files") != files:
+    if initial is not None:
+        if (initial.get("item_id") != plan["item_id"] or initial.get("files") != files
+                or initial.get("alternate_main", []) != variants
+                or initial.get("skipped", []) != skipped or initial.get("material_key") != plan["material_key"]):
             raise ValueError("素材或商品已变动，与初次盘点不一致，请重新核实")
+    if args.preview:
+        plan["preview"] = pictures.overview(files, folder, args.preview)
+    if args.cards:
+        if not initial or args.observed:
+            raise ValueError("分区核图需指定 --baseline，不能替代表单实读")
+        plan["reconcile"] = pictures.reconcile(files, read_json(args.cards))
+        for group, state in plan["reconcile"].items():
+            if not state["ready"]:
+                issues.append(group + " 尚有缺图或错序，按 reconcile 处理后重新读取")
     if args.source:
         original, version = settings.snapshot(settings.DEFAULT_FILE, observed=src)
         config, stocks = settings.resolve_rules(original, args.preset,
@@ -264,6 +371,9 @@ def main():
         if plan["estimated_units"] > 60:
             issues.append("所选标题估算超长，需确认缩短方式")
         plan["rows"] = make_rows(src, plan["item_id"], files["sku"], config, stocks)
+        brand_id = matching.choose_brand(src)
+        if brand_id:
+            plan["brand_id"] = brand_id
         plan["revision"] = version
         plan["preset"] = args.preset or "默认"
         plan["binding"] = {k: config[k] for k in settings.BINDING}
@@ -280,7 +390,8 @@ def main():
                 issues.append("比对未匹配的素材，不能由图片增售 " + Path(pic["file"]).name)
     if args.observed:
         actual = read_json(args.observed)
-        plan["differences"] = compare(plan, actual, src, config)
+        plan["differences"], plan["pending"] = compare(plan, actual, src, config)
+        plan["corrections"] = matching.changes(src, actual)
         plan["observed"] = {"short_title": actual.get("short_title"), "form_count": len(actual["rows"]),
                             "main": actual.get("main"), "detail": actual.get("detail"),
                             "checked_images": sum(bool(r.get("image")) for r in actual["rows"]),
@@ -299,10 +410,11 @@ def main():
         if args.out.suffix.lower() != ".json" or args.out.resolve().is_relative_to(folder):
             raise ValueError("请在商品目录外另存为新 JSON")
         with args.out.open("x", encoding="utf-8") as stream:
-            json.dump(plan, stream, ensure_ascii=False, indent=2)
+            json.dump(plan, stream, ensure_ascii=False, indent=2, default=str)
         plan = {k: v for k, v in plan.items() if k != "files"}
-    print(json.dumps(plan, ensure_ascii=False, indent=2))
+    print(json.dumps(plan, ensure_ascii=False, indent=2, default=str))
     return code
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

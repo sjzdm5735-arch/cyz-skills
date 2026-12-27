@@ -10,15 +10,18 @@ from edition import APP
 
 HOME = Path.home() / ".config" / APP
 
+
 def digest(data):
     return sha256(json.dumps(data, sort_keys=True, ensure_ascii=False,
                              separators=(",", ":"), default=str).encode()).hexdigest()
+
 
 def read_version(file):
     if not file.exists():
         return None, "new"
     raw = file.read_bytes()
     return raw.decode("utf-8-sig"), sha256(raw).hexdigest()
+
 
 @contextmanager
 def lock(file):
@@ -37,6 +40,7 @@ def lock(file):
         except OSError as exc:
             raise ValueError("另一窗口正在更新，请重新读取") from exc
         yield  # closing releases the OS lock even on interruption
+
 
 def commit(file, data, expected):
     payload = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()

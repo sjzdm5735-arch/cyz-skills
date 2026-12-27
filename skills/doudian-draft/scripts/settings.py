@@ -31,6 +31,7 @@ SUGGESTIONS = dict(basis="店铺优惠后", multiplier="1.00", adjustment="0",
                    dispatch="待选择", freight="待选择", after_sale="沿用页面",
                    merchant_code="留空", title_source="文件夹名", weight_first=True)
 
+
 def read_json(filename):
     raw = sys.stdin.read() if str(filename) == "-" else Path(filename).read_text(encoding="utf-8-sig")
     obj = json.loads(raw)
@@ -38,12 +39,14 @@ def read_json(filename):
         raise ValueError("需要一个 JSON 对象")
     return obj
 
+
 def text(value, label):
     if not isinstance(value, str) or not value.strip() or len(value) > 180 or any(
         ord(c) < 32 for c in value
     ):
         raise ValueError(f"{label} 需要有效的单行文本")
     return value
+
 
 def profiles():
     exe = shutil.which("ego-browser")
@@ -62,10 +65,12 @@ def profiles():
         raise ValueError("环境 ID 重复，请重新检查所连接的 EGO 实例。")
     return result
 
+
 def verify_profile(config, available):
     if not any(p["id"] == config["profile_id"] and p["name"] == config["profile_name"]
                for p in available):
         raise ValueError("已选环境不存在、已改名或 ID 已变，重新让用户选择。不能改用默认环境。")
+
 
 def verify_shops(config, observed):
     if not isinstance(observed, dict):
@@ -74,6 +79,7 @@ def verify_shops(config, observed):
     if bad:
         raise ValueError("以下信息未核实或不一致，暂停写入：" + "、".join(bad))
 
+
 def price(value, config):
     adjusted = Decimal(str(value)) * Decimal(config["multiplier"]) + Decimal(config["adjustment"])
     unit, rounding = ROUNDING[config["rounding"]]
@@ -81,6 +87,7 @@ def price(value, config):
     if total <= 0:
         raise ValueError("规则计算得到非正售价，请核实取价和规则")
     return total
+
 
 def validate_base(c):
     if set(c) != set(BINDING + RULES + ("schema",)) or type(c.get("schema")) is not int or c["schema"] != SCHEMA:
@@ -105,6 +112,7 @@ def validate_base(c):
             raise ValueError(f"{name} 可选 " + "、".join(options))
     return dict(c, multiplier=str(c["multiplier"]), adjustment=str(c["adjustment"]))
 
+
 def validate(c):
     if not isinstance(c, dict):
         raise ValueError("配置需要 JSON 对象")
@@ -125,6 +133,7 @@ def validate(c):
         raise ValueError("个人版配置不得切换环境和店铺")
     return root
 
+
 def resolve_rules(config, preset=None, overrides=None):
     rules = dict(config)
     presets = rules.pop("presets", {})
@@ -139,6 +148,7 @@ def resolve_rules(config, preset=None, overrides=None):
     if set(changes) - set(RULES):
         raise ValueError("临时设置只允许经营规则与 sku_stock")
     return validate_base({**rules, **changes}), stocks
+
 
 def snapshot(file, *, live=None, observed=None):
     raw, revision = read_version(file)
@@ -162,8 +172,10 @@ def snapshot(file, *, live=None, observed=None):
         verify_profile(current, live)
     return current, revision
 
+
 def load_config(file=DEFAULT_FILE):
     return snapshot(file)[0]
+
 
 def save_config(config, file, *, replace=False, revision=None):
     config = validate(config)
@@ -172,6 +184,7 @@ def save_config(config, file, *, replace=False, revision=None):
     if not replace and revision not in (None, "new"):
         raise ValueError("已有设置请确认后使用 --replace")
     return commit(file, config, revision if replace else "new")
+
 
 def run(args):
     file = DEFAULT_FILE
@@ -206,6 +219,7 @@ def run(args):
     version = save_config(config, file, replace=args.replace, revision=rev)
     return {"saved": True, "revision": version, "file": str(file), "scope": "draft"}
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="command", required=True)
@@ -223,6 +237,7 @@ def main():
     except (ValueError, OSError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False))
         return 2
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

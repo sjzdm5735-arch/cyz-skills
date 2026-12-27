@@ -3,6 +3,8 @@ from decimal import Decimal
 import re
 from unicodedata import normalize
 
+import matching
+
 WEIGHT = re.compile(r"(?<![0-9.])([0-9]+(?:\.[0-9]+)?|半|一|两|二|三|四|五|六|七|八|九|十)(千克|公斤|克|kg|g|毫升|ml|升|l|斤)(?![a-wyz])")
 UNITS = "袋包盒瓶罐个件只套支张条双片台把本卷箱桶杯组枚块份板提对"
 PACK = re.compile(r"(?<![0-9.])([0-9]+|单|一|两|二|三|四|五|六|七|八|九|十)([" + UNITS + r"])")
@@ -11,12 +13,17 @@ NUM = dict(zip("单一两二三四五六七八九十", [1,1,2,2,3,4,5,6,7,8,9,10
 SC = re.compile(r"SC\d{14}", re.ASCII)
 STANDARD = re.compile(r"(?:GB(?:/T)?|SB/T|DB\d*|Q/|NY/T|T/|LS/T|QB/T|GH/T|HG/T|SN/T|BB/T|GB/Z).*\d.*")
 
+
 def key(value):
     return re.sub(r"\s+", "", normalize("NFKC", value).casefold())
 
+
 def weights(text):
     result = set()
-    for n, unit in WEIGHT.findall(key(text)):
+    # Keep the space between a model number and an amount (e.g. T45 25kg).
+    text = normalize("NFKC", text).casefold()
+    text = re.sub(r"(?<=\d)\s+(?=千克|公斤|克|kg|g|毫升|ml|升|l|斤)", "", text)
+    for n, unit in WEIGHT.findall(text):
         amount = Decimal("0.5" if n == "半" else NUM.get(n, n))
         if unit in ("千克", "公斤", "kg"):
             result.add((amount * 1000, "g"))
@@ -26,8 +33,10 @@ def weights(text):
             result.add((amount, {"克":"g", "毫升":"ml"}.get(unit, unit)))
     return result
 
+
 def packs(text):
     return {(int(n) if n.isdigit() else NUM[n], u) for n, u in PACK.findall(key(text))}
+
 
 def package(entry, source):
     name = entry["name"]
@@ -47,6 +56,7 @@ def package(entry, source):
     if len(units) > 1 or len(counts) > 1:
         raise ValueError(name + " 多重包装或件数冲突，核实销售单位与内外包装")
     return (next(iter(counts), None), next(iter(units), None))
+
 
 def check_source(src):
     data = src.get("rows")
@@ -73,6 +83,7 @@ def check_source(src):
             raise ValueError(entry["name"] + " 需排除个人或多件优惠")
     return data
 
+
 def price_warnings(data, values):
     # A large spread can be legitimate. Ask for a second read, never change the price.
     low, high = min(values), max(values)
@@ -83,6 +94,7 @@ def price_warnings(data, values):
             if (high >= value * 4 or value >= low * 4)
             and str(r.get("price_recheck", "")).strip() != str(r["price"]).strip()]
 
+
 def item_weights(entry):
     stated = weights(entry["name"])
     if entry.get("weight"):
@@ -91,6 +103,7 @@ def item_weights(entry):
             raise ValueError(entry["name"] + " 单件净含量与规格不一致")
         return explicit
     return stated
+
 
 def common_weight(src):
     values = [item_weights(r) for r in src["rows"]]
@@ -102,6 +115,7 @@ def common_weight(src):
     if all(v == values[0] for v in values) and len(values[0]) == 1:
         return values[0]
     return set()
+
 
 def title_issues(short, src, weight_first):
     if not isinstance(short, str) or not short.strip() or sum(1 if ord(c) < 128 else 2 for c in short) > 24:
@@ -121,13 +135,81 @@ def title_issues(short, src, weight_first):
             problems.append("导购短标题出现未核实的倍数或件数")
     return problems
 
-def structured_ok(display, entry, source):
-    name = normalize("NFKC", entry["name"])
-    shown = normalize("NFKC", display)
-    if packs(name) or MULT.search(key(name)):
-        return False
+
+def sku_text(value):
+    """Normalize the syntax of an amount, never its magnitude, count, or packaging."""
+    text = normalize("NFKC", value).strip()
+    units = {"千克": "kg", "公斤": "kg", "克": "g", "毫升": "ml", "升": "l"}
+    text = re.sub(r"(\d)\s*(千克|公斤|克|kg|g|毫升|ml|升|l)(?![a-wyz])",
+                  lambda m: m[1] + units.get(m[2], m[2].lower()), text, flags=re.I)
+    return re.sub(r"\s*[*×xX]\s*(\d+)\s*([" + UNITS + r"])$", r"*\1\2", text)
+
+
+def structured_name(entry, source):
+    """Build a one-piece display only from verified units and the complete item name."""
+    name = entry["name"]
     count, unit = package(entry, source)
-    return bool(count == 1 and unit and shown in {name + x + "1" + unit for x in ("*", "×", "x")})
+    if count != 1 or not unit or packs(name) or MULT.search(key(name)):
+        return None
+    if not weights(name) and entry.get("weight"):
+        weight = normalize("NFKC", entry["weight"]).strip()
+        if not re.fullmatch(r"(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s*(?:千克|公斤|克|kg|g|毫升|ml|升|l)", weight, re.I):
+            raise ValueError("请给出明确的单件净含量和单位 " + name)
+        if name[-1].isdigit():
+            name += " "
+        name += weight
+    return name + "*1" + unit
+
+
+def structured_ok(display, entry, source):
+    target = structured_name(entry, source)
+    return bool(target and sku_text(display) == sku_text(target))
+
+
+def layout(entry, src):
+    """Only split columns supplied by the operator. Never invent a combination."""
+    if "parts" in entry:
+        parts = entry["parts"]
+        if ("flavour" in entry or not isinstance(parts, list) or len(parts) not in (2, 3)
+                or any(not isinstance(p, str) or not p.strip() or p != p.strip() for p in parts)
+                or "".join(parts) != entry["name"]):
+            raise ValueError("分列需逐项核实，按顺序拼成淘宝原名，不得混用 flavour")
+        return parts
+    if "flavour" not in entry:
+        return None
+    name, flavour = entry["name"], entry["flavour"]
+    count, unit = package(entry, src)
+    if (len(src["rows"]) != 1 or not isinstance(flavour, str)
+            or not re.fullmatch(r"[\u4e00-\u9fffA-Za-z]{1,12}", flavour)
+            or not name.startswith(flavour) or count != 1 or not unit):
+        raise ValueError("只可拆分已核实单件原名的口味前缀")
+    primary = (structured_name(entry, src) or name)[len(flavour):]
+    match = re.fullmatch(r"(.+?)(\d+(?:\.\d+)?(?:kg|g|ml|l))\*1" + unit, sku_text(primary))
+    if (not match or not match[1].strip() or flavour in match[1] or weights(match[1])
+            or packs(match[1]) or MULT.search(key(match[1])) or weights(match[2]) != item_weights(entry)):
+        raise ValueError("拆分后应完整保留品名、净含量和单件包装")
+    return [primary, flavour]
+
+
+def row_matches(seen, entry, src):
+    display = seen.get("name")
+    if not isinstance(display, str):
+        return False
+    columns = layout(entry, src)
+    parts = seen.get("parts")
+    if columns is not None:
+        if (not isinstance(parts, list) or len(columns) != len(parts)
+                or any(not isinstance(p, str) or not p.strip() for p in parts)
+                or "".join(parts) != display):
+            return False
+        if "flavour" in entry:
+            return parts[1] == columns[1] and sku_text(parts[0]) == sku_text(columns[0])
+        return all(sku_text(p) == sku_text(w) for p, w in zip(parts, columns))
+    if parts is not None or seen.get("split"):
+        return False
+    return (sku_text(display) == sku_text(entry["name"])
+            or (seen.get("structured") is True and structured_ok(display, entry, src)))
+
 
 def photo_check(entry, picture, source, labels):
     name = entry["name"]
@@ -149,6 +231,7 @@ def photo_check(entry, picture, source, labels):
         if key(fragment) != key(name) and any(key(fragment) == key(n) for n in source["available_skus"]):
             raise ValueError(name + " 图片明确对应其他在售规格")
 
+
 def attributes(src, form=None):
     """Check only fields shown for this category. Missing evidence stays pending."""
     expected = src.get("attributes", {})
@@ -162,19 +245,42 @@ def attributes(src, form=None):
     if not isinstance(seen, dict):
         raise ValueError("请读取表单属性")
     wanted = set(required)
+    chosen = matching.choose_brand(src)
+    if form is not None:
+        if chosen and form.get("brand_id") != chosen:
+            errors.append("品牌编号未实读或与已核准选项不符")
+        new = form.get("required_attributes", [])
+        if not isinstance(new, list) or any(not isinstance(k, str) or not k.strip() for k in new):
+            raise ValueError("请重新读取本次必填项")
+        for field in sorted(set(new) - wanted - set(expected)):
+            errors.append("联动后新增必填项，请核实 " + field)
+        wanted.update(new)
+        if src.get("category_path") and src["category_path"] != form.get("category_path"):
+            errors.append("类目已变化或未读回，须重新核对属性和规格")
     if src["category_kind"] == "食品":
-        origin = expected.get("产地类型")
+        origin = matching.origin_type(expected.get("产地类型"))
+        for item in (expected, seen):
+            kind = matching.origin_type(item.get("产地与包装"))
+            if kind and origin and kind != origin:
+                errors.append("产地与包装和产地类型矛盾，请按标签核实")
         wanted.add("产地类型")
         if origin == "国产":
             wanted.update(("产品标准代号", "生产许可证编号"))
         elif origin != "进口":
             pending.append("食品产地类型需按包装确认国产、进口或分装情况")
+        if "多口味共用" in expected and type(expected["多口味共用"]) is not bool:
+            errors.append("请核对多口味共用勾选状态")
+        if expected.get("多口味共用") is False and expected.get("对应规格"):
+            errors.append("未共用标签时不能保留对应规格")
         if expected.get("多口味共用") is True:
             if expected.get("对应规格") not in src["available_skus"]:
                 pending.append("多口味食品资料需注明对应在售规格")
         for record in ([expected, seen] if form is not None else [expected]):
             standard = key(str(record.get("产品标准代号") or "")).upper()
             license_no = key(str(record.get("生产许可证编号") or "")).upper()
+            if standard.startswith("GB") and not re.fullmatch(
+                    r"GB(?:/T|/Z)?[1-9]\d*(?:\.\d+)*(?:[-—–]\d{4})?", standard):
+                errors.append("请核实完整产品标准代号，不能填写占位值")
             if standard.startswith("SC") or (license_no and not SC.fullmatch(license_no)):
                 errors.append("产品标准代号与生产许可证编号混填或 SC 编号格式有误")
             if standard and not standard.startswith("SC") and not STANDARD.fullmatch(standard):
@@ -187,7 +293,7 @@ def attributes(src, form=None):
                 pending.append(field + " 缺少商品依据")
             if form is not None and seen.get(field) not in (None, ""):
                 errors.append(field + " 没有来源依据，核对自动识别值")
-        elif form is not None and (type(seen.get(field)) != type(value) or seen.get(field) != value):
+        elif form is not None and not matching.equivalent(field, value, seen.get(field)):
             errors.append(field + " 与同款来源不符")
     if form is not None:
         extra = [k for k, v in seen.items() if k not in expected and v not in (None, "")]

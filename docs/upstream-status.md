@@ -1,6 +1,6 @@
 # 上游原作者仓库更新巡检报告
 
-- **最近巡检时间**：`2026-12-26 06:59 UTC`
+- **最近巡检时间**：`2026-12-27 06:51 UTC`
 - **追踪上游仓库总数**：**21** 个
 
 | 上游仓库 | 原作者 | 协议 | 当前同步 Commit | 上游最新 Commit | 状态 | 最新提交时间 / 说明 |
@@ -9,15 +9,15 @@
 | [dstmg/customer-service-insights](https://github.com/dstmg/customer-service-insights) | dstmg (电商腿毛哥) | `MIT` | `d3bb8bc39e` | `d3bb8bc39e` | 🟢 已是最新 | 2026-12-12 · Add branded README cover for 客服洞察 |
 | [wangge-ai/data-lens](https://github.com/wangge-ai/data-lens) | wangge-ai (旺哥) | `Apache-2.0` | `c362272a50` | `c362272a50` | 🟢 已是最新 | 2026-09-05 · docs: refresh README with generated visual storytelling |
 | [dstmg/doubao-buyer-insight](https://github.com/dstmg/doubao-buyer-insight) | dstmg (电商腿毛哥) | `MIT` | `2fe6fc5940` | `2fe6fc5940` | 🟢 已是最新 | 2026-12-01 · Release complete Doubao Wenxu skill, real data, examples and safety tests |
-| [dstmg/doudian-listing-skill](https://github.com/dstmg/doudian-listing-skill) | dstmg (电商腿毛哥) | `MIT` | `6f130b6f04` | `6f130b6f04` | 🟢 已是最新 | 2026-12-23 · 发布抖店自动上架 Skill 社区版 v1.1.0 |
+| [dstmg/doudian-listing-skill](https://github.com/dstmg/doudian-listing-skill) | dstmg (电商腿毛哥) | `MIT` | `4bb1de4895` | `4bb1de4895` | ✅ 已自动同步 | 2026-12-26 · 已同步 1 个 Skill (发布抖店自动上架 Skill 社区版 v1.2.0，改进核图、规格分列和属性检查) |
 | [dstmg/personal-ai-workbench](https://github.com/dstmg/personal-ai-workbench) | dstmg (电商腿毛哥) | `MIT` | `dd949fbd38` | `dd949fbd38` | 🟢 已是最新 | 2026-08-29 · feat: publish extended personal AI workbench with bundled skills |
 | [dstmg/douyin-keyword-skill](https://github.com/dstmg/douyin-keyword-skill) | dstmg (电商腿毛哥) / Yao | `MIT` | `021317d4a2` | `021317d4a2` | 🟢 已是最新 | 2026-10-17 · Publish Douyin autocomplete research skill with evidence-linked analysis |
 | [dstmg/ecom-detail-page-brief-planner](https://github.com/dstmg/ecom-detail-page-brief-planner) | dstmg (电商腿毛哥) | `MIT` | `a3b2ffc346` | `a3b2ffc346` | 🟢 已是最新 | 2026-08-02 · Release detail page brief planner v1.0.0 |
 | [dstmg/ecom-main-image-insight](https://github.com/dstmg/ecom-main-image-insight) | dstmg (电商腿毛哥) | `MIT` | `a8934a8663` | `a8934a8663` | 🟢 已是最新 | 2026-08-01 · Rename skill to ecom main image insight |
 | [dstmg/ecom-search-competitor-insight](https://github.com/dstmg/ecom-search-competitor-insight) | dstmg (电商腿毛哥) | `MIT` | `6a8d3edf0d` | `6a8d3edf0d` | 🟢 已是最新 | 2026-08-02 · Update release review after smoke test |
 | [dstmg/ecom-voc-insight](https://github.com/dstmg/ecom-voc-insight) | dstmg (电商腿毛哥) | `MIT` | `0fafdbcfa4` | `0fafdbcfa4` | 🟢 已是最新 | 2026-08-01 · Release ecom VOC insight skill v1.0.0 |
-| [XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing) | XXm222 (商品运营台项目) | `Apache-2.0` | `b3176759a8` | `b3176759a8` | ✅ 已自动同步 | 2026-12-26 · 已同步 1 个 Skill (docs(readme): 将「请作者喝杯咖啡」赞赏区移至文档底部) |
-| [wangge-dev/github-radar](https://github.com/wangge-dev/github-radar) | wangge-dev (旺哥) | `MIT` | `639ff0a5a3` | `639ff0a5a3` | ✅ 已自动同步 | 2026-12-25 · 已同步 1 个 Skill (chore: rename UI title to 开源仓库监测雷达 and refresh screenshots) |
+| [XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing) | XXm222 (商品运营台项目) | `Apache-2.0` | `b3176759a8` | `b3176759a8` | 🟢 已是最新 | 2026-12-26 · docs(readme): 将「请作者喝杯咖啡」赞赏区移至文档底部 |
+| [wangge-dev/github-radar](https://github.com/wangge-dev/github-radar) | wangge-dev (旺哥) | `MIT` | `639ff0a5a3` | `639ff0a5a3` | 🟢 已是最新 | 2026-12-25 · chore: rename UI title to 开源仓库监测雷达 and refresh screenshots |
 | [wangge-dev/awesome-gpt-image-2](https://github.com/wangge-dev/awesome-gpt-image-2) | wangge-dev (旺哥) | `MIT` | `b477278bb2` | `b477278bb2` | 🟢 已是最新 | 2026-09-03 · feat: integrate APIMart GPT-Image-2 generation |
 | [dstmg/local-video-distill](https://github.com/dstmg/local-video-distill) | dstmg (电商腿毛哥) | `MIT` | `adacb5b8fa` | `adacb5b8fa` | 🟢 已是最新 | 2026-10-12 · docs: introduce 商知 branding and ecommerce learning cover |
 | [dstmg/taobao-keyword-skill](https://github.com/dstmg/taobao-keyword-skill) | dstmg (电商腿毛哥) / Yao | `MIT` | `ee7bcf356d` | `ee7bcf356d` | 🟢 已是最新 | 2026-11-22 · feat: support explicitly scoped Taobao layers with provenance and stop states |

@@ -7,12 +7,15 @@ import sys
 from uuid import uuid4
 
 from plan import as_id, read_json
+from pictures import in_order
 import settings
 from state import HOME, commit, digest, read_version
+
 
 def require(ok, msg):
     if not ok:
         raise ValueError(msg)
+
 
 def check_plan(plan, identity, item, version, record=None):
     require(plan.get("item_id") == item and plan.get("revision") == version, "商品或设置版本已改变")
@@ -20,6 +23,7 @@ def check_plan(plan, identity, item, version, record=None):
     require(plan.get("fingerprint") and plan.get("rows"), "需使用本次完整计划文件")
     if record:
         require(record["fingerprint"] == plan["fingerprint"], "来源、图片或规则变动，先比对本次原计划")
+
 
 def report(data):
     saved = data["summary"]
@@ -31,6 +35,10 @@ def report(data):
         order = actual.get(field)
         count = len(order) if isinstance(order, list) else ("未读到" if checked else order)
         parts.append(f"{title} {count}/{len(data['orders'][field])} 张")
+    for name in data.get("alternate_main", []):
+        parts.append("备选主图未上传 " + name)
+    for skip in data.get("skipped", []):
+        parts.append("已跳过 " + skip["name"] + "（" + skip["reason"] + "，原文件保留）")
     total = actual.get("form_count", saved["sku"])
     images = actual.get("checked_images", saved["images"])
     parts += [f"淘宝在售 {data['source_count']} 款，抖店 {total} 款，绑定规格图 {images} 款",
@@ -41,6 +49,7 @@ def report(data):
     parts.extend("待补 " + problem for problem in data.get("pending", []))
     parts.extend("差异 " + problem for problem in data.get("differences", []))
     return "\n".join(parts)
+
 
 def receipt(record):
     if not record:
@@ -54,6 +63,7 @@ def receipt(record):
     if data["state"] == "saving":
         data["result"] = "保存结果未知，先检查草稿箱，不要再点保存"
     return data
+
 
 def run(a):
     item = as_id(a.url)
@@ -76,12 +86,15 @@ def run(a):
         require(plan is not None, "该步骤需提供 --plan")
         check_plan(plan, config, item, version, None if a.action == "prepared" else old)
     if a.action == "start":
+        require(state not in ("saving", "saved", "reopened", "discrepancy"),
+                "已有保存尝试或已存稿，核实原草稿，不可再次创建")
         require(a.empty_confirmed, "请先查商品管理与草稿箱，确认无同款")
         require(not old or a.restart_confirmed, "请恢复已有任务。仅在原窗口关闭且核实无同款后确认重开")
         require(plan and plan["item_id"] == item and plan.get("material_key")
                 and not plan["review"] and "differences" not in plan, "请使用本款核对完成的图片盘点文件")
         data = dict(run=uuid4().hex, item_id=item, shop=config["doudian_shop"], state="started",
-                    scope="draft", material_key=plan["material_key"], orders=plan["orders"], revision=version)
+                    scope="draft", material_key=plan["material_key"], orders=plan["orders"], revision=version,
+                    skipped=plan.get("skipped", []), alternate_main=plan.get("alternate_main", []))
     else:
         require(version == old["revision"] or a.action == "saved", "设置已变更，请核对原任务")
         data = dict(old)
@@ -89,7 +102,7 @@ def run(a):
             require(state == {"uploaded": "started", "generated": "uploaded"}[a.action], "上传或生成步骤顺序不符")
             require(a.photos, "需要本阶段实际图片序列 --photos")
             photos = read_json(a.photos)
-            require(all(photos.get(tag) == seq for tag, seq in data["orders"].items()),
+            require(all(in_order(photos.get(tag), seq) for tag, seq in data["orders"].items()),
                     "主图或详情图缺失、错序，请只修复本次新建页面")
             data["state"] = a.action
         elif a.action == "prepared":
@@ -104,7 +117,7 @@ def run(a):
             require(observed.get("stage") == "before_save" and plan.get("differences") == []
                     and not plan["review"], "保存前请重新读取并核对表单")
             require(not plan["pending"] or a.incomplete_allowed, "有资料待补，需确认页面允许留未完成草稿")
-            data["state"] = "saving"
+            data.update(state="saving", pending=plan["pending"])
             data["summary"] = {"main": len(observed["main"]), "detail": len(observed["detail"]),
                                "sku": observed["form_count"], "images": observed["checked_images"],
                                "short_title": observed["short_title"], "freight": plan["fulfilment"]["freight"],
@@ -130,6 +143,7 @@ def run(a):
     commit(path, data, revision)
     return receipt(data)
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("status", "start", "uploaded", "generated", "prepared", "saving", "saved", "reopened"))
@@ -149,6 +163,7 @@ def main():
     except (ValueError, TypeError, AttributeError, KeyError, OSError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False))
         return 2
+
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
