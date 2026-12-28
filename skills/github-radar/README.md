@@ -5,6 +5,7 @@
 零依赖本地 GitHub 开源仓库发现与选品雷达，支持行业预设检索、多维透明打分、周报卡片与可复用 Skill 候选筛选。
 
 - **所属分类**：深度分析、研究与开源雷达
+- **完整独立运行仓库（含本地 Web 雷达服务、预览图与每日自动同步）**：[sjzdm5735-arch/github-radar](https://github.com/sjzdm5735-arch/github-radar)
 - **适用环境**：Claude Code / Codex / Antigravity / Hermes / WorkBuddy 等支持 `SKILL.md` 的 Agent
 
 ## 安装方式
