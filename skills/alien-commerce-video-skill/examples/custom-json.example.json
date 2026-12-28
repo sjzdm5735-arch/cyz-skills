@@ -1,0 +1,55 @@
+{
+  "name": "Example video provider",
+  "base_url": "https://example.invalid/v1",
+  "protocol": "custom-json",
+  "model": "example-video-model",
+  "currency": "CNY",
+  "durations": [
+    5,
+    10
+  ],
+  "resolutions": {
+    "480P": {
+      "9:16": "480x864",
+      "16:9": "864x480"
+    },
+    "720P": {
+      "9:16": "720x1280",
+      "16:9": "1280x720"
+    }
+  },
+  "audio": true,
+  "reference_mode": "inline-json",
+  "models_path": null,
+  "custom": {
+    "create_path": "/video/jobs",
+    "poll_path": "/video/jobs/{id}",
+    "body": {
+      "model": "$model",
+      "prompt": "$prompt",
+      "duration": "$duration",
+      "size": "$size",
+      "audio": "$audio",
+      "inputs": "$references"
+    },
+    "id_field": "job.id",
+    "poll_id_field": "job.id",
+    "state_field": "job.state",
+    "success_states": [
+      "done"
+    ],
+    "failure_states": [
+      "failed",
+      "cancelled"
+    ],
+    "pending_states": [
+      "queued",
+      "working"
+    ],
+    "download_url_field": "job.output.url",
+    "reference_item": {
+      "kind": "$role",
+      "image": "$data_url"
+    }
+  }
+}

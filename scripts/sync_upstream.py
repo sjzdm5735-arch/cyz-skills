@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM_PATH = ROOT / "UPSTREAM_SOURCES.json"
 
-SKIP_DIRS = {".git", ".github", "__pycache__", ".pytest_cache", "node_modules", ".venv", "venv", "项目文档", "设计参考"}
+SKIP_DIRS = {".git", ".github", "__pycache__", ".pytest_cache", "node_modules", ".venv", "venv", "项目文档", "设计参考", "downloads"}
 SKIP_REL_PREFIXES = ("resources/bridge-runtime/", "resources/browser-extension/")
 SKIP_FILENAMES = {
     ".DS_Store",
@@ -115,6 +115,8 @@ def fix_relative_links(skill_dir: Path, upstream_repo: str, branch: str, subpath
     link_rx = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
     base_prefix = "" if subpath == "." else f"{subpath.strip('/')}/"
     for md in skill_dir.rglob("*.md"):
+        if "upstream" in md.relative_to(skill_dir).parts:
+            continue
         txt = md.read_text(encoding="utf-8-sig")
         text_parts = re.split(r"(```.*?```)", txt, flags=re.DOTALL)
         changed = False

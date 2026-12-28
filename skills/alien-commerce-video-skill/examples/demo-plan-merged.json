@@ -1,0 +1,91 @@
+{
+  "duration": 30,
+  "shots": [
+    {
+      "id": "G01",
+      "start": 0,
+      "end": 5,
+      "scene": "拌面台",
+      "action": "地球人轻拉虚构面团; 外星人指面团",
+      "dialogue": "怎么又裂了？ / 先别怪粉。",
+      "end_state": "两人看同一裂口",
+      "evidence": [],
+      "truth": "fiction",
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "G02",
+      "start": 5,
+      "end": 10,
+      "scene": "拌面台",
+      "action": "打开虚构微观镜头; 蛋白质网络形成",
+      "dialogue": "里面发生了什么？ / 水和搅拌帮助形成面筋网。",
+      "end_state": "网络在示意中伸展",
+      "evidence": [
+        "general-gluten-mechanism"
+      ],
+      "truth": "illustration",
+      "stages": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "id": "G03",
+      "stage": "S5",
+      "start": 10,
+      "end": 15,
+      "scene": "拌面台",
+      "action": "指配方卡",
+      "dialogue": "水量和操作也重要。",
+      "end_state": "配方卡对准桌面",
+      "evidence": [
+        "general-gluten-mechanism"
+      ],
+      "truth": "illustration"
+    },
+    {
+      "id": "G04",
+      "stage": "S6",
+      "start": 15,
+      "end": 20,
+      "scene": "产品区域",
+      "action": "等待用户自己的真实包装与用途素材",
+      "dialogue": "先确认这袋粉适合配方。",
+      "end_state": "待拍商品与配方",
+      "evidence": [],
+      "truth": "pending"
+    },
+    {
+      "id": "G05",
+      "stage": "S7",
+      "start": 20,
+      "end": 25,
+      "scene": "操作区域",
+      "action": "待拍真实小批操作，结果不预设",
+      "dialogue": "先试一小批。",
+      "end_state": "真实记录待补",
+      "evidence": [],
+      "truth": "pending"
+    },
+    {
+      "id": "G06",
+      "stage": "S8",
+      "start": 25,
+      "end": 30,
+      "scene": "拌面台",
+      "action": "主角自主查看配方与实际资料",
+      "dialogue": "下次就知道怎么选了。",
+      "end_state": "回扣开头",
+      "evidence": [],
+      "truth": "fiction"
+    }
+  ],
+  "segment_limits": {
+    "min": 4,
+    "max": 15
+  }
+}

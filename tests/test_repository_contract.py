@@ -60,8 +60,13 @@ class RepositoryContractTests(unittest.TestCase):
                 if target.startswith(("http://", "https://", "mailto:", "#")):
                     continue
                 target = target.split("#", 1)[0].strip()
-                if target and not (markdown.parent / target).exists():
-                    missing.append(f"{markdown.relative_to(ROOT)} -> {target}")
+                if not target:
+                    continue
+                if (markdown.parent / target).exists():
+                    continue
+                if "upstream" in markdown.parts and target == "SKILL.md" and (markdown.parent / "ORIGINAL_SKILL.md").exists():
+                    continue
+                missing.append(f"{markdown.relative_to(ROOT)} -> {target}")
         self.assertEqual(missing, [])
 
     def test_no_commercial_funnels_or_secret_tokens(self):

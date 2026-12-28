@@ -1,0 +1,4 @@
+interface:
+  display_name: "alien-commerce-video-skill"
+  short_description: "【外星人科普带货视频】外星人科普短剧与剧情带货视频导演 Skill：先编剧审稿再锁角色与商品资产"
+  default_prompt: "Use $alien-commerce-video-skill to run this skill workflow."

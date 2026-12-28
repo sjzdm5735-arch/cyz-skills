@@ -1,0 +1,52 @@
+{
+  "provider": "kling_official",
+  "model": "kling-4.0",
+  "mode": "reference",
+  "duration": 5,
+  "ratio": "9:16",
+  "resolution": "720P",
+  "audio": true,
+  "scene": "虚构科普短剧：烘焙台上摆放一碗巧克力，外星人向学徒解释观察温度的重要性。此段仅演示工具动作，不展示实际测量结果。",
+  "style": "写实轻喜剧，柔和窗光，真实手部动作",
+  "continuity": "外星人右手握住探针，碗在台面中部，学徒在旁观察",
+  "ending": "探针在碗口上方悬停，显示屏不展示未经核实的读数",
+  "assets": [
+    {
+      "id": "A01",
+      "role": "reference_image",
+      "use": "外星人外观，仅参考形象"
+    },
+    {
+      "id": "A02",
+      "role": "reference_image",
+      "use": "探针温度计外观，不冒充真实品牌"
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 5,
+      "action": "外星人右手稳稳握住探针，慢慢移至碗口上方，在接触巧克力前停住；学徒低头观察",
+      "camera": "平稳中近景，轻微推近，不切镜",
+      "asset_ids": [
+        "A01",
+        "A02"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "外星人",
+      "text": "先别猜，看看温度。",
+      "start": 1,
+      "end": 4
+    }
+  ],
+  "soundscape": "厨房轻微环境声",
+  "constraints": [
+    "不显示虚构读数",
+    "手部与探针保持接触",
+    "不改变包装文字",
+    "不添加宣传字幕"
+  ]
+}

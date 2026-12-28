@@ -25,7 +25,7 @@ SECRET_PATTERNS = [
     ("Local macOS Home Path", re.compile(r"/Users/(?!username|example|demo|user)[A-Za-z0-9._-]+/")),
 ]
 
-SKIP_NAMES = {".git", ".github", "__pycache__", ".pytest_cache", "node_modules", ".venv", ".DS_Store"}
+SKIP_NAMES = {".git", ".github", "__pycache__", ".pytest_cache", "node_modules", ".venv", ".DS_Store", "downloads"}
 
 MIT_SELF_TEMPLATE = """MIT License
 

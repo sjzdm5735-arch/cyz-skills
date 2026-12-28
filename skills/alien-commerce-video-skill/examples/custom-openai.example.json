@@ -1,0 +1,24 @@
+{
+  "name": "Example video provider",
+  "base_url": "https://example.invalid/v1",
+  "protocol": "openai-video",
+  "model": "example-video-model",
+  "currency": "CNY",
+  "durations": [
+    5,
+    10
+  ],
+  "resolutions": {
+    "480P": {
+      "9:16": "480x864",
+      "16:9": "864x480"
+    },
+    "720P": {
+      "9:16": "720x1280",
+      "16:9": "1280x720"
+    }
+  },
+  "audio": true,
+  "reference_mode": "single-multipart",
+  "models_path": "/models"
+}

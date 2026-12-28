@@ -1,0 +1,4 @@
+interface:
+  display_name: "外星人科普剧情带货"
+  short_description: "从商品功效、历史故事或冷知识切入，创作外星人科普带货短剧"
+  default_prompt: "用 $alien-story 为偏光太阳镜写一条外星人科普带货短剧。"

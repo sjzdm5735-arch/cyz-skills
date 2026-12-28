@@ -14,7 +14,7 @@
 
 ## 上游原作者更新自动追踪与同步机制
 
-本仓库已为全部 **21 个上游原作者仓库** 建立自动化版本追踪与同步流水线：
+本仓库已为全部 **22 个上游原作者仓库** 建立自动化版本追踪与同步流水线：
 
 - **上游注册表**：[`UPSTREAM_SOURCES.json`](UPSTREAM_SOURCES.json) 记录每个收录项对应的原作者仓库、分支、子路径与当前已同步 Commit SHA。
 - **云端每日自动巡检同步**：GitHub Actions 工作流 [`.github/workflows/upstream-sync.yml`](.github/workflows/upstream-sync.yml) 每天北京时间 `09:00` 自动比对全部上游原作者最新提交；一旦原作者发布更新且通过契约单测，自动拉取同步并刷新巡检报告 [`docs/upstream-status.md`](docs/upstream-status.md)。
@@ -34,7 +34,7 @@ python3 scripts/sync_upstream.py --sync --write-report docs/upstream-status.md -
 
 <!-- CATALOG:START -->
 
-**当前已收录：54 个标准 Skill / 工具包**（分属 7 大实战场景）。
+**当前已收录：55 个标准 Skill / 工具包**（分属 7 大实战场景）。
 
 ### 电商视觉与商品页（8）
 
@@ -115,10 +115,11 @@ python3 scripts/sync_upstream.py --sync --write-report docs/upstream-status.md -
 | [frontend-design-system](skills/frontend-design-system) | 为网页、报告、工作台和多页面产品提供主题优先的设计与视觉验收方法。 | [wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/frontend-design-system) | `MIT` |
 | [rpa-flow-architect](skills/rpa-flow-architect) | 设计、诊断、改造和验收影刀等 GUI RPA 流程。 | [wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/rpa-flow-architect) | `MIT` |
 
-### 视频蒸馏与制作（5）
+### 视频蒸馏与制作（6）
 
 | Skill | 用途说明 | 原作者 / 上游仓库 | 协议 |
 |---|---|---|---|
+| [alien-commerce-video-skill](skills/alien-commerce-video-skill) | 【外星人科普带货视频】外星人科普短剧与剧情带货视频导演 Skill：先编剧审稿再锁角色与商品资产，支持万相3.0/可灵/Seedance2.0/Vidu Q3/H3 多模型提示词路由与分段质检合成。 | [dstmg/alien-commerce-video-skill](https://github.com/dstmg/alien-commerce-video-skill) | `MIT` |
 | [ecom-video-workflow](skills/ecom-video-workflow) | 从本地视频提取时长与证据索引，形成单条脚本、分镜及营销视频矩阵。 | [wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/ecom-video-workflow) | `MIT` |
 | [local-video-distill](skills/local-video-distill) | 将本地视频课程或录屏蒸馏为带时间戳的逐字原稿、结构化学习指南与关键证据索引。 | [dstmg/local-video-distill](https://github.com/dstmg/local-video-distill) | `MIT` |
 | [manim-hyperframes-video](skills/manim-hyperframes-video) | 用 Manim 处理公式和系统逻辑，用 HyperFrames 组织时间线、字幕及混合素材。 | [wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills/tree/main/skills/manim-hyperframes-video) | `MIT` |

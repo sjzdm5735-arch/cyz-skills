@@ -1,0 +1,94 @@
+{
+  "schema": "preview/1",
+  "status": "draft_only",
+  "duration": 30,
+  "ratio": "9:16",
+  "model": "unselected",
+  "fictional": true,
+  "assets": [
+    {
+      "id": "H",
+      "status": "planned"
+    },
+    {
+      "id": "X",
+      "status": "planned"
+    },
+    {
+      "id": "P",
+      "status": "planned"
+    },
+    {
+      "id": "S",
+      "status": "planned"
+    }
+  ],
+  "shots": [
+    {
+      "id": "M01",
+      "start": 0,
+      "end": 10,
+      "refs": [
+        "H",
+        "S"
+      ],
+      "action": "拿起一碗准备倒，停在模具上方",
+      "prompt": "两碗巧克力与模具，观察反光，手托碗底，停顿；近景不复制道具。",
+      "out": "碗口悬念",
+      "in": "开场",
+      "dialogue": [
+        {
+          "from": 3,
+          "to": 7,
+          "speaker": "H",
+          "text": "看着都一样，挑这碗吧。"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "start": 10,
+      "end": 20,
+      "refs": [
+        "H",
+        "X",
+        "S"
+      ],
+      "action": "用概念示意解释外观不是读数，主角转向菜谱",
+      "prompt": "从同一碗口切入清楚标为示意的视觉解释，再切回厨房；无虚构读数。",
+      "in": "碗口悬念",
+      "out": "查看菜谱",
+      "dialogue": [
+        {
+          "from": 3,
+          "to": 7,
+          "speaker": "X",
+          "text": "亮不亮，可不等于温度一样。"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "start": 20,
+      "end": 30,
+      "refs": [
+        "H",
+        "X",
+        "P",
+        "S"
+      ],
+      "action": "放碗，取温度计，按说明测量和查看菜谱",
+      "prompt": "切回桌面，手与真实器具接触，避开未知数值，不承诺成功。",
+      "in": "查看菜谱",
+      "out": "等待真实判断",
+      "dialogue": [
+        {
+          "from": 3,
+          "to": 7,
+          "speaker": "H",
+          "text": "我先测一下，再决定倒哪碗。"
+        }
+      ]
+    }
+  ]
+}

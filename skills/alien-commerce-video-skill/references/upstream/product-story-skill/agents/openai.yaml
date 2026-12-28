@@ -1,0 +1,4 @@
+interface:
+  display_name: "剧情带货编剧"
+  short_description: "挖掘产品真事，借社会新闻写人情故事，把情绪、试用和购买理由串成剧本"
+  default_prompt: "用 $product-story 给这个产品找故事底色，融合多条样片里的爆款情节，写一版有情感转折和实际购买理由的带货剧情。"

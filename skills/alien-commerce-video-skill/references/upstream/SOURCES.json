@@ -1,0 +1,112 @@
+[
+  {
+    "repo": "37800556-boop/alien-story-skill",
+    "tree": "4408f4e3d4c0baa02b34c8bb9db9be15db4a24df",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "LICENSE",
+        "original": "LICENSE",
+        "blob": "2572dfd486a0f48cac1051e379f1e608bd748fde",
+        "size": 1081
+      },
+      {
+        "path": "README.md",
+        "original": "README.md",
+        "blob": "7654169f27328e66709b9b2c00a11425a3516596",
+        "size": 2889
+      },
+      {
+        "path": "ORIGINAL_SKILL.md",
+        "original": "SKILL.md",
+        "blob": "f9b1ba2cf992c0d3f75b304772525aabbd3b2048",
+        "size": 6924
+      },
+      {
+        "path": "agents/openai.yaml",
+        "original": "agents/openai.yaml",
+        "blob": "fe50c0c13918ab3ed1a14fd75b5ae9806868b72e",
+        "size": 260
+      },
+      {
+        "path": "references/cases.md",
+        "original": "references/cases.md",
+        "blob": "db8f596782e8e60b9673f9ccbaf7a2d2b5a27016",
+        "size": 3291
+      },
+      {
+        "path": "references/globe.md",
+        "original": "references/globe.md",
+        "blob": "c6196147f494adf5b16d746dc882d993c3aafb17",
+        "size": 3625
+      },
+      {
+        "path": "references/polarization.md",
+        "original": "references/polarization.md",
+        "blob": "ebec968931dd09d3b07735bd204ae7cf8cd3b9de",
+        "size": 3403
+      },
+      {
+        "path": "references/tea.md",
+        "original": "references/tea.md",
+        "blob": "94560bed413d95289626acb6f33b286d78ffd2ef",
+        "size": 3885
+      }
+    ]
+  },
+  {
+    "repo": "37800556-boop/product-story-skill",
+    "tree": "51fcb87785c73305a0d07ece16c557ce9a19fa6f",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "LICENSE",
+        "original": "LICENSE",
+        "blob": "73705d0b84f400399d366b8a8b6d4e5c1965e990",
+        "size": 1083
+      },
+      {
+        "path": "README.md",
+        "original": "README.md",
+        "blob": "e792ac48ba39aa76fa11ee5222310a4124b43ed7",
+        "size": 3464
+      },
+      {
+        "path": "ORIGINAL_SKILL.md",
+        "original": "SKILL.md",
+        "blob": "380220ea98fb749266d6a3cf05e094a2926a05a3",
+        "size": 7842
+      },
+      {
+        "path": "agents/openai.yaml",
+        "original": "agents/openai.yaml",
+        "blob": "71e2c4a100ddea882860e2a1d8cc9877013c9c6d",
+        "size": 346
+      },
+      {
+        "path": "references/cases.md",
+        "original": "references/cases.md",
+        "blob": "7fdf3d00434a15f59de0a58d375f342f5ff171a6",
+        "size": 11498
+      },
+      {
+        "path": "references/motifs.md",
+        "original": "references/motifs.md",
+        "blob": "9d5c0041b42a193db7afd8361e92924ce231eb38",
+        "size": 9467
+      },
+      {
+        "path": "references/research.md",
+        "original": "references/research.md",
+        "blob": "576b7a6a432c3ad97009a238048d5b47196e4b78",
+        "size": 6845
+      },
+      {
+        "path": "references/scenes.md",
+        "original": "references/scenes.md",
+        "blob": "64ee6febd9d1cca7801f72e68fd5ade34f0c5df5",
+        "size": 5362
+      }
+    ]
+  }
+]

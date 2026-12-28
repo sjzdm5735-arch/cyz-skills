@@ -9,6 +9,22 @@
   "homepage": "https://github.com/sjzdm5735-arch/cyz-skills",
   "skills": [
     {
+      "name": "alien-commerce-video-skill",
+      "category": "视频蒸馏与制作",
+      "repo": "cyz-skills",
+      "subdir": "skills/alien-commerce-video-skill",
+      "summary": "【外星人科普带货视频】外星人科普短剧与剧情带货视频导演 Skill：先编剧审稿再锁角色与商品资产，支持万相3.0/可灵/Seedance2.0/Vidu Q3/H3 多模型提示词路由与分段质检合成。",
+      "keywords": [
+        "视频蒸馏与制作"
+      ],
+      "license": "MIT",
+      "upstream_repo": "dstmg/alien-commerce-video-skill",
+      "upstream_author": "dstmg (电商腿毛哥)",
+      "upstream_url": "https://github.com/dstmg/alien-commerce-video-skill",
+      "upstream_subpath": ".",
+      "upstream_commit": "f83015c412f296d7ebeaf859e650393425ffc8a5"
+    },
+    {
       "name": "analysis-report-orchestrator",
       "category": "深度分析、研究与开源雷达",
       "repo": "cyz-skills",

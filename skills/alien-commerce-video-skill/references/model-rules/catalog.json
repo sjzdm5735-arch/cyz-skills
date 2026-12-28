@@ -1,0 +1,481 @@
+{
+  "schema": "alien.model_rules/1",
+  "checked": "2026-12-28",
+  "profiles": {
+    "h3": {
+      "guide": "references/h3-prompt-review.md",
+      "sources": [
+        "https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills/h3-prompt-writing"
+      ],
+      "level": "official_skill"
+    },
+    "wan3": {
+      "guide": "references/model-rules/wan3.md",
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/wan3-video-generation-prompt-guide",
+        "https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide"
+      ],
+      "level": "official_skill"
+    },
+    "seedance2": {
+      "guide": "references/model-rules/seedance2.md",
+      "sources": [
+        "https://docs.volcengine.com/docs/ark/seedance-2-0-prompt-guide?lang=zh",
+        "https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh",
+        "https://github.com/bytedance/agentkit-samples/tree/main/skills/byted-ark-seedance-pe"
+      ],
+      "level": "official_skill"
+    },
+    "kling4": {
+      "guide": "references/model-rules/kling.md",
+      "sources": [
+        "https://kling.ai/document-api/api/usage-guide/kling-4-0-prompt-guide",
+        "https://kling.ai/document-api/api/usage-guide/kling-4-0",
+        "https://kling.ai/document-api/api/video/4-0"
+      ],
+      "level": "official_guide"
+    },
+    "kling45": {
+      "guide": "references/model-rules/kling.md",
+      "sources": [
+        "https://kling.ai/blog/kling-4-5-preview-ai-anime-video-generation",
+        "https://kling.ai/document-api/updates/api"
+      ],
+      "level": "official_guide"
+    },
+    "kling3": {
+      "guide": "references/model-rules/kling.md",
+      "sources": [
+        "https://kling.ai/blog/kling-ai-prompt-guide?tab=product-features",
+        "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+      ],
+      "level": "official_guide"
+    },
+    "viduq3": {
+      "guide": "references/model-rules/vidu.md",
+      "sources": [
+        "https://www.vidu.com/vidu-q3",
+        "https://platform.vidu.com/docs/model-map",
+        "https://platform.vidu.com/docs/reference-to-video",
+        "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video"
+      ],
+      "level": "official_guidance"
+    },
+    "generic": {
+      "guide": "references/model-rules/generic.md",
+      "sources": [],
+      "level": "generic_draft"
+    }
+  },
+  "routes": [
+    {
+      "provider": "minimax_official",
+      "models": [
+        "minimax-h3"
+      ],
+      "profile": "h3",
+      "duration": [
+        4,
+        15
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference",
+        "last"
+      ],
+      "limits": [
+        9,
+        3,
+        3
+      ],
+      "status": "manual_or_adapter_needed",
+      "total_refs": 12
+    },
+    {
+      "provider": "workbuddy",
+      "models": [
+        "minimax-h3",
+        "minimax-video-h3-lite",
+        "minimax-video-h3-highspeed"
+      ],
+      "profile": "h3",
+      "duration": [
+        4,
+        15
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference"
+      ],
+      "limits": [
+        9,
+        3,
+        3
+      ],
+      "status": "runtime_schema_required",
+      "total_refs": 12
+    },
+    {
+      "provider": "qlmai",
+      "models": [
+        "h3-video-prism",
+        "h3-video",
+        "h3-video-flex"
+      ],
+      "profile": "h3",
+      "duration": [
+        4,
+        15
+      ],
+      "modes": [
+        "text",
+        "reference"
+      ],
+      "limits": [
+        9,
+        0,
+        3
+      ],
+      "status": "existing_adapter_offline",
+      "total_refs": 12
+    },
+    {
+      "provider": "qlmai",
+      "models": [
+        "h3-video-frames"
+      ],
+      "profile": "h3",
+      "duration": [
+        4,
+        15
+      ],
+      "modes": [
+        "first",
+        "first_last"
+      ],
+      "limits": [
+        0,
+        0,
+        0
+      ],
+      "status": "existing_adapter_offline"
+    },
+    {
+      "provider": "wan",
+      "models": [
+        "wan3.0-video"
+      ],
+      "profile": "wan3",
+      "duration": [
+        2,
+        30
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference"
+      ],
+      "limits": [
+        10,
+        0,
+        5
+      ],
+      "status": "existing_adapter_offline",
+      "note": "Local adapter subset: at most 10 images and 5 audio items, no reference video/file/link. Official broader capability is not automatically enabled."
+    },
+    {
+      "provider": "ark",
+      "models": [
+        "doubao-seedance-2-0-260128",
+        "doubao-seedance-2-0-fast-260128",
+        "doubao-seedance-2-0-mini-260615"
+      ],
+      "profile": "seedance2",
+      "duration": [
+        4,
+        15
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference"
+      ],
+      "limits": [
+        9,
+        3,
+        3
+      ],
+      "status": "manual_or_adapter_needed"
+    },
+    {
+      "provider": "kling_official",
+      "models": [
+        "kling-4.0"
+      ],
+      "profile": "kling4",
+      "duration": [
+        3,
+        30
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference",
+        "last"
+      ],
+      "limits": [
+        5,
+        1,
+        0
+      ],
+      "status": "manual_or_adapter_needed",
+      "note": "Conservative subset of official Omni reference; standalone keyframes and reference assets kept separate."
+    },
+    {
+      "provider": "kling_official",
+      "models": [
+        "kling-4.0-flash"
+      ],
+      "profile": "kling4",
+      "duration": [
+        3,
+        20
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference",
+        "last"
+      ],
+      "limits": [
+        5,
+        1,
+        0
+      ],
+      "status": "manual_or_adapter_needed"
+    },
+    {
+      "provider": "kling_official",
+      "models": [
+        "kling-4.5-preview"
+      ],
+      "profile": "kling45",
+      "duration": [
+        3,
+        30
+      ],
+      "modes": [
+        "text",
+        "first",
+        "reference"
+      ],
+      "limits": [
+        3,
+        0,
+        0
+      ],
+      "status": "manual_or_adapter_needed",
+      "note": "Conservative draft subset, not full 45s capability; verify actual route."
+    },
+    {
+      "provider": "kling_official",
+      "models": [
+        "kling-3.0",
+        "kling-3.0-omni",
+        "kling-3.0-turbo"
+      ],
+      "profile": "kling3",
+      "duration": [
+        3,
+        15
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last"
+      ],
+      "limits": [
+        0,
+        0,
+        0
+      ],
+      "status": "manual_or_adapter_needed"
+    },
+    {
+      "provider": "workbuddy",
+      "models": [
+        "kling-video-v4"
+      ],
+      "profile": "kling4",
+      "duration": [
+        3,
+        30
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference"
+      ],
+      "limits": [
+        5,
+        1,
+        0
+      ],
+      "status": "runtime_schema_required",
+      "note": "Named family only; wrapper capability and asset syntax must be checked, not inferred from direct API."
+    },
+    {
+      "provider": "workbuddy",
+      "models": [
+        "kling-video-v4-flash"
+      ],
+      "profile": "kling4",
+      "duration": [
+        3,
+        20
+      ],
+      "modes": [
+        "text",
+        "first",
+        "reference"
+      ],
+      "limits": [
+        5,
+        1,
+        0
+      ],
+      "status": "runtime_schema_required",
+      "note": "No last frame in historical wrapper."
+    },
+    {
+      "provider": "workbuddy",
+      "models": [
+        "kling-video-v4.5-preview"
+      ],
+      "profile": "kling45",
+      "duration": [
+        3,
+        30
+      ],
+      "modes": [
+        "text",
+        "first",
+        "reference"
+      ],
+      "limits": [
+        3,
+        0,
+        0
+      ],
+      "status": "runtime_schema_required",
+      "note": "Reference cap not listed historically; draft only until live schema checked."
+    },
+    {
+      "provider": "vidu",
+      "models": [
+        "viduq3-pro",
+        "viduq3-turbo"
+      ],
+      "profile": "viduq3",
+      "duration": [
+        1,
+        16
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference"
+      ],
+      "limits": [
+        3,
+        0,
+        0
+      ],
+      "status": "manual_or_adapter_needed",
+      "note": "Conservative image-subject reference mode only; endpoint-specific duration limits further apply."
+    },
+    {
+      "provider": "vidu",
+      "models": [
+        "viduq3-mix",
+        "viduq3-drama",
+        "viduq3-ad"
+      ],
+      "profile": "viduq3",
+      "duration": [
+        3,
+        15
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference"
+      ],
+      "limits": [
+        3,
+        0,
+        0
+      ],
+      "status": "manual_or_adapter_needed",
+      "note": "Conservative drafting range; verify exact model/mode."
+    },
+    {
+      "provider": "workbuddy",
+      "models": [
+        "custom-model-happywan",
+        "custom-model-happywan-prime"
+      ],
+      "profile": "generic",
+      "duration": [
+        2,
+        30
+      ],
+      "modes": [
+        "text",
+        "first",
+        "first_last",
+        "reference"
+      ],
+      "limits": [
+        5,
+        1,
+        1
+      ],
+      "status": "runtime_schema_required",
+      "note": "Historical native tool only; not Wan 3.0."
+    },
+    {
+      "provider": "workbuddy",
+      "models": [
+        "pixverse-video-v7"
+      ],
+      "profile": "generic",
+      "duration": [
+        3,
+        30
+      ],
+      "modes": [
+        "text",
+        "first",
+        "reference"
+      ],
+      "limits": [
+        5,
+        1,
+        1
+      ],
+      "status": "runtime_schema_required"
+    }
+  ]
+}

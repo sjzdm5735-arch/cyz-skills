@@ -15,7 +15,7 @@
 
 - **[wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills)**（原作者 `wangge-ai` / 旺哥，MIT License）：收录其 30 个电商视觉、数据分析、资料采集、研究与视频制作标准 Skill。
 - **[wangge-dev/github-radar](https://github.com/wangge-dev/github-radar)** 及 **[wangge-dev/awesome-gpt-image-2](https://github.com/wangge-dev/awesome-gpt-image-2)**（原作者 `wangge-dev` / 旺哥，MIT License）：收录 `github-radar` 与 `gpt-image-2-style-library`。
-- **[dstmg](https://github.com/dstmg) 系列开源电商 Skill 项目**（原作者 `dstmg` / 电商腿毛哥，及部分项目上游合作署名 `Yao`、`Manho/Panelize`、`oyorf/person_dashboard`，MIT License）：
-  - 包括 `taobao-search-image-guide`、`taobao-promotion-diagnosis-dashboard`、`wanxiangtai-wujie-skill`、`doudian-listing-skill`、`ecom-search-competitor-insight`、`ecom-main-image-insight`、`ecom-detail-page-brief-planner`、`ecom-voc-insight`、`customer-service-insights`、`doubao-buyer-insight`、`taobao-keyword-skill`、`douyin-keyword-skill`、`xiaohongshu-keyword-skill`、`xianyu-keyword-skill`、`local-video-distill`、`personal-ai-workbench` 中的 4 个社媒数据采集与洞察 Skill。
+- **[dstmg](https://github.com/dstmg) 系列开源电商 Skill 项目**（原作者 `dstmg` / 电商腿毛哥，及部分项目上游合作署名 `Yao`、`37800556-boop/alien-story-skill`、`37800556-boop/product-story-skill`、`Manho/Panelize`、`oyorf/person_dashboard`，MIT License）：
+  - 包括 `alien-commerce-video-skill`（外星人科普带货视频导演 Skill）、`taobao-search-image-guide`、`taobao-promotion-diagnosis-dashboard`、`wanxiangtai-wujie-skill`、`doudian-listing-skill`、`ecom-search-competitor-insight`、`ecom-main-image-insight`、`ecom-detail-page-brief-planner`、`ecom-voc-insight`、`customer-service-insights`、`doubao-buyer-insight`、`taobao-keyword-skill`、`douyin-keyword-skill`、`xiaohongshu-keyword-skill`、`xianyu-keyword-skill`、`local-video-distill`、`personal-ai-workbench` 中的 4 个社媒数据采集与洞察 Skill。
 
 完整机器可读上游仓库、分支与同步 Commit 清单请查阅根目录 [`UPSTREAM_SOURCES.json`](UPSTREAM_SOURCES.json)。

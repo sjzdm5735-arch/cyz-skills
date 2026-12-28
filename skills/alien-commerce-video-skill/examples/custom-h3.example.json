@@ -1,0 +1,24 @@
+{
+  "name": "Example video provider",
+  "base_url": "https://example.invalid/api/h3",
+  "protocol": "h3-video",
+  "model": "example-h3-model",
+  "currency": "CNY",
+  "durations": [
+    5,
+    10
+  ],
+  "resolutions": {
+    "480P": {
+      "9:16": "480x864",
+      "16:9": "864x480"
+    },
+    "720P": {
+      "9:16": "720x1280",
+      "16:9": "1280x720"
+    }
+  },
+  "audio": true,
+  "reference_mode": "none",
+  "models_path": null
+}
