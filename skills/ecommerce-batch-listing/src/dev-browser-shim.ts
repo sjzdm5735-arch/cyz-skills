@@ -41,8 +41,8 @@ export function installDevBrowserShim(): void {
   const shops: Shop[] = [
     {
       id: 'dev-shop-1',
-      name: 'Mandla旗舰店',
-      account: 'Mandla旗舰店:小秘',
+      name: '星选家居旗舰店',
+      account: '星选家居旗舰店:演示运营',
       credentialsSaved: true,
       loginMode: 'password',
       updatedAt: new Date().toISOString(),
@@ -284,29 +284,63 @@ export function installDevBrowserShim(): void {
       available: true,
       apiUrl: 'http://127.0.0.1:54345',
       message: '浏览器热更新预览模式',
+      latencyMs: 18,
+      checkedAt: new Date().toISOString(),
       profiles: [
         {
           id: '36c698cdc37c456dadaf3fcf363dfbc4',
           seq: 3,
-          name: '拼多多',
+          name: '拼多多-01 星选家居旗舰店',
           coreProduct: 'chrome',
           coreVersion: '148',
           cdpSupported: true,
           status: 1,
-          remark: 'Mandla旗舰店',
+          remark: '演示门店 | 主账号 138****0001',
+          running: true,
+          debugPort: '60730',
         },
         {
           id: 'dev-profile-2',
           seq: 5,
-          name: '拼多多二号店',
+          name: '拼多多-02 优品工厂直营店',
           coreProduct: 'chrome',
           coreVersion: '148',
           cdpSupported: true,
           status: 0,
-          remark: '',
+          remark: '演示门店 | 主账号 138****0002',
+          running: false,
         },
       ],
     }),
+    bitbrowserGetConfig: async () => ({ apiUrl: 'http://127.0.0.1:54345' }),
+    bitbrowserSaveConfig: async (apiUrl) => ({
+      available: true,
+      apiUrl: apiUrl || 'http://127.0.0.1:54345',
+      message: '浏览器热更新预览模式',
+      latencyMs: 12,
+      checkedAt: new Date().toISOString(),
+      profiles: [],
+    }),
+    bitbrowserOpen: async (profileId) => ({
+      profileId,
+      http: '127.0.0.1:60730',
+      ws: 'ws://127.0.0.1:60730/devtools/browser/dev',
+    }),
+    bindShopBrowser: async ({ shopId, browserProfile }) => {
+      workspaceState = {
+        ...workspaceState,
+        shops: workspaceState.shops.map((s) =>
+          s.id === shopId
+            ? {
+                ...s,
+                browserProfile: browserProfile ?? undefined,
+                updatedAt: new Date().toISOString(),
+              }
+            : s,
+        ),
+      };
+      return workspaceState;
+    },
     concurrencyGet: async () => ({ maxConcurrentShops: 3, activeShopIds: [] }),
     concurrencySet: async (n) => ({ maxConcurrentShops: n, activeShopIds: [] }),
     updateState: async () => ({

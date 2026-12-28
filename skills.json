@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "curator": "CYZ",
   "github_account": "sjzdm5735-arch",
   "catalog": "cyz-skills",
@@ -424,7 +424,7 @@
       "upstream_author": "XXm222 (商品运营台项目)",
       "upstream_url": "https://github.com/XXm222/ecommerce-batch-listing",
       "upstream_subpath": ".",
-      "upstream_commit": "b3176759a8b75264c59d8b9db26d0199e4136fd3"
+      "upstream_commit": "fa34080f26d25dca62eba56766456049b548277f"
     },
     {
       "name": "ecommerce-competitor-analyzer",

@@ -50,6 +50,7 @@ type Props = {
   updateState: UpdateState | null;
   encryptionAvailable: boolean;
   onCheckBrowser: () => void;
+  onManageBrowsers?: () => void;
   onBrowserSetup: () => void;
   onAgentSettings: () => void;
   onAiImageSettings?: () => void;
@@ -68,6 +69,7 @@ export function Settings({
   updateState,
   encryptionAvailable,
   onCheckBrowser,
+  onManageBrowsers,
   onBrowserSetup,
   onAgentSettings,
   onAiImageSettings,
@@ -350,6 +352,12 @@ export function Settings({
                 ) : null}
               </div>
               <div className="settings-actions">
+                {onManageBrowsers ? (
+                  <button className="button" onClick={onManageBrowsers} type="button">
+                    <Globe size={15} strokeWidth={1.75} aria-hidden="true" />
+                    浏览器管理
+                  </button>
+                ) : null}
                 <button
                   className="button"
                   onClick={onCheckBrowser}
