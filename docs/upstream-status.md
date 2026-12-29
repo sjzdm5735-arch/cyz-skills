@@ -1,6 +1,6 @@
 # 上游原作者仓库更新巡检报告
 
-- **最近巡检时间**：`2026-12-28 08:28 UTC`
+- **最近巡检时间**：`2026-12-29 07:53 UTC`
 - **追踪上游仓库总数**：**22** 个
 
 | 上游仓库 | 原作者 | 协议 | 当前同步 Commit | 上游最新 Commit | 状态 | 最新提交时间 / 说明 |
@@ -25,5 +25,5 @@
 | [wangge-ai/data-lens](https://github.com/wangge-ai/data-lens) | wangge-ai (旺哥) | `Apache-2.0` | `c362272a50` | `c362272a50` | 🟢 已是最新 | 2026-09-05 · docs: refresh README with generated visual storytelling |
 | [wangge-ai/wangge-skills](https://github.com/wangge-ai/wangge-skills) | wangge-ai (旺哥) | `MIT` | `333ef96848` | `333ef96848` | 🟢 已是最新 | 2026-10-09 · Remove content creation and learning skills from public catalog |
 | [wangge-dev/awesome-gpt-image-2](https://github.com/wangge-dev/awesome-gpt-image-2) | wangge-dev (旺哥) | `MIT` | `b477278bb2` | `b477278bb2` | 🟢 已是最新 | 2026-09-03 · feat: integrate APIMart GPT-Image-2 generation |
-| [wangge-dev/github-radar](https://github.com/wangge-dev/github-radar) | wangge-dev (旺哥) | `MIT` | `639ff0a5a3` | `639ff0a5a3` | 🟢 已是最新 | 2026-12-25 · chore: rename UI title to 开源仓库监测雷达 and refresh screenshots |
+| [wangge-dev/github-radar](https://github.com/wangge-dev/github-radar) | wangge-dev (旺哥) | `MIT` | `4fe592cb8d` | `4fe592cb8d` | ✅ 已自动同步 | 2026-12-29 · 已同步 1 个 Skill (fix: increase network retry backoff (1s/2.5s/5s) and timestamp scan warnings (v2) |
 | [XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing) | XXm222 (商品运营台项目) | `Apache-2.0` | `fa34080f26` | `fa34080f26` | 🟢 已是最新 | 2026-12-28 · docs(guide): 替换教程截图与演示数据中的真实店铺和账号名称为虚拟示例 |

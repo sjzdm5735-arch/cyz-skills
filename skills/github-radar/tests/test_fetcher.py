@@ -122,7 +122,8 @@ class FetcherTests(unittest.TestCase):
 
     def test_failure_recovery_and_missing_optional_resources(self):
         self.open.side_effect = [
-            TimeoutError("dummy-only"), TimeoutError("dummy-only"), TimeoutError("dummy-only"),
+            TimeoutError("dummy-only"), TimeoutError("dummy-only"),
+            TimeoutError("dummy-only"), TimeoutError("dummy-only"),
             reply("<html>"),
             reply(self.meta), failed(404, 50), failed(404, 0),
         ]
@@ -133,8 +134,22 @@ class FetcherTests(unittest.TestCase):
         self.assertEqual(row["stars_total"], 345)
         self.assertNotIn("readme_excerpt", row)
         self.assertEqual(len(self.client.warnings), 2)
-        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.0, 2.5, 5.0])
+        self.assertIn("已重试 3 次", self.client.warnings[0])
         self.assertNotIn("dummy-only", str(self.client.warnings))
+
+    def test_only_metadata_404_identifies_a_missing_repository(self):
+        self.open.side_effect = [failed(404, 100), reply(self.meta), failed(404, 98),
+                                 failed(404, 0), failed(403, 0)]
+        self.assertEqual(self.client.enrich_repo("Owner/Repo"),
+                         {"full_name":"owner/repo", "_not_found":True})
+        self.open.assert_called_once()
+        row = self.client.enrich_repo("Owner/Repo")
+        self.assertIn("enriched_at", row)
+        self.assertNotIn("_not_found", row)
+        self.assertEqual(self.client.warnings, [])
+        self.assertEqual(self.client.enrich_repo("Owner/Repo"), {})
+        self.assertIn("HTTP 403", ' '.join(self.client.warnings))
 
     def test_transient_urlerror_and_5xx_retry_succeed(self):
         self.open.side_effect = [
@@ -156,12 +171,13 @@ class FetcherTests(unittest.TestCase):
     def test_installers_and_late_requirements(self):
         data = [{"name": "tool-portable.zip"}, {"name": "tool.dmg"}]
         self.open.side_effect = [reply(self.meta), reply({"assets": data}),
-                                 reply("x" * 9000 + "\nrequires multi-GPU\n中文")]
+                                 reply("x" * 9000 + "\nrequires multi-GPU\nPopost-hosted models and accounts, credits\n中文")]
         row = self.client.enrich_repo("owner/repo")
         self.assertEqual(row["has_win_installer"], 1)
         self.assertEqual(row["has_cn_hint"], 1)
         self.assertIn("requires multi-GPU", row["signals"])
-        self.assertLessEqual(len(row["signals"]), 9600)
+        self.assertIn("accounts, credits", row["signals"])
+        self.assertLessEqual(len(row["signals"]), 11000)
 
     def test_no_foreign_host_or_secret_redirect(self):
         self.assertFalse(self.client.enrich_repo("owner/../example.com"))
