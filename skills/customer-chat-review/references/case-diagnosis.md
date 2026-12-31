@@ -29,7 +29,8 @@
 - [ASAPP ABCD](https://aclanthology.org/2021.naacl-main.239/)：借鉴把客服说的话和办的事分开标记。
 - [中文客服会话研究 CSConv](https://arxiv.org/abs/2508.04423)：借鉴对话中收集问题、落实处理和回传结果的观察方式。
 - [Zendesk 已核验解决指标](https://support.zendesk.com/hc/en-us/articles/11046706190746-Understanding-the-AI-agents-dashboard-in-analyst-copilot)：借鉴结果核验与主题统计分开。
-- [电商评价与问大家洞察 Skill](https://github.com/sjzdm5735-arch/cyz-skills/tree/main/skills/ecom-voc-insight)：借鉴把买家顾虑分给主图、详情页、客服话术或产品改进。
+- [电商评价与问大家洞察 Skill](https://github.com/dstmg/ecom-voc-insight)：借鉴把买家顾虑分给主图、详情页、客服话术或产品改进。
+
 
 ## 报告要给聊天原文留专门入口
 
