@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "curator": "CYZ",
   "github_account": "sjzdm5735-arch",
   "catalog": "cyz-skills",
@@ -75,7 +75,7 @@
       "upstream_author": "dstmg (电商腿毛哥)",
       "upstream_url": "https://github.com/dstmg/customer-service-insights/tree/main/客服聊天分析Skill",
       "upstream_subpath": "客服聊天分析Skill",
-      "upstream_commit": "8399480c175124114d11503197b2d43fd8ce2f3d"
+      "upstream_commit": "a6dd7657621bf6522db2ff13ef48fc151346e5aa"
     },
     {
       "name": "cyz-skill-collector",
