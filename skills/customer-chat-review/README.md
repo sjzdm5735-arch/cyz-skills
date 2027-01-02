@@ -1,6 +1,6 @@
 # 电商客服聊天与询单流失复盘 (`customer-chat-review`)
 
-> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/customer-service-insights](https://github.com/dstmg/customer-service-insights/tree/main/客服聊天分析Skill)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`a6dd765762`](https://github.com/dstmg/customer-service-insights/commit/a6dd7657621bf6522db2ff13ef48fc151346e5aa)），著作权归原作者所有。
+> **开源收录归属声明**：本技能收录自开源项目 **[dstmg/customer-service-insights](https://github.com/dstmg/customer-service-insights/tree/main/客服聊天分析Skill)**（原作者：**dstmg (电商腿毛哥)** · 协议：**[MIT](LICENSE)** · 同步基准提交：[`e5f24b108e`](https://github.com/dstmg/customer-service-insights/commit/e5f24b108e326c764db54817f8c21e0fdcbe8046)），著作权归原作者所有。
 
 从电商客服聊天记录识别买家犹豫点、话术断点与售后高频问题，输出带原句证据的页面与话术改进清单。
 

@@ -1,12 +1,12 @@
 # 上游原作者仓库更新巡检报告
 
-- **最近巡检时间**：`2027-01-01 07:52 UTC`
+- **最近巡检时间**：`2027-01-02 07:30 UTC`
 - **追踪上游仓库总数**：**22** 个
 
 | 上游仓库 | 原作者 | 协议 | 当前同步 Commit | 上游最新 Commit | 状态 | 最新提交时间 / 说明 |
 |---|---|---|---|---|---|---|
 | [dstmg/alien-commerce-video-skill](https://github.com/dstmg/alien-commerce-video-skill) | dstmg (电商腿毛哥) | `MIT` | `f83015c412` | `f83015c412` | 🟢 已是最新 | 2026-12-28 · Release v0.12-beta: built-in multi-model prompt profiles and offline validation |
-| [dstmg/customer-service-insights](https://github.com/dstmg/customer-service-insights) | dstmg (电商腿毛哥) | `MIT` | `a6dd765762` | `a6dd765762` | ✅ 已自动同步 | 2027-01-01 · 已同步 1 个 Skill (Release Customer Insights 0.12.4 with local insights and resumable optional AI r) |
+| [dstmg/customer-service-insights](https://github.com/dstmg/customer-service-insights) | dstmg (电商腿毛哥) | `MIT` | `e5f24b108e` | `e5f24b108e` | ✅ 已自动同步 | 2027-01-02 · 已同步 1 个 Skill (Release Customer Insights 0.14.2 with agent performance dashboards and cross-per) |
 | [dstmg/doubao-buyer-insight](https://github.com/dstmg/doubao-buyer-insight) | dstmg (电商腿毛哥) | `MIT` | `2fe6fc5940` | `2fe6fc5940` | 🟢 已是最新 | 2026-12-01 · Release complete Doubao Wenxu skill, real data, examples and safety tests |
 | [dstmg/doudian-listing-skill](https://github.com/dstmg/doudian-listing-skill) | dstmg (电商腿毛哥) | `MIT` | `4bb1de4895` | `4bb1de4895` | 🟢 已是最新 | 2026-12-26 · 发布抖店自动上架 Skill 社区版 v1.2.0，改进核图、规格分列和属性检查 |
 | [dstmg/douyin-keyword-skill](https://github.com/dstmg/douyin-keyword-skill) | dstmg (电商腿毛哥) / Yao | `MIT` | `021317d4a2` | `021317d4a2` | 🟢 已是最新 | 2026-10-17 · Publish Douyin autocomplete research skill with evidence-linked analysis |
